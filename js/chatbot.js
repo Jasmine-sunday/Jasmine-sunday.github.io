@@ -4,7 +4,7 @@
 
   // 2. Allowed destinations for on-page scrolling or routing
   const destinations = new Set([
-    "about.html#skills", "about.html#experience", "about.html#contact",
+    "about.html#skills", "about.html#experience", "about.html#certificates", "about.html#volunteering", "about.html#contact",
     "portfolio.html#projects", "portfolio.html#her-code", "huawei-competition.html",
     "social-impact.html#her-code", "social-impact.html#dell-innovatefest",
     "suss-revamp.html", "index.html#projects", "index.html#contact",
@@ -85,7 +85,7 @@
       "huawei", "st engineering", "ai singapore", "ntt", "bizgram",
       "outsystems", "cloud", "aws", "python", "html", "css", "javascript", "ai", "llm",
       "contact", "email", "linkedin", "github", "resume", "cv",
-      "about", "help", "build", "services", "im-fit", "her code"
+      "about", "help", "build", "services", "im-fit", "her code", "certificate", "credential", "certification", "volunteer", "volunteering", "herephogood", "youth corps"
     ];
     return relevantKeywords.some(keyword => q.includes(keyword));
   }
@@ -154,6 +154,12 @@
   // 8. Offline / Local Fallback Rules
   function localAnswer(question) {
     const q = question.toLowerCase();
+    if (/certif|credential|aws|gemini educator/.test(q)) {
+      return { reply: "Jasmine’s listed technology credentials include Huawei Cloud Service Computing Micro-Certification, AWS Certified Cloud Practitioner, and Google Gemini Certified Educator. Her Huawei ICT Competition Global Final Second Prize is also documented on the About page.", targetUrl: "about.html#certificates" };
+    }
+    if (/volunteer|herephogood|youth corps|vietnam service/.test(q)) {
+      return { reply: "Jasmine volunteered with Youth Corps Singapore on HerePhoGood3, a cross-cultural service-learning project in Trà Vinh, Vietnam. The team supported school learning activities and community infrastructure with Eco Vietnam Group.", targetUrl: "about.html#volunteering" };
+    }
     if (/what can|able to do|services|help me|build for me|capabilit|create/.test(q)) {
       return { reply: "Jasmine can help with website creation and revamps, responsive UX and content structure, OutSystems low-code solutions, AI-agent and workflow automation integration, Southeast Asian language data quality, and video or digital-content creation/editing. What are you hoping to make, who is it for, and what platform or deadline do you have in mind?", targetUrl: "about.html#skills" };
     }
@@ -196,7 +202,7 @@
     const response = await fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message, history: chatHistory.slice(-8) })
+      body: JSON.stringify({ message, history: chatHistory.slice(-8), language: document.documentElement.lang })
     });
     if (!response.ok) throw new Error(`Assistant endpoint returned ${response.status}`);
     const data = await response.json();

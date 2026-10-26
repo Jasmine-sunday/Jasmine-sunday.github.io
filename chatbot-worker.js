@@ -17,6 +17,8 @@ CORE GUIDANCE:
 AVAILABLE TARGET URLS:
 - about.html#skills
 - about.html#experience
+- about.html#certificates
+- about.html#volunteering
 - about.html#contact
 - portfolio.html#projects
 - portfolio.html#her-code
@@ -77,6 +79,11 @@ Second Place, Huawei ICT Competion 2025-2026 Global Finals, Cloud Track
 AWS Certified Cloud Practitioner
 SCS-AWS GenAI (Foundational) Programme 2024
 Dell InnovateFest 2024 Finalist
+Huawei Cloud Service Computing Micro-Certification (issued Dec 2025, expires Dec 2027)
+Google Gemini Certified Educator
+Huawei ICT Competition Global Final Second Prize, Practice Competition — Cloud Track (June 2026)
+VOLUNTEERING
+Youth Corps Singapore Volunteer Staff, HerePhoGood3 (May 2023–Jan 2024), a 28-member cross-cultural service-learning project with Eco Vietnam Group in Cầu Kè District, Trà Vinh, Vietnam. Supported STEM, sustainability and English learning at Hoa Tan B School; helped build the entrance gate to Eco Vietnam Group's third community library; contributed to playground murals and a student welfare carnival.
 SKILLS
 IT Skills Other Skills
  Programming: Python, SQL, Bash, HTML, CSS, JavaScript,
@@ -92,7 +99,7 @@ Photoshop, Canvas. Nano Banana.
  Language: English (Fluent), Vietnamese
 (Fluent), Chinese (Basic)
 `;
-const ALLOWED = new Set(["about.html#skills", "about.html#experience", "about.html#contact", "portfolio.html#projects", "portfolio.html#her-code", "huawei-competition.html", "social-impact.html#her-code", "social-impact.html#dell-innovatefest", "suss-revamp.html", "index.html#projects", "index.html#contact"]);
+const ALLOWED = new Set(["about.html#skills", "about.html#experience", "about.html#certificates", "about.html#volunteering", "about.html#contact", "portfolio.html#projects", "portfolio.html#her-code", "huawei-competition.html", "social-impact.html#her-code", "social-impact.html#dell-innovatefest", "suss-revamp.html", "index.html#projects", "index.html#contact"]);
 
 export default {
   async fetch(request, env) {
@@ -107,12 +114,13 @@ export default {
     const message = typeof body.message === "string" ? body.message.trim().slice(0, 1000) : "";
     if (!message) return Response.json({ error: "A message is required" }, { status: 400, headers: cors });
     const history = Array.isArray(body.history) ? body.history.slice(-8).filter(item => ["user", "assistant"].includes(item.role) && typeof item.content === "string").map(item => ({ role: item.role, content: item.content.slice(0, 1000) })) : [];
+    const responseLanguage = body.language === "vi" ? "Vietnamese" : body.language === "zh-Hans" ? "Basic Simplified Chinese" : "English";
     const upstream = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
       headers: { "Authorization": `Bearer ${env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         model: env.OPENAI_MODEL || "gpt-6-astra",
-        instructions: SYSTEM_PROMPT,
+        instructions: `${SYSTEM_PROMPT}\n\nRESPONSE LANGUAGE: Respond in ${responseLanguage}. Keep technical product names and URLs unchanged.`,
         input: [...history, { role: "user", content: message }],
         store: false,
         text: { format: { type: "json_schema", name: "portfolio_answer", strict: true, schema: { type: "object", additionalProperties: false, properties: { reply: { type: "string" }, targetUrl: { type: ["string", "null"] } }, required: ["reply", "targetUrl"] } } }
