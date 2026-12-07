@@ -15,6 +15,7 @@
 .timeline article{grid-template-columns:150px 68px minmax(0,1fr);align-items:start;gap:18px;padding:24px 0}
 .org-logo{display:grid;place-items:center;width:62px;height:62px;padding:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
 .org-logo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.timeline .org-logo[aria-label="Youth Corps Singapore"]{border:1px solid var(--line);border-radius:50%;background:var(--mint);color:var(--teal);font:800 14px Manrope,sans-serif}
 .timeline-copy{min-width:0}.timeline-copy>p:not(.timeline-meta){margin-top:5px;color:var(--muted);font-size:14px;line-height:1.65}
 .timeline-meta{margin:2px 0 7px;color:var(--teal);font-size:13px!important;font-weight:600}
 .section-intro{max-width:700px;margin:-14px 0 26px;color:var(--muted)}

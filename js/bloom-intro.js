@@ -19,6 +19,7 @@
   }
   const flowerFace = intro.querySelector('.pc-flower-face');
   if (!flowerFace) return;
+  const stageDocumentTop = stage.getBoundingClientRect().top + window.scrollY;
 
   const getRevealDistance = () => {
     const distance = Number.parseFloat(getComputedStyle(stage).getPropertyValue('--intro-reveal-distance'));
@@ -26,9 +27,9 @@
   };
 
   const updateReveal = () => {
-    // Measure from the sticky hero stage, not the document top. Header height
-    // and browser scroll restoration therefore cannot shift the reveal timing.
-    const scrolledThroughStage = -stage.getBoundingClientRect().top;
+    // Start revealing from the page's actual top. Measuring only the negative
+    // stage position delays the mobile reveal until the header has scrolled away.
+    const scrolledThroughStage = stageDocumentTop - stage.getBoundingClientRect().top;
     const progress = Math.min(1, Math.max(0, scrolledThroughStage / getRevealDistance()));
     intro.style.setProperty('--flower-zoom', (1 + progress * 5).toFixed(3));
     const face = flowerFace.getBoundingClientRect();

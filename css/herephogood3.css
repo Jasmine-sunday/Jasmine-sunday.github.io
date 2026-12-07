@@ -1,0 +1,24 @@
+.herephogood3-page{max-width:1120px;padding-top:42px}
+.herephogood3-hero{margin:0 0 34px;padding:clamp(32px,6vw,64px);border:1px solid #d9e9df;border-radius:26px;background:radial-gradient(ellipse at 92% 10%,#fff9 0 13%,transparent 42%),linear-gradient(135deg,#e3f3e8,#f6f7ef 60%,#f8ece8)}
+.herephogood3-hero h1{max-width:820px;margin:12px 0 18px;font:800 clamp(36px,6vw,64px)/1.04 Manrope,sans-serif;letter-spacing:-.06em}
+.herephogood3-hero>p:not(.eyebrow){max-width:780px;color:#53675c;font-size:17px;line-height:1.75}
+.herephogood3-facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.herephogood3-facts span{display:grid;gap:4px;min-width:165px;padding:13px 16px;border-radius:12px;background:#ffffffb8;color:#43594d;font-size:13px}
+.herephogood3-facts strong{color:#26836f;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.herephogood3-context{margin:28px 0}
+.herephogood3-context h2{margin:8px 0 14px;color:var(--ink)}
+.herephogood3-context p:not(.eyebrow){max-width:900px;color:#4e5e55;line-height:1.8}
+.herephogood3-evidence{margin:36px 0 30px;padding:clamp(24px,4vw,38px);border:1px solid var(--line);border-radius:20px;background:#f5f8f5}
+.herephogood3-evidence-heading{margin-bottom:22px}
+.herephogood3-evidence-heading h2{margin:8px 0 10px;font:800 clamp(26px,4vw,36px)/1.12 Manrope,sans-serif;letter-spacing:-.04em}
+.herephogood3-evidence-heading>p:last-child{color:#5d6e65;font-size:14px;line-height:1.7}
+.herephogood3-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.herephogood3-gallery figure{min-width:0;margin:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:white}
+.herephogood3-gallery a{display:block;height:220px;overflow:hidden;background:#e9f1eb}
+.herephogood3-gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.herephogood3-gallery a:hover img{transform:scale(1.035)}
+.herephogood3-gallery figcaption{padding:11px 13px;color:#53675c;font-size:12px}
+.herephogood3-evidence-links{margin-top:18px;font-size:13px}
+.herephogood3-evidence-links a{color:#287c69;text-decoration:underline;text-underline-offset:3px}
+.herephogood3-page .return-link{margin-bottom:10px}
+@media(max-width:760px){.herephogood3-page{padding:24px 18px 54px}.herephogood3-hero{border-radius:20px}.herephogood3-facts span{flex:1 1 42%;min-width:135px}.herephogood3-gallery{grid-template-columns:1fr}.herephogood3-gallery a{height:auto;max-height:360px}.herephogood3-gallery img{height:auto;max-height:360px;object-fit:contain;background:#222}}
