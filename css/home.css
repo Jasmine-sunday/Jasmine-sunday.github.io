@@ -11,7 +11,7 @@
     padding: 46px 0 76px
 }
 
-.hero-scroll-stage{height:calc(100vh + 1100px);height:calc(100svh + 1100px)}
+.hero-scroll-stage{--intro-reveal-distance:1100px;--intro-reveal-hold:420px;height:calc(100vh + var(--intro-reveal-distance) + var(--intro-reveal-hold));height:calc(100svh + var(--intro-reveal-distance) + var(--intro-reveal-hold))}
 .hero-scroll-stage>.hero{position:sticky;top:0;height:100vh;height:100svh;min-height:0;padding:28px 0;scroll-margin-top:0}
 
 .hero h1 {
@@ -386,7 +386,7 @@
 }
 
 @media(max-width:850px) {
-    .hero-scroll-stage{height:calc(100vh + 900px);height:calc(100svh + 900px)}
+    .hero-scroll-stage{--intro-reveal-distance:900px}
     .hero {
         grid-template-columns: 1fr;
         gap: 28px;
