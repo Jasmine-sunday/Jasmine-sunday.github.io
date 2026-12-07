@@ -11,6 +11,9 @@
     padding: 46px 0 76px
 }
 
+.hero-scroll-stage{height:calc(100vh + 1100px);height:calc(100svh + 1100px)}
+.hero-scroll-stage>.hero{position:sticky;top:0;height:100vh;height:100svh;min-height:0;padding:28px 0;scroll-margin-top:0}
+
 .hero h1 {
     margin: 18px 0;
     font: 800 clamp(42px, 6.4vw, 72px)/1.06 Manrope, sans-serif;
@@ -383,11 +386,14 @@
 }
 
 @media(max-width:850px) {
+    .hero-scroll-stage{height:calc(100vh + 900px);height:calc(100svh + 900px)}
     .hero {
         grid-template-columns: 1fr;
         gap: 28px;
         padding-top: 32px
     }
+
+    .hero-scroll-stage>.hero{height:100vh;height:100svh;min-height:0;padding:20px 0}
 
     .banner-swiper {
         height: 350px
@@ -419,6 +425,9 @@
     .banner-swiper {
         height: 440px
     }
+
+    .hero-scroll-stage>.hero{gap:14px}
+    .hero-scroll-stage .banner-swiper{height:clamp(300px,43svh,380px)}
 
     .banner-content {
         flex-direction: column-reverse;

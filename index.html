@@ -8,12 +8,26 @@
     content="Jasmine Nguyen is a software engineer and AI integrator bridging emerging technology and human needs across ASEAN." />
   <title>Jasmine Nguyen | Software Engineer &amp; AI Integrator</title>
   <link rel="stylesheet" href="css/general.css" />
+  <link rel="stylesheet" href="css/scroll-interactions.css" />
+  <link rel="stylesheet" href="css/bloom-intro.css" />
   <link rel="stylesheet" href="css/home.css" />
   <link rel="stylesheet" href="css/chatbot.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 </head>
 
 <body>
+  <div class="bloom-intro is-closed" aria-hidden="true">
+    <div class="bloom-lockup">
+      <div class="bloom-flower" aria-hidden="true">
+        <span class="pc-jasmine">
+          <i class="pc-petal petal-top"></i><i class="pc-petal petal-right-top"></i><i class="pc-petal petal-right-bottom"></i><i class="pc-petal petal-left-bottom"></i><i class="pc-petal petal-left-top"></i>
+          <b class="pc-flower-face"></b><em class="pc-leaf"></em>
+        </span>
+      </div>
+      <p class="bloom-name">Jasmine Nguyen</p>
+      <p class="bloom-tagline">Technology with purpose</p>
+    </div>
+  </div>
   <header class="topbar">
     <p><a href="mailto:nqnhu1@gmail.com">nqnhu1@gmail.com</a></p>
     <p><a href="https://www.linkedin.com/in/hgnu412/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span> ·
@@ -25,10 +39,12 @@
     <ul class="nav-links">
       <li><a href="index.html" class="active" aria-current="page">Home</a></li>
       <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="suss-eportfolio.html">SUSS ePortfolio</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
   </nav>
   <main class="home-page">
+    <div class="hero-scroll-stage">
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">ASEAN Undergraduate Scholar · SUSS</p>
@@ -108,6 +124,7 @@
         </div>
       </section>
     </section>
+    </div>
     <section class="home-work" id="projects">
       <div class="section-heading">
         <div>
@@ -163,6 +180,8 @@
       speed: 800,
     });
   </script>
+  <script src="js/bloom-intro.js" defer></script>
+  <script src="js/scroll-interactions.js" defer></script>
   <script src="js/chatbot.js" defer></script>
 </body>
 

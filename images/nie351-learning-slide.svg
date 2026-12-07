@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 750" role="img" aria-labelledby="title desc">
+  <title id="title">Bahay Pag-Asa: sharing a common goal</title>
+  <desc id="desc">A group learning slide showing five disciplines contributing to youth support: nutrition, education, psychology, social work, and livelihood training.</desc>
+  <rect width="1440" height="750" fill="#f4f7f1"/>
+  <rect x="38" y="38" width="1364" height="674" rx="32" fill="#fff" stroke="#d9e9df" stroke-width="3"/>
+  <text x="92" y="120" fill="#a84f4a" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="5">NIE351 · GROUP D</text>
+  <text x="92" y="190" fill="#243a31" font-family="Arial,sans-serif" font-size="48" font-weight="700">Bahay Pag-Asa</text>
+  <text x="92" y="236" fill="#4eaa90" font-family="Arial,sans-serif" font-size="30" font-weight="700">Sharing a common goal</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <g><rect x="92" y="302" width="360" height="112" rx="22" fill="#eff7f2"/><circle cx="144" cy="358" r="26" fill="#4eaa90"/><text x="144" y="367" fill="#fff" font-size="25" font-weight="700">N</text><text x="300" y="367" fill="#243a31" font-size="28" font-weight="700">Nutritionists</text></g>
+    <g><rect x="92" y="450" width="360" height="112" rx="22" fill="#eff7f2"/><circle cx="144" cy="506" r="26" fill="#4eaa90"/><text x="144" y="515" fill="#fff" font-size="25" font-weight="700">E</text><text x="300" y="515" fill="#243a31" font-size="28" font-weight="700">Educators</text></g>
+    <g><rect x="988" y="302" width="360" height="112" rx="22" fill="#eff7f2"/><circle cx="1040" cy="358" r="26" fill="#4eaa90"/><text x="1040" y="367" fill="#fff" font-size="25" font-weight="700">P</text><text x="1200" y="367" fill="#243a31" font-size="27" font-weight="700">Psychologists</text></g>
+    <g><rect x="988" y="450" width="360" height="112" rx="22" fill="#eff7f2"/><circle cx="1040" cy="506" r="26" fill="#4eaa90"/><text x="1040" y="515" fill="#fff" font-size="25" font-weight="700">S</text><text x="1200" y="515" fill="#243a31" font-size="25" font-weight="700">Social workers</text></g>
+    <g><rect x="474" y="574" width="492" height="90" rx="22" fill="#f8eee8"/><text x="720" y="630" fill="#874d43" font-size="25" font-weight="700">Livelihood trainers</text></g>
+  </g>
+  <g fill="none" stroke="#b5dcca" stroke-width="5" stroke-linecap="round"><path d="M452 358h120q46 0 72 45"/><path d="M452 506h120q46 0 72-45"/><path d="M988 358H868q-46 0-72 45"/><path d="M988 506H868q-46 0-72-45"/><path d="M720 574v-28"/></g>
+  <rect x="552" y="364" width="336" height="120" rx="60" fill="#243a31"/>
+  <text x="720" y="411" fill="#8bd3bc" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="2">SHARED GOAL</text>
+  <text x="720" y="451" fill="#fff" font-family="Arial,sans-serif" font-size="26" font-weight="700" text-anchor="middle">Youth support</text>
+</svg>
