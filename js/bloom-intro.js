@@ -3,6 +3,7 @@
   const stage = document.querySelector('.hero-scroll-stage');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!intro || !stage || reducedMotion) return;
+  const mobileIntro = window.matchMedia('(max-width: 850px)').matches;
 
   // The home intro is a scroll-driven sequence, so always begin it at the top
   // on a fresh or restored visit. Keep hash links intact for in-page navigation.
@@ -20,6 +21,8 @@
   const flowerFace = intro.querySelector('.pc-flower-face');
   if (!flowerFace) return;
   const stageDocumentTop = stage.getBoundingClientRect().top + window.scrollY;
+  const mobileRevealStartedAt = performance.now();
+  const mobileRevealDuration = 1100;
 
   const getRevealDistance = () => {
     const distance = Number.parseFloat(getComputedStyle(stage).getPropertyValue('--intro-reveal-distance'));
@@ -27,10 +30,12 @@
   };
 
   const updateReveal = () => {
-    // Start revealing from the page's actual top. Measuring only the negative
-    // stage position delays the mobile reveal until the header has scrolled away.
+    // On phones, reveal automatically so visitors do not have to scroll past
+    // the header and the start of the homepage to finish the animation.
     const scrolledThroughStage = stageDocumentTop - stage.getBoundingClientRect().top;
-    const progress = Math.min(1, Math.max(0, scrolledThroughStage / getRevealDistance()));
+    const progress = mobileIntro
+      ? Math.min(1, Math.max(0, (performance.now() - mobileRevealStartedAt) / mobileRevealDuration))
+      : Math.min(1, Math.max(0, scrolledThroughStage / getRevealDistance()));
     intro.style.setProperty('--flower-zoom', (1 + progress * 5).toFixed(3));
     const face = flowerFace.getBoundingClientRect();
     const centerX = face.left + face.width / 2;
@@ -58,5 +63,17 @@
     window.scrollTo(0, 0);
     scheduleReveal();
   });
-  updateReveal();
+  if (mobileIntro) {
+    const animateMobileReveal = () => {
+      updateReveal();
+      if (performance.now() - mobileRevealStartedAt < mobileRevealDuration) {
+        window.requestAnimationFrame(animateMobileReveal);
+      } else {
+        intro.remove();
+      }
+    };
+    animateMobileReveal();
+  } else {
+    updateReveal();
+  }
 })();

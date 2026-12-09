@@ -8,6 +8,11 @@
 .herephogood3-context{margin:28px 0}
 .herephogood3-context h2{margin:8px 0 14px;color:var(--ink)}
 .herephogood3-context p:not(.eyebrow){max-width:900px;color:#4e5e55;line-height:1.8}
+.herephogood3-memory{position:relative;margin:34px 0;padding:clamp(26px,5vw,46px);overflow:hidden;border-radius:22px;background:#183b32;color:#f7fbf8}
+.herephogood3-memory:after{position:absolute;right:-38px;bottom:-100px;width:250px;height:250px;border:1px solid #ffffff2b;border-radius:50%;content:"";box-shadow:0 0 0 28px #ffffff0c,0 0 0 58px #ffffff08}
+.herephogood3-memory .eyebrow{color:#a7d7b5}
+.herephogood3-memory h2{position:relative;z-index:1;max-width:760px;margin:10px 0 14px;font:800 clamp(28px,4.6vw,44px)/1.08 Manrope,sans-serif;letter-spacing:-.04em}
+.herephogood3-memory>p:last-child{position:relative;z-index:1;max-width:820px;margin:0;color:#e2eee7;font-size:16px;line-height:1.85}
 .herephogood3-evidence{margin:36px 0 30px;padding:clamp(24px,4vw,38px);border:1px solid var(--line);border-radius:20px;background:#f5f8f5}
 .herephogood3-evidence-heading{margin-bottom:22px}
 .herephogood3-evidence-heading h2{margin:8px 0 10px;font:800 clamp(26px,4vw,36px)/1.12 Manrope,sans-serif;letter-spacing:-.04em}
@@ -21,4 +26,4 @@
 .herephogood3-evidence-links{margin-top:18px;font-size:13px}
 .herephogood3-evidence-links a{color:#287c69;text-decoration:underline;text-underline-offset:3px}
 .herephogood3-page .return-link{margin-bottom:10px}
-@media(max-width:760px){.herephogood3-page{padding:24px 18px 54px}.herephogood3-hero{border-radius:20px}.herephogood3-facts span{flex:1 1 42%;min-width:135px}.herephogood3-gallery{grid-template-columns:1fr}.herephogood3-gallery a{height:auto;max-height:360px}.herephogood3-gallery img{height:auto;max-height:360px;object-fit:contain;background:#222}}
+@media(max-width:760px){.herephogood3-page{padding:24px 18px 54px}.herephogood3-hero{border-radius:20px}.herephogood3-facts span{flex:1 1 42%;min-width:135px}.herephogood3-memory{border-radius:18px}.herephogood3-memory>p:last-child{font-size:15px}.herephogood3-gallery{grid-template-columns:1fr}.herephogood3-gallery a{height:auto;max-height:360px}.herephogood3-gallery img{height:auto;max-height:360px;object-fit:contain;background:#222}}
