@@ -23,6 +23,7 @@ AVAILABLE TARGET URLS:
 - portfolio.html#her-code
 - huawei-competition.html
 - herephogood3.html
+- e-health-sg.html
 - social-impact.html#her-code
 - social-impact.html#dell-innovatefest
 - suss-revamp.html
@@ -82,6 +83,8 @@ Dell InnovateFest 2024 Finalist
 Huawei Cloud Service Computing Micro-Certification (issued Dec 2025, expires Dec 2027)
 Google Gemini Certified Educator
 Huawei ICT Competition Global Final Second Prize, Practice Competition — Cloud Track (June 2026)
+TECHNICAL PROJECTS
+Health SG mobile app modernization (Flutter, Dart 3, Android, Firebase Authentication, Cloud Firestore, Firebase Storage, Singapore health article feed, OneMap hospital search and Google Maps). Widget tests cover authentication navigation and session behavior; live Firebase-backed profile and upload flows require a dedicated test Firebase project.
 VOLUNTEERING
 Youth Corps Singapore Volunteer Staff, HerePhoGood3 (May 2023–Jan 2024), a 28-member cross-cultural service-learning project with Eco Vietnam Group in Cầu Kè District, Trà Vinh, Vietnam. Supported STEM, sustainability and English learning at Hoa Tan B School; helped build the entrance gate to Eco Vietnam Group's third community library; contributed to playground murals and a student welfare carnival.
 SKILLS
@@ -99,7 +102,7 @@ Photoshop, Canvas. Nano Banana.
  Language: English (Fluent), Vietnamese
 (Fluent), Chinese (Basic)
 `;
-const ALLOWED = new Set(["about.html#skills", "about.html#experience", "about.html#certificates", "about.html#contact", "portfolio.html#projects", "portfolio.html#her-code", "huawei-competition.html", "herephogood3.html", "social-impact.html#her-code", "social-impact.html#dell-innovatefest", "suss-revamp.html", "index.html#projects", "index.html#contact"]);
+const ALLOWED = new Set(["about.html#skills", "about.html#experience", "about.html#certificates", "about.html#contact", "portfolio.html#projects", "portfolio.html#her-code", "huawei-competition.html", "herephogood3.html", "e-health-sg.html", "social-impact.html#her-code", "social-impact.html#dell-innovatefest", "suss-revamp.html", "index.html#projects", "index.html#contact"]);
 
 export default {
   async fetch(request, env) {

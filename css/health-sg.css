@@ -1,0 +1,45 @@
+.health-sg-page{max-width:1120px;padding-top:42px}
+.health-sg-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);align-items:center;gap:clamp(24px,5vw,56px);margin:0 0 38px;padding:clamp(30px,5vw,56px);border:1px solid #d9e9df;border-radius:26px;background:linear-gradient(135deg,#e5f4e9,#f7f8f1 60%,#f8eae6)}
+.health-sg-hero h1{max-width:700px;margin:10px 0 16px;color:#263a32;font:800 clamp(36px,5.6vw,62px)/1.04 Manrope,sans-serif;letter-spacing:-.06em}
+.health-sg-hero>div>p:not(.eyebrow){max-width:700px;color:#53675c;font-size:16px;line-height:1.8}
+.health-sg-visual{min-width:0;margin:0;padding:10px;border:1px solid #fff;border-radius:18px;background:#ffffffaa;box-shadow:0 16px 40px #263a3210}
+.health-sg-visual img{display:block;width:100%;height:auto;border-radius:12px}
+.health-sg-visual figcaption{padding:8px 4px 0;color:#66776e;font-size:10px;text-align:center}
+.health-sg-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.health-sg-tags span{padding:7px 10px;border:1px solid #4eaa9040;border-radius:99px;background:#ffffffad;color:#287c69;font-size:11px;font-weight:750}
+.health-sg-overview,.health-sg-architecture,.health-sg-evidence{margin:34px 0;padding:clamp(24px,4vw,38px);border:1px solid #dfe8e1;border-radius:21px;background:white}
+.health-sg-overview h2,.health-sg-architecture h2,.health-sg-reflection h2,.health-sg-evidence h2{margin:7px 0 18px;color:#263a32;font:800 clamp(27px,4vw,38px)/1.1 Manrope,sans-serif;letter-spacing:-.045em}
+.health-sg-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.health-sg-feature-grid article{padding:20px;border-radius:16px;background:#f3f8f4}
+.health-sg-feature-grid article>span{display:grid;width:30px;height:30px;place-items:center;border-radius:50%;background:#e2f2e8;color:#287c69;font-size:11px;font-weight:800}
+.health-sg-feature-grid h3,.health-sg-reflection-grid h3{margin:13px 0 7px;color:#263a32;font:750 17px/1.25 Manrope,sans-serif}
+.health-sg-feature-grid p,.health-sg-architecture>p:not(.eyebrow),.health-sg-reflection-grid p,.health-sg-evidence>p:not(.eyebrow){margin:0;color:#5d6e65;font-size:13px;line-height:1.75}
+.health-sg-architecture{background:#f7f9f6}
+.health-sg-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:12px;margin-top:22px}
+.health-sg-flow div{display:grid;gap:6px;min-height:92px;align-content:center;padding:15px;border:1px solid #dfe8e1;border-radius:14px;background:white}
+.health-sg-flow strong{color:#287c69;font:750 14px Manrope,sans-serif}
+.health-sg-flow span{color:#5d6e65;font-size:11px;line-height:1.5}
+.health-sg-flow>b{color:#e45d71;font-size:20px}
+.health-sg-reflection{margin:34px 0;padding:clamp(26px,4vw,42px);border-radius:22px;background:#263a32;color:#fff}
+.health-sg-reflection .eyebrow{color:#8bd3bc}
+.health-sg-reflection h2{max-width:770px;color:#fff}
+.health-sg-reflection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.health-sg-reflection-grid article{padding:18px;border:1px solid #ffffff24;border-radius:14px;background:#ffffff0a}
+.health-sg-reflection-grid h3{margin-top:0;color:#a4e4cf}
+.health-sg-reflection-grid p{color:#ffffffc7}
+.health-sg-vsks{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:20px;padding-top:18px;border-top:1px solid #ffffff30}
+.health-sg-vsks strong{flex-basis:100%;color:#a4e4cf;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.health-sg-vsks a{padding:6px 10px;border-radius:99px;background:#ffffff18;color:#c6f0df;font-size:11px;font-weight:700}
+.health-sg-evidence{background:#f7f5f1}
+.health-sg-evidence>p:not(.eyebrow){max-width:850px;margin-bottom:18px}
+.health-sg-evidence .button{color:#fff}
+.health-sg-page .return-link{margin:0 0 10px}
+.health-sg-portfolio-card .eportfolio-image{display:flex;align-items:center;min-height:220px;background:#e5f4e9}
+.health-sg-portfolio-card .eportfolio-image img{width:100%;height:auto;min-height:0;max-height:none;object-fit:contain}
+.health-sg-portfolio-card .eportfolio-card-copy{display:flex;flex-direction:column;align-items:flex-start}
+.health-sg-project-details{display:grid;grid-template-columns:1fr;gap:9px;width:100%;margin:15px 0 18px;padding:13px 15px;border-left:3px solid #4eaa90;border-radius:0 10px 10px 0;background:#f3f8f4}
+.health-sg-project-details div{display:grid;grid-template-columns:84px 1fr;gap:10px}
+.health-sg-project-details dt{color:#287c69;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.health-sg-project-details dd{margin:0;color:#4e5e55;font-size:12px;line-height:1.6}
+.health-sg-project-details a{color:#287c69;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.health-sg-page{padding:24px 18px 54px}.health-sg-hero{grid-template-columns:1fr;gap:20px;border-radius:20px}.health-sg-visual{max-width:520px;margin:auto}.health-sg-feature-grid,.health-sg-reflection-grid{grid-template-columns:1fr}.health-sg-flow{grid-template-columns:1fr;gap:8px}.health-sg-flow>b{justify-self:center;transform:rotate(90deg)}.health-sg-project-details div{grid-template-columns:70px 1fr}}

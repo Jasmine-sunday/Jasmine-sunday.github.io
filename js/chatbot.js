@@ -6,7 +6,7 @@
   const destinations = new Set([
     "about.html#skills", "about.html#experience", "about.html#certificates", "about.html#contact",
     "portfolio.html#projects", "portfolio.html#her-code", "huawei-competition.html",
-    "herephogood3.html", "social-impact.html#her-code", "social-impact.html#dell-innovatefest",
+    "herephogood3.html", "e-health-sg.html", "social-impact.html#her-code", "social-impact.html#dell-innovatefest",
     "suss-revamp.html", "index.html#projects", "index.html#contact",
     "https://www.linkedin.com/in/hgnu412/", "https://github.com/Jasmine-sunday"
   ]);
@@ -159,6 +159,9 @@
     }
     if (/volunteer|herephogood|youth corps|vietnam service/.test(q)) {
       return { reply: "Jasmine volunteered with Youth Corps Singapore on HerePhoGood3, a cross-cultural service-learning project in Trà Vinh, Vietnam. The team supported school learning activities and community infrastructure with Eco Vietnam Group.", targetUrl: "herephogood3.html" };
+    }
+    if (/health.?sg|flutter|dart project|firebase mobile/.test(q)) {
+      return { reply: "Jasmine modernised e_Health SG, a Flutter and Dart mobile app with Firebase-backed profiles, Singapore health articles, and nearby hospital search using OneMap and Google Maps.", targetUrl: "e-health-sg.html" };
     }
     if (/what can|able to do|services|help me|build for me|capabilit|create/.test(q)) {
       return { reply: "Jasmine can help with website creation and revamps, responsive UX and content structure, OutSystems low-code solutions, AI-agent and workflow automation integration, Southeast Asian language data quality, and video or digital-content creation/editing. What are you hoping to make, who is it for, and what platform or deadline do you have in mind?", targetUrl: "about.html#skills" };

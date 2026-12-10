@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A technical case study of Jasmine Nguyen's Health SG Flutter and Dart mobile app modernization, including Firebase, health content, and location services." />
+  <title>e_Health SG Flutter &amp; Dart Project | Jasmine Nguyen</title>
+  <link rel="stylesheet" href="css/general.css" />
+  <link rel="stylesheet" href="css/scroll-interactions.css" />
+  <link rel="stylesheet" href="css/project.css" />
+  <link rel="stylesheet" href="css/health-sg.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+</head>
+<body>
+  <header class="topbar"><p><a href="mailto:nqnhu1@gmail.com">nqnhu1@gmail.com</a></p><p><a href="https://www.linkedin.com/in/hgnu412/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span> · </span><a href="https://github.com/Jasmine-sunday" target="_blank" rel="noopener noreferrer">GitHub</a></p></header>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand-mark" href="index.html" aria-label="Jasmine Nguyen home"><img src="images/logo.png" alt="JN logo" /><span>JASMINE NGUYEN<small>SOFTWARE ENGINEER &amp; AI INTEGRATOR</small></span></a>
+    <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="portfolio.html" class="active" aria-current="page">Portfolio</a></li><li><a href="about.html">About</a></li></ul>
+  </nav>
+
+  <main class="health-sg-page">
+    <header class="health-sg-hero">
+      <div>
+        <p class="eyebrow">Technical case study · Flutter &amp; Dart · Dec 2026</p>
+        <h1>e_Health SG: building across the mobile stack.</h1>
+        <p>I modernised a Flutter and Dart health app that brings together account and profile features, Singapore health articles, nearby hospital search, and care shortcuts. Working across the interface, Firebase services, external data, and Android setup helped me see how much of a mobile experience depends on the connections behind each screen.</p>
+        <div class="health-sg-tags"><span>Flutter</span><span>Dart 3</span><span>Firebase</span><span>REST APIs</span><span>Google Maps</span><span>Android</span></div>
+      </div>
+      <figure class="health-sg-visual"><img src="images/e-health-sg-illustration.svg" alt="Illustration of a mobile health app with article and hospital location panels" /><figcaption>Illustrative project graphic; not an app screenshot.</figcaption></figure>
+    </header>
+
+    <section class="health-sg-overview" aria-labelledby="health-sg-overview-title">
+      <p class="eyebrow">Product overview</p>
+      <h2 id="health-sg-overview-title">One app, several connected journeys.</h2>
+      <div class="health-sg-feature-grid">
+        <article><span>01</span><h3>Accounts &amp; profiles</h3><p>Firebase Authentication manages sign-in state. User profiles are stored in Cloud Firestore, with profile photos uploaded to Firebase Storage and their metadata associated with the signed-in user.</p></article>
+        <article><span>02</span><h3>Health content</h3><p>A configurable HTTPS feed supplies Singapore health articles. The app validates article links and publishers, filters for Singapore and health topics, and caches results for ten minutes.</p></article>
+        <article><span>03</span><h3>Nearby care</h3><p>A OneMap search retrieves nearby hospital results, while Google Maps presents a selected location. Care shortcuts and an urgent-care entry point keep key actions easy to reach.</p></article>
+      </div>
+    </section>
+
+    <section class="health-sg-architecture" aria-labelledby="health-sg-architecture-title">
+      <p class="eyebrow">How the pieces connect</p>
+      <h2 id="health-sg-architecture-title">From screen to service and back.</h2>
+      <p>The app separates Flutter screens from authentication, Firestore, upload, and HTTP service code. That structure makes each user journey easier to trace when checking where data comes from and which account it belongs to.</p>
+      <div class="health-sg-flow" aria-label="Health SG architecture overview">
+        <div><strong>Flutter UI</strong><span>Home · profile · articles · map</span></div><b aria-hidden="true">↔</b>
+        <div><strong>App services</strong><span>Auth · data · uploads · feed</span></div><b aria-hidden="true">↔</b>
+        <div><strong>External services</strong><span>Firebase · OneMap · Maps · feed API</span></div>
+      </div>
+    </section>
+
+    <section class="health-sg-reflection" aria-labelledby="health-sg-reflection-title">
+      <p class="eyebrow">Synthesis · reflection &amp; self-identity · agency</p>
+      <h2 id="health-sg-reflection-title">The data boundary is part of the user experience.</h2>
+      <div class="health-sg-reflection-grid">
+        <article><h3>What I changed</h3><p>During the modernization, I updated profile editing to use the selected Firestore document ID rather than assuming the Firebase user ID was also the document ID. Profile and image reads are scoped to the signed-in user.</p></article>
+        <article><h3>What I learned</h3><p>This helped me connect backend data modelling with a visible user outcome: an edit should update the correct person’s record. I now pay closer attention to the path from account identity, through a stored record, back to the screen.</p></article>
+        <article><h3>What I would do next</h3><p>I would validate profile and photo flows against a dedicated test Firebase project, then check the map and article journeys on a device. That would extend the existing UI-level checks to the services the app depends on.</p></article>
+      </div>
+      <div class="health-sg-vsks"><strong>VSKs developed</strong><a href="https://www.suss.edu.sg/docs/default-source/content-academics/new_eportfolio_info_sheet___updated_30_jan_2024.pdf#page=8" target="_blank" rel="noopener noreferrer">Digital &amp; Data Literacy</a><a href="https://www.suss.edu.sg/docs/default-source/content-academics/new_eportfolio_info_sheet___updated_30_jan_2024.pdf#page=8" target="_blank" rel="noopener noreferrer">Thinking Skills</a></div>
+    </section>
+
+    <section class="health-sg-evidence" aria-labelledby="health-sg-evidence-title">
+      <p class="eyebrow">Showcase · evidence</p>
+      <h2 id="health-sg-evidence-title">Code, configuration, and checks.</h2>
+      <p>The repository documents the Flutter app, Android configuration, server-side article feed setup, and widget tests. The current widget tests cover authentication navigation and session behavior; Firebase-backed profile and image flows should be checked with a test Firebase project.</p>
+      <a class="button" href="https://github.com/Jasmine-sunday/health-sg-flutter" target="_blank" rel="noopener noreferrer">Browse the current source on GitHub ↗</a>
+      <p class="health-sg-reference-link">The earlier project repository is available as <a href="https://github.com/jas-nqnhu/Health-SG_Dart_Flutter_Project" target="_blank" rel="noopener noreferrer">a reference ↗</a>.</p>
+    </section>
+
+    <a class="btn-video return-link" href="portfolio.html#health-sg">← Back to portfolio</a>
+  </main>
+  <footer><p>© 2026 Jasmine Nguyen <span>·</span> Built with purpose.</p></footer>
+  <script src="js/scroll-interactions.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+</body>
+</html>

@@ -386,14 +386,14 @@
 }
 
 @media(max-width:850px) {
-    .hero-scroll-stage{height:auto}
+    .hero-scroll-stage{--intro-reveal-distance:1250px;--intro-reveal-hold:420px;height:calc(100vh + var(--intro-reveal-distance) + var(--intro-reveal-hold));height:calc(100svh + var(--intro-reveal-distance) + var(--intro-reveal-hold))}
     .hero {
         grid-template-columns: 1fr;
         gap: 28px;
         padding-top: 32px
     }
 
-    .hero-scroll-stage>.hero{position:relative;top:auto;height:auto;min-height:0;padding:20px 0 48px}
+    .hero-scroll-stage>.hero{position:sticky;top:var(--mobile-sticky-offset,0px);height:calc(100vh - var(--mobile-sticky-offset,0px));height:calc(100svh - var(--mobile-sticky-offset,0px));min-height:0;padding:20px 0}
 
     .banner-swiper {
         height: 350px
@@ -427,13 +427,13 @@
     }
 
     .hero-scroll-stage>.hero{gap:14px}
-    .hero-scroll-stage .banner-swiper{height:clamp(300px,43svh,380px)}
+    .hero-scroll-stage .banner-swiper{height:clamp(390px,42svh,410px)}
 
     .banner-content {
         flex-direction: column-reverse;
         justify-content: flex-end;
-        gap: 16px;
-        padding: 22px 20px 50px
+        gap: 8px;
+        padding: 12px 18px 38px
     }
 
     .banner-text {
@@ -441,17 +441,22 @@
     }
 
     .banner-image {
-        width: 100%;
-        height: 130px;
-        max-height: 130px
+        width: min(100%, 160px);
+        height: auto;
+        aspect-ratio: 1 / 1;
+        max-height: none;
+        align-self: center
     }
 
+    .banner-image img { object-fit: contain; background: #fff }
+
     .banner-text h2 {
-        font-size: 22px
+        font-size: 20px
     }
 
     .banner-text p {
-        font-size: 12px
+        font-size: 11px;
+        line-height: 1.45
     }
 
     .hero-proof {
