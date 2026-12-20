@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">StaycationX booking platform</title>
+  <desc id="desc">A staycation search interface beside a booking record and server layers.</desc>
+  <rect width="900" height="600" fill="#e9f1ef"/>
+  <circle cx="760" cy="92" r="175" fill="#d2e2df"/>
+  <rect x="68" y="72" width="548" height="456" rx="28" fill="#fff" stroke="#cedbd8" stroke-width="3"/>
+  <rect x="68" y="72" width="548" height="70" rx="28" fill="#173e42"/>
+  <path d="M68 116h548v26H68z" fill="#173e42"/>
+  <text x="105" y="117" fill="#fff" font-family="Arial,sans-serif" font-size="26" font-weight="700">StaycationX</text>
+  <text x="106" y="190" fill="#173e42" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="2">FIND YOUR NEXT STAY</text>
+  <rect x="105" y="215" width="474" height="68" rx="12" fill="#f4f7f6" stroke="#d9e4e1" stroke-width="2"/>
+  <text x="128" y="242" fill="#6a7c78" font-family="Arial,sans-serif" font-size="14">DESTINATION</text>
+  <text x="128" y="267" fill="#233c3a" font-family="Arial,sans-serif" font-size="19" font-weight="700">Singapore staycation</text>
+  <rect x="105" y="303" width="225" height="76" rx="12" fill="#f4f7f6" stroke="#d9e4e1" stroke-width="2"/>
+  <text x="128" y="332" fill="#6a7c78" font-family="Arial,sans-serif" font-size="14">CHECK-IN</text>
+  <text x="128" y="359" fill="#233c3a" font-family="Arial,sans-serif" font-size="18" font-weight="700">Choose a date</text>
+  <rect x="350" y="303" width="229" height="76" rx="12" fill="#f4f7f6" stroke="#d9e4e1" stroke-width="2"/>
+  <text x="373" y="332" fill="#6a7c78" font-family="Arial,sans-serif" font-size="14">PACKAGE</text>
+  <text x="373" y="359" fill="#233c3a" font-family="Arial,sans-serif" font-size="18" font-weight="700">Browse hotels</text>
+  <rect x="105" y="405" width="474" height="75" rx="14" fill="#173e42"/>
+  <text x="148" y="452" fill="#fff" font-family="Arial,sans-serif" font-size="20" font-weight="700">EXPLORE STAYS</text>
+  <path d="M420 443h105m-18-18 18 18-18 18" fill="none" stroke="#c3ded6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="650" y="192" width="196" height="278" rx="24" fill="#fff" stroke="#cedbd8" stroke-width="3"/>
+  <rect x="676" y="220" width="144" height="74" rx="14" fill="#d9ebe6"/>
+  <path d="M690 269l34-31 27 22 22-17 34 26" fill="none" stroke="#4f8c7c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="676" y="328" fill="#637873" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1">BOOKING RECORD</text>
+  <path d="M676 347h138m-138 24h104m-104 24h124" stroke="#d8e1de" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="692" cy="438" r="14" fill="#438a70"/>
+  <path d="m686 438 4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="716" y="444" fill="#3d695d" font-family="Arial,sans-serif" font-size="15" font-weight="700">SAVED</text>
+</svg>

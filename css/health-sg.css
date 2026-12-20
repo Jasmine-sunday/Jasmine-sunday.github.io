@@ -34,8 +34,8 @@
 .health-sg-evidence>p:not(.eyebrow){max-width:850px;margin-bottom:18px}
 .health-sg-evidence .button{color:#fff}
 .health-sg-page .return-link{margin:0 0 10px}
-.health-sg-portfolio-card .eportfolio-image{display:flex;align-items:center;min-height:220px;background:#e5f4e9}
-.health-sg-portfolio-card .eportfolio-image img{width:100%;height:auto;min-height:0;max-height:none;object-fit:contain}
+.health-sg-portfolio-card .eportfolio-image{display:flex;align-items:center;justify-content:center;height:330px;min-height:220px;background:#e5f4e9}
+.health-sg-portfolio-card .eportfolio-image img{width:auto;height:100%;max-width:100%;min-height:0;max-height:none;object-fit:contain}
 .health-sg-portfolio-card .eportfolio-card-copy{display:flex;flex-direction:column;align-items:flex-start}
 .health-sg-project-details{display:grid;grid-template-columns:1fr;gap:9px;width:100%;margin:15px 0 18px;padding:13px 15px;border-left:3px solid #4eaa90;border-radius:0 10px 10px 0;background:#f3f8f4}
 .health-sg-project-details div{display:grid;grid-template-columns:84px 1fr;gap:10px}

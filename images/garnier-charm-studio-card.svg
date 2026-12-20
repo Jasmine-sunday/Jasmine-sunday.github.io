@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Garnier G×U Charm Studio</title>
+  <desc id="desc">A 3D Garnier product charm with customizable clips, decorations, and metal finishes.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#edf8ed"/><stop offset="1" stop-color="#faf6e8"/></linearGradient>
+    <linearGradient id="tube" x2="1"><stop stop-color="#f5f0c7"/><stop offset=".5" stop-color="#fffde9"/><stop offset="1" stop-color="#ded998"/></linearGradient>
+    <linearGradient id="metal" x2="1"><stop stop-color="#a5ada7"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#9ba59e"/></linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#bg)"/>
+  <circle cx="435" cy="285" r="235" fill="#e2f0d8"/>
+  <text x="64" y="72" fill="#165b3b" font-family="Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="3">G×U · GARNIER CHARM STUDIO</text>
+  <text x="64" y="111" fill="#51715e" font-family="Arial,sans-serif" font-size="16">Make your everyday essential your own.</text>
+  <ellipse cx="425" cy="489" rx="210" ry="26" fill="#b8cbb6" opacity=".38"/>
+  <!-- tube-shaped product charm -->
+  <path d="M355 198Q355 179 375 179h111q20 0 20 19v220q0 18-20 18H375q-20 0-20-18z" fill="url(#tube)" stroke="#8aa78b" stroke-width="4"/>
+  <path d="M365 199h131v39H365z" fill="#b8d89e"/>
+  <path d="M365 419h131v17q0 12-12 12H377q-12 0-12-12z" fill="#d6bd7b"/>
+  <text x="430" y="222" text-anchor="middle" fill="#1c5e3a" font-family="Arial,sans-serif" font-size="18" font-weight="800" letter-spacing="2">GARNIER</text>
+  <text x="430" y="282" text-anchor="middle" fill="#1c5e3a" font-family="Arial,sans-serif" font-size="31" font-weight="800">SUPER UV</text>
+  <text x="430" y="311" text-anchor="middle" fill="#557b5e" font-family="Arial,sans-serif" font-size="15" font-weight="700">DAILY SUN CARE</text>
+  <circle cx="430" cy="361" r="26" fill="#88b875" opacity=".9"/>
+  <path d="M430 341c-18 16-13 32 0 40 13-8 18-24 0-40zm-17 21c13 0 20 6 23 18" fill="none" stroke="#f8f5d9" stroke-width="4" stroke-linecap="round"/>
+  <!-- clip and loop -->
+  <path d="M416 177v-25q0-22 22-22t22 22v17" fill="none" stroke="url(#metal)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M457 169c23-13 42 5 33 24-5 11-17 13-29 6" fill="none" stroke="#87958c" stroke-width="8" stroke-linecap="round"/>
+  <!-- heart charm -->
+  <path d="M517 193c-8-12-27-5-24 10 2 9 17 20 24 24 7-4 22-15 24-24 3-15-16-22-24-10z" fill="#ee7180" stroke="#ce5267" stroke-width="3"/>
+  <circle cx="518" cy="194" r="4" fill="url(#metal)"/>
+  <!-- customization panel -->
+  <rect x="625" y="153" width="214" height="320" rx="22" fill="#fff" stroke="#dce8d8" stroke-width="3"/>
+  <text x="652" y="193" fill="#244e37" font-family="Arial,sans-serif" font-size="15" font-weight="800" letter-spacing="1">CUSTOMIZE</text>
+  <text x="652" y="232" fill="#6c7d70" font-family="Arial,sans-serif" font-size="12" font-weight="700">PRODUCT</text>
+  <rect x="650" y="247" width="164" height="41" rx="10" fill="#eaf4e7" stroke="#76aa76" stroke-width="2"/>
+  <text x="668" y="273" fill="#285b3a" font-family="Arial,sans-serif" font-size="15" font-weight="700">Super UV</text>
+  <text x="652" y="323" fill="#6c7d70" font-family="Arial,sans-serif" font-size="12" font-weight="700">DANGLE CHARM</text>
+  <circle cx="671" cy="355" r="16" fill="#ed7180"/><path d="M671 350c-5-8-13-3-12 3 0 5 8 10 12 13 4-3 12-8 12-13 1-6-7-11-12-3z" fill="#fff"/>
+  <circle cx="722" cy="355" r="16" fill="#f2ca60"/><path d="m722 343 4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z" fill="#fff"/>
+  <circle cx="773" cy="355" r="16" fill="#9bc7ba"/><path d="M773 344v22m-11-11h22m-19-8 16 16m0-16-16 16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <text x="652" y="407" fill="#6c7d70" font-family="Arial,sans-serif" font-size="12" font-weight="700">HARDWARE</text>
+  <circle cx="674" cy="438" r="13" fill="url(#metal)" stroke="#aab3ad"/>
+  <circle cx="717" cy="438" r="13" fill="#dfbb60" stroke="#b69b4b"/>
+  <circle cx="760" cy="438" r="13" fill="#d5a0a1" stroke="#b97e82"/>
+  <path d="M113 512h634" stroke="#bed1bc" stroke-width="2" stroke-dasharray="5 9"/>
+  <text x="450" y="550" text-anchor="middle" fill="#477153" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">PRODUCT · CHARM · FINISH · ENGRAVING</text>
+</svg>

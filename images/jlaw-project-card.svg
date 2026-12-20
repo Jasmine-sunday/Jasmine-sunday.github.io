@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">JLaw legal practice app</title>
+  <desc id="desc">A legal study dashboard with a Vietnamese quiz card, timer, and progress marks.</desc>
+  <rect width="900" height="600" fill="#f2efe8"/>
+  <circle cx="756" cy="96" r="170" fill="#e3ddd0"/>
+  <rect x="84" y="76" width="732" height="448" rx="30" fill="#fff" stroke="#d8d2c7" stroke-width="3"/>
+  <rect x="84" y="76" width="732" height="74" rx="30" fill="#171717"/>
+  <path d="M84 120h732v30H84z" fill="#171717"/>
+  <circle cx="128" cy="113" r="17" fill="#f5f1e9"/>
+  <path d="M128 98v30m-13-21h26m-25 16c4 9 10 9 14 0m-26 9h22m-2-9c4 9 10 9 14 0m-4 9h22" fill="none" stroke="#171717" stroke-width="3" stroke-linecap="round"/>
+  <text x="164" y="121" fill="#fff" font-family="Arial,sans-serif" font-size="28" font-weight="700">JLAW</text>
+  <text x="681" y="119" fill="#d8d2c7" font-family="Arial,sans-serif" font-size="17" letter-spacing="2">LUYỆN TẬP</text>
+  <text x="126" y="207" fill="#78746c" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="2">BÀI TẬP CỦA BẠN</text>
+  <text x="126" y="250" fill="#222" font-family="Arial,sans-serif" font-size="30" font-weight="700">Pháp luật đại cương · Bài 1</text>
+  <rect x="126" y="277" width="648" height="100" rx="16" fill="#f7f5f0"/>
+  <text x="151" y="316" fill="#35332e" font-family="Arial,sans-serif" font-size="20" font-weight="700">Theo nguyên tắc pháp chế, cơ quan nhà nước</text>
+  <text x="151" y="346" fill="#35332e" font-family="Arial,sans-serif" font-size="20">phải hoạt động trên cơ sở nào?</text>
+  <rect x="126" y="401" width="300" height="54" rx="12" fill="#f4f1eb" stroke="#ded9cf" stroke-width="2"/>
+  <circle cx="154" cy="428" r="10" fill="#b4aa98"/>
+  <text x="178" y="435" fill="#4f4b43" font-family="Arial,sans-serif" font-size="17">Ý chí cá nhân</text>
+  <rect x="448" y="401" width="326" height="54" rx="12" fill="#e4f2eb" stroke="#68a78a" stroke-width="2"/>
+  <circle cx="476" cy="428" r="10" fill="#398b67"/>
+  <text x="500" y="435" fill="#276549" font-family="Arial,sans-serif" font-size="17" font-weight="700">Hiến pháp và pháp luật</text>
+  <rect x="126" y="481" width="648" height="8" rx="4" fill="#e6e2da"/>
+  <rect x="126" y="481" width="412" height="8" rx="4" fill="#398b67"/>
+</svg>
