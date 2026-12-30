@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/scroll-interactions.css" />
 
 
+  <link rel="stylesheet" href="css/project-stack.css" />
   <link rel="stylesheet" href="css/chatbot.css" />
 <style>
 #journal{--pine:#124e43;--rose:#b9314d;color:#192f2d;max-width:1190px;padding-top:26px}
@@ -50,7 +51,7 @@
   </nav></header>
 
   <main id="journal">
-    <div class="project-action-row"><a class="project-action return-link" href="portfolio.html#nanyang-healthcare"><span aria-hidden="true">←</span> Back to portfolio</a> <a class="project-action" href="https://github.com/Jasmine-sunday/NodeJS_MongoDB_Project" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a></div>
+    <div class="project-action-row"><a class="project-action return-link" href="portfolio.html#nanyang-healthcare"><span aria-hidden="true">←</span> Back to portfolio</a> <div class="project-action-links"><a class="project-action" href="nanyang-healthcare-demo.html">Try the interactive demo <span aria-hidden="true">↗</span></a> <a class="project-action" href="https://github.com/Jasmine-sunday/NodeJS_MongoDB_Project" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a></div></div>
 
 <section class="split">
 <div><div class="mark">01 / The beginning · NYP · 2022</div>
@@ -61,6 +62,31 @@
 <figure class="paper"><a class="shot" id="zoom" href="images/nh-login.png" target="_blank" rel="noopener"><img id="screen" src="images/nh-login.png" alt="Nanyang Healthcare sign-in form with a coral Hello, Friend panel"></a>
 <button type="button" aria-pressed="true" data-view="login">Sign in</button> <button type="button" aria-pressed="false" data-view="addAppointment">Appointment form</button>
 <figcaption>Our original interface, captured from the project files. Select the image to open it full size.</figcaption></figure>
+</section>
+<section class="project-stack" aria-labelledby="nanyang-stack-title">
+  <div class="project-stack-head">
+    <div><h2 id="nanyang-stack-title">Nanyang Healthcare stack</h2></div>
+    <p>A server-rendered web application connecting forms, authentication, controllers, and MongoDB records.</p>
+  </div>
+  <div class="project-stack-groups">
+    <section class="project-stack-group">
+      <h3>Web application</h3>
+      <div class="project-stack-items">
+        <div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/html5" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>HTML</strong><small>Forms and pages</small></span></div>
+        <div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/css3" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>CSS</strong><small>Interface styling</small></span></div>
+        <div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/javascript" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>JavaScript</strong><small>Application logic</small></span></div>
+        <div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/nodedotjs" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>Node.js + Express</strong><small>Server and routes</small></span></div>
+      </div>
+    </section>
+    <section class="project-stack-group">
+      <h3>Data and testing</h3>
+      <div class="project-stack-items">
+        <div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/mongodb" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>MongoDB + Mongoose</strong><small>Document storage and models</small></span></div>
+        <div class="project-stack-item"><span class="project-stack-label"><strong>bcrypt</strong><small>Password hashing and checks</small></span></div>
+        <div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/postman" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>Postman</strong><small>Backend request testing</small></span></div>
+      </div>
+    </section>
+  </div>
 </section>
 <section class="split"><div><div class="mark">02 / My contribution</div><h2>My part of the app</h2></div>
 <div><p>I worked mainly on the backend and designed parts of the interface. One feature I coded was login. I had to check the password against the saved hash and make sure the app could recognise the user after they signed in.</p>
@@ -143,3 +169,4 @@ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
   <script src="js/chatbot.js" defer></script>
 </body>
 </html>
+
