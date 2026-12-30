@@ -1,268 +1,156 @@
 (() => {
-  // 1. Worker Endpoint Configuration
-  const ENDPOINT = window.PORTFOLIO_CHAT_API_ENDPOINT || "https://portfolio-chatbot-worker.nqnhu1.workers.dev";
-
-  // 2. Allowed destinations for on-page scrolling or routing
+  // Local, extractive RAG: retrieve portfolio evidence and respond only with its facts.
   const destinations = new Set([
     "about.html#skills", "about.html#experience", "about.html#certificates", "about.html#contact",
-    "portfolio.html#projects", "portfolio.html#her-code", "huawei-competition.html",
-    "herephogood3.html", "e-health-sg.html", "social-impact.html#her-code", "social-impact.html#dell-innovatefest",
+    "portfolio.html#projects", "portfolio.html#her-code", "portfolio.html#health-sg",
+    "portfolio.html#staycationx", "portfolio.html#garnier-charm-studio", "staycationx.html",
+    "huawei-competition.html", "herephogood3.html", "e-health-sg.html", "garnier-charm-studio.html",
+    "nie351.html", "social-impact.html#her-code", "social-impact.html#dell-innovatefest",
     "suss-revamp.html", "index.html#projects", "index.html#contact",
     "https://www.linkedin.com/in/hgnu412/", "https://github.com/Jasmine-sunday"
   ]);
 
-  // 3. UI Template
-  const flower = '<span class="pc-jasmine" aria-hidden="true"><i class="pc-petal petal-top"></i><i class="pc-petal petal-right-top"></i><i class="pc-petal petal-right-bottom"></i><i class="pc-petal petal-left-bottom"></i><i class="pc-petal petal-left-top"></i><b class="pc-flower-face"></b><em class="pc-leaf"></em></span>';
-  const styles = `
-    <button class="pc-launch" type="button" aria-label="Open portfolio assistant" aria-expanded="false">
-      ${flower}
-      <span class="pc-launch-label">Jasmine's AI Buddy</span>
-    </button>
-    <section class="pc-panel" role="dialog" aria-label="Jasmine's portfolio assistant" aria-modal="false" hidden>
-      <header class="pc-header">
-        <div class="pc-heading">
-          ${flower.replace('pc-jasmine"', 'pc-jasmine pc-jasmine-small"')}
-          <div>
-            <span class="pc-kicker">JASMINE’S AI BUDDY</span>
-            <h2>What can I help you find?</h2>
-          </div>
-        </div>
-        <button class="pc-close" type="button" aria-label="Close chat">×</button>
-      </header>
-      <div class="pc-messages" aria-live="polite" aria-relevant="additions">
-        <div class="pc-message pc-bot">Hi! I can answer questions about Jasmine's experience, technical skills, or guide you around her portfolio. 🌼</div>
-      </div>
-      <div class="pc-quick">
-        <button type="button">What can Jasmine help me build?</button>
-        <button type="button">Is Jasmine suitable for a full-stack role?</button>
-      </div>
-      <form class="pc-form">
-        <label class="pc-sr-only" for="pc-input">Your question</label>
-        <input id="pc-input" name="message" maxlength="1000" placeholder="Ask your AI buddy…" autocomplete="off" required>
-        <button type="submit" aria-label="Send message">↑</button>
-      </form>
-      <p class="pc-footnote">Answers are based on Jasmine’s portfolio.</p>
-    </section>
-  `;
-  document.body.insertAdjacentHTML("beforeend", styles);
+  // Curated evidence chunks from the local portfolio. Keep answers factual and link to the source page.
+  const knowledge = [
+    { title: "Profile and capabilities", tags: "profile skills build services capability front end frontend web UX UI website automation AI agent OutSystems workflow integration", answer: "Jasmine is a software engineer and AI integrator. Her work includes responsive web development and UX, OutSystems applications, workflow automation, AI-agent integration, and Southeast Asian language data quality.", target: "about.html#skills" },
+    { title: "What Jasmine has built", tags: "built build creates created made developed implemented projects examples apps websites prototype portfolio what has", answer: "Jasmine has worked on several kinds of projects: she modernised the e_Health SG Flutter and Dart mobile app; built StaycationX, a Flask and MongoDB staycation-booking application; and contributed as the ICT student to the Garnier G×U Charm Studio team project, using Three.js for an interactive 3D prototype. She has also worked on the SUSS Graduate Studies website, contributed to Her Code and IM-FIT team concepts, and built earlier sensor and electronics projects including a Smart Urban Planter concept and a remote sliding-door control system. The portfolio project cards link to the full details and her specific contributions.", target: "portfolio.html#projects" },
+    { title: "Technologies and what Jasmine builds", tags: "technology technologies tech stack programming languages developer engineer framework tools Arduino Raspberry Pi Node.js Flask MongoDB Python Dart JavaScript HTML CSS", answer: "Jasmine builds responsive websites, mobile apps, API-backed services, interactive 3D prototypes, AI-assisted concepts, and sensor projects. Technologies shown across her project pages include HTML, CSS, JavaScript, Python, Dart, Flutter, Flask, Node.js, MongoDB, Firebase, Three.js, Arduino, and Raspberry Pi. Open the project pages for each project's specific technology map.", target: "portfolio.html#projects" },
+    { title: "Full-stack experience", tags: "full stack fullstack backend back end API database role hire", answer: "Jasmine has worked across web interfaces, data, APIs, and cloud services, with professional depth in web design, OutSystems low-code systems, and AI workflows. Her portfolio demonstrates Flutter and Firebase, Flask and MongoDB, and JavaScript projects. For a role requiring deep production back-end ownership, the specific scope should be discussed.", target: "about.html#skills" },
+    { title: "Education", tags: "education school study degree diploma SUSS NYP scholarship ASEAN", answer: "Jasmine studies Information & Communication Technology at SUSS with a minor in Generative Artificial Intelligence. She holds a Diploma in Multimedia & Infocomm Technology from Nanyang Polytechnic and received the ASEAN Undergraduate Scholarship.", target: "about.html#experience" },
+    { title: "Work experience", tags: "experience work history intern employment ST Engineering AI Singapore NTT SUSS content", answer: "Jasmine’s experience includes software engineering and AI work at ST Engineering, Vietnamese-language data quality work at AI Singapore, digital content and website work at SUSS Graduate Studies, and a software engineering internship at NTT DATA Singapore.", target: "about.html#experience" },
+    { title: "Certificates and awards", tags: "certificate credential certification AWS Huawei Google Gemini educator competition award second prize", answer: "Jasmine lists AWS Certified Cloud Practitioner, Huawei Cloud Service Computing Micro-Certification, Google Gemini Certified Educator, and the SCS-AWS GenAI Foundational Programme. Her team also won Second Prize in the Huawei ICT Competition Global Final Cloud Track.", target: "about.html#certificates" },
+    { title: "Contact Jasmine", tags: "contact email LinkedIn github reach connect", answer: "You can contact Jasmine at nqnhu1@gmail.com, connect on LinkedIn, or browse her projects on GitHub.", target: "about.html#contact" },
+    { title: "e_Health SG Flutter app", tags: "health SG Flutter Dart Firebase mobile Android Firestore Storage OneMap map hospital article", answer: "Jasmine modernised e_Health SG, a Flutter and Dart mobile app. It brings together Firebase authentication and profiles, Singapore health articles, nearby hospital search with OneMap, and Google Maps. Its project page explains the architecture and the profile data-boundary learning.", target: "e-health-sg.html" },
+    { title: "Garnier G×U Charm Studio", tags: "Garnier charm studio Three.js 3D AI mascot character PNG model product design marketing MKT BA business analysis team", answer: "The Garnier G×U Charm Studio is a team product-design concept with an interactive 3D charm configurator. Jasmine learned to work across Marketing and Business Analysis, use Three.js for the 3D experience, and explore AI-created character concepts moving from a 2D PNG toward a 3D mascot. The project page includes the presentation and prototype.", target: "garnier-charm-studio.html" },
+    { title: "StaycationX", tags: "StaycationX Flask Python MongoDB MongoEngine REST API Docker Nginx booking hotel full stack", answer: "StaycationX is a Flask and MongoDB staycation booking system. It includes account registration and login, hotel-package browsing, booking create/read/update/delete flows, and token-based API routes. The project uses MongoEngine, Docker, and Nginx. Its case study explains the booking lifecycle and the learning from following a user action through the stack.", target: "staycationx.html" },
+    { title: "Huawei ICT Competition", tags: "Huawei cloud competition global final Shenzhen second prize team high availability multi region failover AI monitoring", answer: "Jasmine’s team won Second Prize in the Huawei ICT Competition 2025–2026 Global Final Cloud Track. Their challenge involved designing a high-availability, multi-region cloud topology with automated failover and AI performance monitoring. Jasmine’s reflection discusses system reasoning and team communication.", target: "huawei-competition.html" },
+    { title: "NIE351 Manila learning", tags: "NIE351 Manila Bahay Pagasa Navotas visit children community intercultural systems thinking empathy", answer: "During NIE351’s Manila learning visit to Bahay Pag-Asa in Navotas, Jasmine listened to young people and community members. The experience challenged assumptions she had formed from media portrayals and helped her connect social and economic conditions with the importance of listening before proposing solutions.", target: "nie351.html" },
+    { title: "HerePhoGood3 volunteering", tags: "volunteer volunteering HerePhoGood3 Youth Corps Vietnam Trà Vinh service library school STEM sustainability English carnival", answer: "Jasmine volunteered with Youth Corps Singapore on HerePhoGood3, a cross-cultural service-learning project in Trà Vinh, Vietnam. The 28-member team worked with Eco Vietnam Group and the Hoa Tan community on school learning activities, a community-library entrance gate, playground murals, and a student welfare carnival.", target: "herephogood3.html" },
+    { title: "Social-impact projects", tags: "Her Code breast cancer patient emotional check in resources IM-FIT Dell InnovateFest seniors isolation social physical activity", answer: "Jasmine’s social-impact projects include Her Code, Her Cause, a supportive app concept for breast cancer patients, and IM-FIT, a web concept encouraging social and physical activity among seniors. Their project page reflects on designing around human needs.", target: "social-impact.html#her-code" },
+    { title: "SUSS Graduate Studies website", tags: "SUSS Graduate Studies website revamp redesign UX UI content navigation prospective students HTML CSS", answer: "Jasmine worked on the SUSS Graduate Studies website and digital content, applying UX principles to information structure, navigation, and clarity for prospective students. The case study describes how she considered whether people could find and use information confidently.", target: "suss-revamp.html" },
+    { title: "Portfolio navigation", tags: "portfolio projects work showcase browse navigation", answer: "Jasmine’s portfolio includes technical projects, service learning, competition reflections, and professional work. Choose a project card to read its full case study or use the About page for her experience, skills, and credentials.", target: "portfolio.html#projects" }
+  ];
 
-  // 4. Element Selectors & State
+  const synonyms = {
+    developer: ["software", "engineer"], programmer: ["software", "developer"], coding: ["development", "programming"],
+    built: ["build", "create", "created", "made", "developed", "implemented", "project", "projects"],
+    frontend: ["front", "end", "web", "UX"], backend: ["back", "end", "API", "database"],
+    ai: ["artificial", "intelligence", "generative", "mascot", "character"], mascot: ["character", "AI", "3D"],
+    threejs: ["three", "js", "3D"], "3d": ["three", "js", "model", "mascot"],
+    volunteer: ["volunteering", "service", "community"], kids: ["children", "young", "people"],
+    job: ["work", "experience", "role"], hire: ["role", "skills", "experience"],
+    marketing: ["MKT", "brand", "audience"], business: ["analysis", "BA", "team"],
+    mobile: ["Flutter", "Dart", "Android"], hospital: ["OneMap", "maps", "care"],
+    award: ["Huawei", "prize", "competition"], contact: ["email", "LinkedIn"],
+    teamwork: ["team", "collaboration"], collaborate: ["team", "collaboration"], learned: ["learning"],
+    technologies: ["technology", "tools", "stack"], tools: ["technology", "stack"], projects: ["project", "work"]
+  };
+  const stopWords = new Set("a an and are as at be can do does for from how i in is it me my of on or she tell that the their them they this to was what when where which who with you your jasmine about please her has have".split(" "));
+  const normalize = value => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const tokenize = value => (normalize(value).match(/[a-z0-9+#]+/g) || []).map(token => {
+    if (token.length > 4 && token.endsWith("ies")) return `${token.slice(0, -3)}y`;
+    if (token.length > 3 && token.endsWith("s") && !token.endsWith("ss")) return token.slice(0, -1);
+    return token;
+  });
+  const flower = '<span class="pc-jasmine" aria-hidden="true"><i class="pc-petal petal-top"></i><i class="pc-petal petal-right-top"></i><i class="pc-petal petal-right-bottom"></i><i class="pc-petal petal-left-bottom"></i><i class="pc-petal petal-left-top"></i><b class="pc-flower-face"></b><em class="pc-leaf"></em></span>';
+  const template = `
+    <button class="pc-launch" type="button" aria-label="Open portfolio guide" aria-expanded="false">${flower}<span class="pc-launch-label">Jasmine's Portfolio Guide</span></button>
+    <section class="pc-panel" role="dialog" aria-label="Jasmine's portfolio guide" aria-modal="false" hidden>
+      <header class="pc-header"><div class="pc-heading">${flower.replace('pc-jasmine"', 'pc-jasmine pc-jasmine-small"')}<div><span class="pc-kicker">LOCAL PORTFOLIO GUIDE</span><h2>What can I help you find?</h2></div></div><button class="pc-close" type="button" aria-label="Close chat">×</button></header>
+      <div class="pc-messages" aria-live="polite" aria-relevant="additions"><div class="pc-message pc-bot">Hi! Ask me about Jasmine’s projects, experience, skills, or education. I search the portfolio locally, so no AI API or credits are needed. 🌼</div></div>
+      <div class="pc-quick"><button type="button">What has Jasmine built?</button><button type="button">Tell me about the Garnier project</button></div>
+      <form class="pc-form"><label class="pc-sr-only" for="pc-input">Your question</label><input id="pc-input" name="message" maxlength="1000" placeholder="Ask about the portfolio…" autocomplete="off" required><button type="submit" aria-label="Search portfolio">↑</button></form>
+      <p class="pc-footnote">Local retrieval from Jasmine’s portfolio · No external AI service</p>
+    </section>`;
+  document.body.insertAdjacentHTML("beforeend", template);
+
   const launch = document.querySelector(".pc-launch");
   const panel = document.querySelector(".pc-panel");
   const feed = document.querySelector(".pc-messages");
   const form = document.querySelector(".pc-form");
   const input = document.querySelector("#pc-input");
-  const chatHistory = [];
 
-  // 5. Open / Close Dialog
   function openChat(open) {
     panel.hidden = !open;
     launch.setAttribute("aria-expanded", String(open));
-    launch.setAttribute("aria-label", open ? "Close portfolio assistant" : "Open portfolio assistant");
+    launch.setAttribute("aria-label", open ? "Close portfolio guide" : "Open portfolio guide");
     if (open) input.focus();
   }
-
   launch.addEventListener("click", () => openChat(panel.hidden));
   document.querySelector(".pc-close").addEventListener("click", () => openChat(false));
 
-  document.querySelectorAll(".pc-quick button").forEach((button) => {
-    button.addEventListener("click", () => {
-      input.value = button.textContent.includes("full-stack")
-        ? "Is Jasmine suitable for a full-stack role?"
-        : "What can Jasmine help me build?";
-      form.requestSubmit();
-    });
-  });
-
-  // 6. Cost & Spam Protection (Topic Check + Rate Limiter)
-  function isRelevantQuery(question) {
-    const q = question.toLowerCase();
-    const relevantKeywords = [
-      "jasmine", "nguyen", "you", "she", "her", "your", "who are you",
-      "experience", "work", "job", "role", "hire", "intern", "career",
-      "project", "portfolio", "skills", "tech", "stack", "full-stack", "fullstack", "front-end", "back-end",
-      "education", "degree", "diploma", "suss", "nyp", "scholar", "gpa",
-      "huawei", "st engineering", "ai singapore", "ntt", "bizgram",
-      "outsystems", "cloud", "aws", "python", "html", "css", "javascript", "ai", "llm",
-      "contact", "email", "linkedin", "github", "resume", "cv",
-      "about", "help", "build", "services", "im-fit", "her code", "certificate", "credential", "certification", "volunteer", "volunteering", "herephogood", "youth corps"
-    ];
-    return relevantKeywords.some(keyword => q.includes(keyword));
-  }
-
-  function checkRateLimit() {
-    const MAX_QUESTIONS_PER_SESSION = 12;
-    const currentCount = parseInt(sessionStorage.getItem("portfolio_chat_count") || "0", 10);
-    if (currentCount >= MAX_QUESTIONS_PER_SESSION) {
-      return false;
-    }
-    sessionStorage.setItem("portfolio_chat_count", (currentCount + 1).toString());
-    return true;
-  }
-
-  // 7. Message Rendering & On-Page Navigation
   function addMessage(text, role, targetUrl) {
     const bubble = document.createElement("div");
     bubble.className = `pc-message ${role === "user" ? "pc-user" : "pc-bot"}`;
     bubble.textContent = text;
-
     if (targetUrl && destinations.has(targetUrl)) {
       const action = document.createElement("a");
       action.className = "pc-action";
-      action.textContent = targetUrl.startsWith("https:") ? "Open link ↗" : "Go to this section →";
+      action.textContent = targetUrl.startsWith("https:") ? "Open link ↗" : "Read more →";
       action.href = targetUrl;
-
-      if (targetUrl.startsWith("https:")) {
-        action.target = "_blank";
-        action.rel = "noopener noreferrer";
-      }
-
-      action.addEventListener("click", (event) => {
+      if (targetUrl.startsWith("https:")) { action.target = "_blank"; action.rel = "noopener noreferrer"; }
+      action.addEventListener("click", event => {
         const [page, anchor] = targetUrl.split("#");
         const currentPage = location.pathname.split("/").pop() || "index.html";
-        if (anchor && (page === currentPage || page === "")) {
+        if (anchor && page === currentPage) {
           const section = document.getElementById(anchor);
-          if (section) {
-            event.preventDefault();
-            section.scrollIntoView({ behavior: "smooth" });
-            window.history.pushState(null, "", `#${anchor}`);
-            openChat(false);
-          }
+          if (section) { event.preventDefault(); section.scrollIntoView({ behavior: "smooth" }); window.history.pushState(null, "", `#${anchor}`); openChat(false); }
         }
       });
-
       bubble.append(action);
     }
-
     feed.append(bubble);
     feed.scrollTop = feed.scrollHeight;
   }
 
-  function followCurrentPageTarget(targetUrl) {
-    if (!targetUrl || targetUrl.startsWith("https:")) return;
-    const [page, anchor] = targetUrl.split("#");
-    const currentPage = location.pathname.split("/").pop() || "index.html";
-    if (anchor && (page === currentPage || page === "")) {
-      const section = document.getElementById(anchor);
-      if (section) {
-        setTimeout(() => section.scrollIntoView({ behavior: "smooth" }), 200);
-        window.history.pushState(null, "", `#${anchor}`);
-      }
+  function retrieve(question) {
+    const queryTerms = tokenize(question).filter(term => !stopWords.has(term));
+    const expanded = new Set(queryTerms);
+    queryTerms.forEach(term => (synonyms[term] || []).forEach(alias => tokenize(alias).forEach(token => expanded.add(token))));
+    const normalizedQuestion = normalize(question).trim();
+    const ranked = knowledge.map(item => {
+      const text = normalize(`${item.title} ${item.tags} ${item.answer}`);
+      const terms = new Set(tokenize(text));
+      let score = 0;
+      expanded.forEach(term => { if (terms.has(term)) score += queryTerms.includes(term) ? 2 : 0.8; });
+      const normalizedTitle = normalize(item.title);
+      if (normalizedQuestion.length > 3 && normalizedTitle.includes(normalizedQuestion)) score += 4;
+      return { item, score };
+    }).sort((a, b) => b.score - a.score);
+    if (!ranked.length || ranked[0].score < 1.3) {
+      return { reply: "I couldn’t find a close match in the portfolio. Try asking about a project, skill, job, education, certificate, or contact detail.", targetUrl: "portfolio.html#projects" };
     }
+    const best = ranked[0];
+    const second = ranked[1];
+    const includeSecond = second && second.score >= 3.5 && second.score >= best.score * 0.58;
+    const selected = includeSecond ? [best.item, second.item] : [best.item];
+    return { reply: selected.map(item => item.answer).join(" "), targetUrl: best.item.target };
   }
 
-  // 8. Offline / Local Fallback Rules
-  function localAnswer(question) {
-    const q = question.toLowerCase();
-    if (/certif|credential|aws|gemini educator/.test(q)) {
-      return { reply: "Jasmine’s listed technology credentials include Huawei Cloud Service Computing Micro-Certification, AWS Certified Cloud Practitioner, and Google Gemini Certified Educator. Her Huawei ICT Competition Global Final Second Prize is also documented on the About page.", targetUrl: "about.html#certificates" };
-    }
-    if (/volunteer|herephogood|youth corps|vietnam service/.test(q)) {
-      return { reply: "Jasmine volunteered with Youth Corps Singapore on HerePhoGood3, a cross-cultural service-learning project in Trà Vinh, Vietnam. The team supported school learning activities and community infrastructure with Eco Vietnam Group.", targetUrl: "herephogood3.html" };
-    }
-    if (/health.?sg|flutter|dart project|firebase mobile/.test(q)) {
-      return { reply: "Jasmine modernised e_Health SG, a Flutter and Dart mobile app with Firebase-backed profiles, Singapore health articles, and nearby hospital search using OneMap and Google Maps.", targetUrl: "e-health-sg.html" };
-    }
-    if (/what can|able to do|services|help me|build for me|capabilit|create/.test(q)) {
-      return { reply: "Jasmine can help with website creation and revamps, responsive UX and content structure, OutSystems low-code solutions, AI-agent and workflow automation integration, Southeast Asian language data quality, and video or digital-content creation/editing. What are you hoping to make, who is it for, and what platform or deadline do you have in mind?", targetUrl: "about.html#skills" };
-    }
-    if (/full.?stack|backend|back-end|role|hire|suitable/.test(q)) {
-      return { reply: "Jasmine has a solid foundation for a full-stack role: she has built web experiences with HTML/CSS, studied software engineering, and worked with OutSystems, workflow automation, cloud architecture, and AI-agent solutions. Her portfolio shows stronger evidence in front-end delivery and integration; confirm the depth of back-end ownership needed for your role.", targetUrl: "about.html#skills" };
-    }
-    if (/contact|email|linkedin|github/.test(q)) {
-      return { reply: "You can contact Jasmine by email or connect through LinkedIn and GitHub.", targetUrl: "about.html#contact" };
-    }
-    if (/huawei|award|competition|cloud track/.test(q)) {
-      return { reply: "Jasmine’s team won Second Prize at the Huawei ICT Competition 2025–2026 Global Final in Shenzhen, competing in the Cloud Track.", targetUrl: "huawei-competition.html" };
-    }
-    if (/her code|breast cancer|patient|women dev/.test(q)) {
-      return { reply: "At Her Code, Her Cause, Jasmine’s team created a supportive app concept for breast cancer patients, with emotional check-ins, encouragement, and resources.", targetUrl: "social-impact.html#her-code" };
-    }
-    if (/dell|im-fit|senior|isolation/.test(q)) {
-      return { reply: "For Dell InnovateFest 2024, Jasmine’s team developed IM-FIT, a web application encouraging social and physical activities to help address isolation among seniors.", targetUrl: "social-impact.html#dell-innovatefest" };
-    }
-    if (/suss|website|revamp|content specialist/.test(q)) {
-      return { reply: "Jasmine revamped and maintained the SUSS Graduate Studies website using HTML and CSS, working with faculty, the programme team, and in-house IT.", targetUrl: "suss-revamp.html" };
-    }
-    if (/experience|work history|intern|st engineering|ai singapore/.test(q)) {
-      return { reply: "Jasmine’s experience includes software engineering and AI-agent work at ST Engineering, multilingual data quality work at AI Singapore, and a SUSS website and content role.", targetUrl: "about.html#experience" };
-    }
-    if (/skill|technology|stack|outsystems|ai|cloud/.test(q)) {
-      return { reply: "Her focus spans web development and UX, OutSystems and workflow automation, AI-agent integration, cloud foundations, and Southeast Asian language data quality.", targetUrl: "about.html#skills" };
-    }
-    if (/project|portfolio|work/.test(q)) {
-      return { reply: "Jasmine’s portfolio features the Huawei global competition, social-impact hackathon projects, and the SUSS Graduate Studies website revamp.", targetUrl: "portfolio.html#projects" };
-    }
-    if (/education|school|study|degree|diploma/.test(q)) {
-      return { reply: "Jasmine studies Information & Communication Technology at SUSS, with a minor in Generative AI. She also holds a Multimedia & Infocomm Technology diploma from Nanyang Polytechnic.", targetUrl: "about.html#experience" };
-    }
-    return { reply: "I can help with Jasmine’s skills, work experience, education, contact details, or projects such as Huawei, Her Code, Her Cause, Dell InnovateFest, and the SUSS website revamp. What would you like to know?", targetUrl: "portfolio.html#projects" };
-  }
+  document.querySelectorAll(".pc-quick button").forEach(button => button.addEventListener("click", () => {
+    input.value = button.textContent.includes("Garnier") ? "Tell me about the Garnier project" : "What has Jasmine built?";
+    form.requestSubmit();
+  }));
 
-  // 9. API Request Dispatcher
-  async function getAnswer(message) {
-    if (!ENDPOINT) return localAnswer(message);
-    const response = await fetch(ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message, history: chatHistory.slice(-8), language: document.documentElement.lang })
-    });
-    if (!response.ok) throw new Error(`Assistant endpoint returned ${response.status}`);
-    const data = await response.json();
-    if (typeof data.reply !== "string") throw new Error("Invalid assistant response");
-    return { reply: data.reply, targetUrl: destinations.has(data.targetUrl) ? data.targetUrl : null };
-  }
-
-  // 10. Form Submission Handler
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", event => {
     event.preventDefault();
-    const message = input.value.trim();
-    if (!message) return;
-
+    const question = input.value.trim();
+    if (!question) return;
     input.value = "";
-    addMessage(message, "user");
-    chatHistory.push({ role: "user", content: message });
-
-    // Step A: Topic Filter Guardrail
-    if (!isRelevantQuery(message)) {
-      const declineMsg = "I'm only trained to answer questions about Jasmine's portfolio, background, technical skills, and projects. Feel free to ask about her work!";
-      addMessage(declineMsg, "assistant", "about.html#skills");
-      chatHistory.push({ role: "assistant", content: declineMsg });
-      return;
-    }
-
-    // Step B: Rate Limit Guardrail
-    if (!checkRateLimit()) {
-      const limitMsg = "You've reached the question limit for this session. Please feel free to get in touch with Jasmine directly!";
-      addMessage(limitMsg, "assistant", "about.html#contact");
-      chatHistory.push({ role: "assistant", content: limitMsg });
-      return;
-    }
-
-    // Step C: Execute Request
-    const submitBtn = form.querySelector("button");
-    submitBtn.disabled = true;
-
+    addMessage(question, "user");
+    const submitButton = form.querySelector("button");
+    submitButton.disabled = true;
     const pending = document.createElement("div");
     pending.className = "pc-message pc-bot pc-pending";
-    pending.textContent = "Thinking…";
+    pending.textContent = "Searching Jasmine’s portfolio…";
     feed.append(pending);
-
-    try {
-      const answer = await getAnswer(message);
+    // Keep the interaction async so the pending state is visible on slower devices.
+    window.setTimeout(() => {
+      const result = retrieve(question);
       pending.remove();
-      addMessage(answer.reply, "assistant", answer.targetUrl);
-      followCurrentPageTarget(answer.targetUrl);
-      chatHistory.push({ role: "assistant", content: answer.reply });
-    } catch (error) {
-      pending.remove();
-      const answer = localAnswer(message);
-      addMessage(`${answer.reply} (Using the portfolio guide while the live AI service is unavailable.)`, "assistant", answer.targetUrl);
-      followCurrentPageTarget(answer.targetUrl);
-      chatHistory.push({ role: "assistant", content: answer.reply });
-    } finally {
-      submitBtn.disabled = false;
+      addMessage(result.reply, "assistant", result.targetUrl);
+      submitButton.disabled = false;
       input.focus();
-    }
+    }, 80);
   });
 })();

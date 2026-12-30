@@ -3,7 +3,7 @@
   const stage = document.querySelector('.hero-scroll-stage');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!intro || !stage || reducedMotion) return;
-  const nav = document.querySelector('.site-nav');
+  const nav = document.querySelector('.site-header');
   const syncMobileStickyOffset = () => {
     if (!nav) return;
     if (window.matchMedia('(max-width: 850px)').matches) {

@@ -9,22 +9,24 @@
   <link rel="stylesheet" href="css/scroll-interactions.css" />
   <link rel="stylesheet" href="css/project.css" />
   <link rel="stylesheet" href="css/health-sg.css" />
+  <link rel="stylesheet" href="css/project-stack.css" />
   <link rel="stylesheet" href="css/chatbot.css" />
 </head>
 <body>
-  <header class="topbar"><p><a href="mailto:nqnhu1@gmail.com">nqnhu1@gmail.com</a></p><p><a href="https://www.linkedin.com/in/hgnu412/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span> · </span><a href="https://github.com/Jasmine-sunday" target="_blank" rel="noopener noreferrer">GitHub</a></p></header>
+  <header class="site-header"><div class="topbar"><p><a href="mailto:nqnhu1@gmail.com">nqnhu1@gmail.com</a></p><p><a href="https://www.linkedin.com/in/hgnu412/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span> · </span><a href="https://github.com/Jasmine-sunday" target="_blank" rel="noopener noreferrer">GitHub</a></p></div>
   <nav class="site-nav" aria-label="Main navigation">
     <a class="brand-mark" href="index.html" aria-label="Jasmine Nguyen home"><img src="images/logo.png" alt="JN logo" /><span>JASMINE NGUYEN<small>SOFTWARE ENGINEER &amp; AI INTEGRATOR</small></span></a>
     <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="portfolio.html" class="active" aria-current="page">Portfolio</a></li><li><a href="about.html">About</a></li></ul>
-  </nav>
+  </nav></header>
 
   <main class="health-sg-page">
+    <div class="project-action-row"><a class="project-action return-link" href="portfolio.html#health-sg"><span aria-hidden="true">←</span> Back to portfolio</a> <a class="project-action" href="https://github.com/Jasmine-sunday/health-sg-flutter" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a></div>
     <header class="health-sg-hero">
       <div>
         <p class="eyebrow">Technical case study · Flutter &amp; Dart · Dec 2026</p>
         <h1>e_Health SG: building across the mobile stack.</h1>
         <p>I modernised a Flutter and Dart health app that brings together account and profile features, Singapore health articles, nearby hospital search, and care shortcuts. Working across the interface, Firebase services, external data, and Android setup helped me see how much of a mobile experience depends on the connections behind each screen.</p>
-        <div class="health-sg-tags"><span>Flutter</span><span>Dart 3</span><span>Firebase</span><span>REST APIs</span><span>Google Maps</span><span>Android</span></div>
+        <div class="health-sg-tags"><span>Flutter</span><span>Dart 3</span><span>Firebase Auth</span><span>Cloud Firestore</span><span>REST APIs</span><span>OneMap</span><span>Google Maps</span><span>Android Studio</span><span>Gradle</span></div>
       </div>
       <figure class="health-sg-visual"><img src="images/e-health-sg-illustration.svg" alt="Illustration of a mobile health app with article and hospital location panels" /><figcaption>Illustrative project graphic; not an app screenshot.</figcaption></figure>
     </header>
@@ -39,16 +41,7 @@
       </div>
     </section>
 
-    <section class="health-sg-architecture" aria-labelledby="health-sg-architecture-title">
-      <p class="eyebrow">How the pieces connect</p>
-      <h2 id="health-sg-architecture-title">From screen to service and back.</h2>
-      <p>The app separates Flutter screens from authentication, Firestore, upload, and HTTP service code. That structure makes each user journey easier to trace when checking where data comes from and which account it belongs to.</p>
-      <div class="health-sg-flow" aria-label="Health SG architecture overview">
-        <div><strong>Flutter UI</strong><span>Home · profile · articles · map</span></div><b aria-hidden="true">↔</b>
-        <div><strong>App services</strong><span>Auth · data · uploads · feed</span></div><b aria-hidden="true">↔</b>
-        <div><strong>External services</strong><span>Firebase · OneMap · Maps · feed API</span></div>
-      </div>
-    </section>
+    <section class="project-stack" aria-label="Project technology map"><div class="project-stack-head"><div><h2>e_Health SG stack</h2></div><p>The mobile app connects its Flutter interface to account, profile, content, and location services.</p></div><div class="project-stack-groups"><section class="project-stack-group"><h3>Mobile app</h3><div class="project-stack-items"><div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/flutter" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>Flutter</strong><small>App UI</small></span></div><div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/dart" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>Dart</strong><small>App language</small></span></div></div></section><section class="project-stack-group"><h3>Cloud + data</h3><div class="project-stack-items"><div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/firebase" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>Firebase Auth</strong><small>Sign-in</small></span></div><div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/firebase" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>Cloud Firestore</strong><small>Profile data</small></span></div></div></section><section class="project-stack-group"><h3>Maps + content</h3><div class="project-stack-items"><div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/openstreetmap" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>OneMap</strong><small>Singapore locations</small></span></div><div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/googlemaps" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>Google Maps</strong><small>Map display</small></span></div><div class="project-stack-item"><span class="project-stack-label"><strong>REST API</strong><small>Article feed</small></span></div></div></section><section class="project-stack-group"><h3>Android build</h3><div class="project-stack-items"><div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/androidstudio" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>Android Studio</strong><small>Android tooling</small></span></div><div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/gradle" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>Gradle</strong><small>Build system</small></span></div></div></section></div></section>
 
     <section class="health-sg-reflection" aria-labelledby="health-sg-reflection-title">
       <p class="eyebrow">Synthesis · reflection &amp; self-identity · agency</p>
@@ -65,11 +58,11 @@
       <p class="eyebrow">Showcase · evidence</p>
       <h2 id="health-sg-evidence-title">Code, configuration, and checks.</h2>
       <p>The repository documents the Flutter app, Android configuration, server-side article feed setup, and widget tests. The current widget tests cover authentication navigation and session behavior; Firebase-backed profile and image flows should be checked with a test Firebase project.</p>
-      <a class="button" href="https://github.com/Jasmine-sunday/health-sg-flutter" target="_blank" rel="noopener noreferrer">Browse the current source on GitHub ↗</a>
+      
       <p class="health-sg-reference-link">The earlier project repository is available as <a href="https://github.com/jas-nqnhu/Health-SG_Dart_Flutter_Project" target="_blank" rel="noopener noreferrer">a reference ↗</a>.</p>
     </section>
 
-    <a class="btn-video return-link" href="portfolio.html#health-sg">← Back to portfolio</a>
+    
   </main>
   <footer><p>© 2026 Jasmine Nguyen <span>·</span> Built with purpose.</p></footer>
   <script src="js/scroll-interactions.js" defer></script>

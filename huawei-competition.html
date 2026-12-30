@@ -11,15 +11,16 @@
   <link rel="stylesheet" href="css/scroll-interactions.css" />
   <link rel="stylesheet" href="css/portfolio.css" />
   <link rel="stylesheet" href="css/project.css" />
+  <link rel="stylesheet" href="css/project-stack.css" />
   <link rel="stylesheet" href="css/chatbot.css" />
 </head>
 
 <body>
-  <header class="topbar">
+  <header class="site-header"><div class="topbar">
     <p><a href="mailto:nqnhu1@gmail.com">nqnhu1@gmail.com</a></p>
     <p><a href="https://www.linkedin.com/in/hgnu412/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span> ·
       </span><a href="https://github.com/Jasmine-sunday" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-  </header>
+  </div>
   <nav class="site-nav" aria-label="Main navigation">
     <a class="brand-mark" href="index.html" aria-label="Jasmine Nguyen home"><img src="images/logo.png"
         alt="JN logo" /><span>JASMINE NGUYEN<small>SOFTWARE ENGINEER &amp; AI INTEGRATOR</small></span></a>
@@ -28,8 +29,9 @@
       <li><a href="portfolio.html" class="active" aria-current="page">Portfolio</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
-  </nav>
+  </nav></header>
   <main class="competition-page">
+    <div class="project-action-row"><a class="project-action return-link" href="portfolio.html"><span aria-hidden="true">←</span> Back to portfolio</a></div>
     <header class="project-header">
       <p class="eyebrow">SUSS ePortfolio reflection · Cloud Track · June 2026</p>
       <h1>Engineering reliability is also a team practice.</h1>
@@ -64,6 +66,8 @@
         <div><span>03</span><strong>Global Final</strong><small>Shenzhen · Second Prize</small></div>
       </div>
     </section>
+
+    <section class="project-stack" aria-label="Project technology map"><div class="project-stack-head"><div><h2>Huawei Cloud design</h2></div><p>A conceptual view of the reliability design discussed in the reflection, grouped by engineering concern.</p></div><div class="project-stack-groups"><section class="project-stack-group"><h3>Architecture</h3><div class="project-stack-items"><div class="project-stack-item"><span class="project-stack-label"><strong>Multi-region topology</strong><small>High availability</small></span></div><div class="project-stack-item"><span class="project-stack-label"><strong>Automated failover</strong><small>Continuity</small></span></div></div></section><section class="project-stack-group"><h3>Operations</h3><div class="project-stack-items"><div class="project-stack-item"><span class="project-stack-label"><strong>AI performance monitoring</strong><small>System visibility</small></span></div><div class="project-stack-item"><span class="project-stack-label"><strong>Team trade-offs</strong><small>Design decisions</small></span></div></div></section></div><p class="project-stack-note">This is a high-level competition concept, not a deployed architecture or a list of specific Huawei Cloud products.</p></section>
 
     <section class="learning-reflection" aria-labelledby="huawei-reflection-title">
       <p class="eyebrow">Synthesis · reflection · future action</p>
@@ -139,7 +143,7 @@
       <p>The photo gallery above is evidence of the competition context and team experience. The timeline records the
         stages of our learning journey.</p>
     </section>
-    <a class="btn-video return-link" href="portfolio.html">← Back to portfolio</a>
+    
   </main>
   <footer>
     <p>© 2026 Jasmine Nguyen <span>·</span> Built with purpose.</p>

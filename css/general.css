@@ -19,3 +19,19 @@ main{max-width:1160px;margin:0 auto;padding:54px 32px 80px}
 .button-light{background:var(--pink);color:var(--ink)}.button-light:hover{background:var(--coral);color:white}
 footer{padding:25px;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:13px}footer span{margin:0 6px;color:var(--coral)}
 @media(max-width:640px){.topbar{justify-content:center;text-align:center}.site-nav{padding:16px 20px;flex-wrap:wrap}.brand-mark{font-size:11px}.brand-mark img{width:40px;height:40px}.nav-links{width:100%;justify-content:space-between;gap:2px}.nav-links a{padding:8px 12px;font-size:13px}main{padding:38px 20px 60px}}
+
+/* Shared project actions */
+main a.project-action {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:fit-content;max-width:100%;min-height:44px;padding:11px 20px;
+  border:1px solid transparent;border-radius:999px;background:#116957;color:white;
+  font:700 14px/20px "DM Sans",sans-serif;letter-spacing:normal;text-transform:none;
+  text-decoration:none;text-align:center;transition:background-color .18s,color .18s;
+}
+main a.project-action:hover{background:#084b40;color:white;text-decoration:none}
+main a.project-action.return-link{background:var(--mint);color:#145743;border-color:#b4dfcc}
+main a.project-action.return-link:hover{background:#bce9d5;color:#0c4435}
+main a.project-action:focus-visible{outline:3px solid #146756;outline-offset:4px}
+
+main > .project-action-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 0 20px}
+main > .project-action-row > a.project-action{margin:0}

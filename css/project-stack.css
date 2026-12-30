@@ -1,0 +1,17 @@
+/* Compact, logo-led project stacks. */
+.project-stack{margin:32px 0;padding:24px;border:1px solid #e1e5e8;border-radius:14px;background:#f7f8f9;color:#20262b}
+.project-stack-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:20px}
+.project-stack-head h2{margin:0;color:#20262b;font:600 clamp(22px,3vw,30px)/1.15 Manrope,sans-serif;letter-spacing:-.035em}
+.project-stack-head>p{max-width:420px;margin:0;color:#647078;font-size:12px;line-height:1.6}
+.project-stack-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.project-stack-group{min-width:0;padding:16px;border:1px solid #e3e7e9;border-radius:10px;background:#fff}
+.project-stack-group h3{margin:0 0 12px;color:#59666e;font:600 13px/1.3 Manrope,sans-serif}
+.project-stack-items{display:flex;flex-wrap:wrap;gap:12px}
+.project-stack-item{display:flex;align-items:center;gap:8px;min-width:140px;flex:1 1 140px;padding:8px 0;color:#28333a}
+.project-stack-logo{display:grid;flex:0 0 24px;width:24px;height:24px;place-items:center}
+.project-stack-logo img{display:block;width:24px;height:24px;object-fit:contain}
+.project-stack-label{display:grid;gap:2px;min-width:0}
+.project-stack-label strong{color:#28333a;font:600 12px/1.3 Manrope,sans-serif}
+.project-stack-label small{color:#78838a;font:400 10px/1.4 Manrope,sans-serif}
+.project-stack-note{margin:16px 0 0;color:#68737a;font-size:11px;line-height:1.6}
+@media(max-width:760px){.project-stack{padding:20px}.project-stack-head{display:block}.project-stack-head>p{margin-top:8px}.project-stack-groups{grid-template-columns:1fr}}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="StaycationX case study: a Flask and MongoDB hotel package and booking application by Jasmine Nguyen." />
+  <title>StaycationX | Jasmine Nguyen</title>
+  <link rel="stylesheet" href="css/general.css" />
+  <link rel="stylesheet" href="css/scroll-interactions.css" />
+  <link rel="stylesheet" href="css/staycationx.css" />
+  <link rel="stylesheet" href="css/project-stack.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+</head>
+<body>
+  <header class="site-header"><div class="topbar"><p><a href="mailto:nqnhu1@gmail.com">nqnhu1@gmail.com</a></p><p><a href="https://www.linkedin.com/in/hgnu412/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span> · </span><a href="https://github.com/Jasmine-sunday" target="_blank" rel="noopener noreferrer">GitHub</a></p></div>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand-mark" href="index.html" aria-label="Jasmine Nguyen home"><img src="images/logo.png" alt="JN logo" /><span>JASMINE NGUYEN<small>SOFTWARE ENGINEER &amp; AI INTEGRATOR</small></span></a>
+    <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="portfolio.html" class="active" aria-current="page">Portfolio</a></li><li><a href="about.html">About</a></li></ul>
+  </nav></header>
+
+  <main class="staycationx-page">
+    <div class="project-action-row"><a class="project-action return-link" href="portfolio.html#staycationx"><span aria-hidden="true">←</span> Back to portfolio</a> <a class="project-action" href="https://github.com/Jasmine-sunday/StaycationX" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a></div>
+    
+    <header class="staycationx-hero">
+      <div>
+        <p class="eyebrow">Full-stack project · ICT381 · 2025</p>
+        <h1>StaycationX</h1>
+        <p class="staycationx-lede">A staycation booking application that connects hotel package browsing with account access and booking management.</p>
+        <div class="staycationx-tags"><span>Python</span><span>Flask</span><span>MongoDB</span><span>MongoEngine</span><span>REST API</span><span>Docker</span><span>Nginx</span></div>
+        
+      </div>
+      <figure class="staycationx-hero-image"><img src="images/staycationx-package-photo.jpeg" alt="Example hotel package image used in StaycationX" /><figcaption>Example package imagery associated with the booking experience.</figcaption></figure>
+    </header>
+
+    <section class="staycationx-overview" aria-labelledby="staycationx-overview-title">
+      <p class="eyebrow">Application overview</p>
+      <h2 id="staycationx-overview-title">From choosing a package to managing a booking.</h2>
+      <p>StaycationX brings together user registration and login, hotel package browsing, and booking operations. The application also provides token-based API routes for package and booking requests.</p>
+      <div class="staycationx-feature-grid">
+        <article><span>01</span><h3>Account access</h3><p>Registration and login support the user flow into package browsing and booking management.</p></article>
+        <article><span>02</span><h3>Package browsing</h3><p>Users can browse the staycation packages available in the application.</p></article>
+        <article><span>03</span><h3>Booking operations</h3><p>Create, view, update, and delete actions support the main booking lifecycle.</p></article>
+      </div>
+    </section>
+
+    <section class="project-stack" aria-label="Project technology map"><div class="project-stack-head"><div><h2>StaycationX stack</h2></div><p>The booking experience runs through the Flask application, MongoDB-backed models, and container-based delivery.</p></div><div class="project-stack-groups"><section class="project-stack-group"><h3>Application</h3><div class="project-stack-items"><div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/python" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>Python</strong><small>Language</small></span></div><div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/flask" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>Flask</strong><small>Web framework</small></span></div></div></section><section class="project-stack-group"><h3>API + data</h3><div class="project-stack-items"><div class="project-stack-item"><span class="project-stack-label"><strong>REST API</strong><small>Package + booking routes</small></span></div><div class="project-stack-item"><span class="project-stack-label"><strong>MongoEngine</strong><small>Data models</small></span></div><div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/mongodb" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>MongoDB</strong><small>Persistent records</small></span></div></div></section><section class="project-stack-group"><h3>Deployment</h3><div class="project-stack-items"><div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/docker" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>Docker</strong><small>Containers</small></span></div><div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/nginx" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>Nginx</strong><small>Web server</small></span></div></div></section></div></section>
+
+    <section class="staycationx-reflection" aria-labelledby="staycationx-reflection-title">
+      <p class="eyebrow">Learning reflection</p>
+      <h2 id="staycationx-reflection-title">Seeing the full booking lifecycle.</h2>
+      <div class="staycationx-reflection-grid">
+        <article><h3>What I learned</h3><p>Following a booking across the routes and data models helped me understand how a user action becomes a persistent record. It made the connection between the visible interface and the application’s back-end responsibilities clearer to me.</p></article>
+        <article><h3>What I would examine next</h3><p>I would trace one booking request from the browser through validation and storage, then check how errors and access rules are handled at each step. That would help me explain the project’s behavior with concrete implementation evidence.</p></article>
+      </div>
+      <div class="staycationx-vsks"><strong>VSKs practised</strong><a href="https://www.suss.edu.sg/docs/default-source/content-academics/new_eportfolio_info_sheet___updated_30_jan_2024.pdf#page=8" target="_blank" rel="noopener noreferrer">Digital &amp; Data Literacy</a><a href="https://www.suss.edu.sg/docs/default-source/content-academics/new_eportfolio_info_sheet___updated_30_jan_2024.pdf#page=8" target="_blank" rel="noopener noreferrer">Thinking Skills</a><a href="https://www.suss.edu.sg/docs/default-source/content-academics/new_eportfolio_info_sheet___updated_30_jan_2024.pdf#page=10" target="_blank" rel="noopener noreferrer">Collaboration</a></div>
+    </section>
+
+    <section class="staycationx-evidence" aria-labelledby="staycationx-evidence-title">
+      <p class="eyebrow">Evidence</p><h2 id="staycationx-evidence-title">Explore the source</h2>
+      <p>The repository contains the Flask application and API source for the project.</p>
+      
+    </section>
+  </main>
+  <footer><p>© 2026 Jasmine Nguyen <span>·</span> Built with purpose.</p></footer>
+  <script src="js/scroll-interactions.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+</body>
+</html>

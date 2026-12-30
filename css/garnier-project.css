@@ -1,0 +1,40 @@
+.garnier-project-page{max-width:1160px;padding:36px 32px 70px}
+.garnier-back-link,.garnier-secondary-action{color:#37794b;font-size:13px;font-weight:750;text-decoration:none}
+.garnier-back-link:hover,.garnier-secondary-action:hover{text-decoration:underline;text-underline-offset:4px}
+.garnier-project-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);align-items:center;gap:clamp(25px,5vw,60px);margin:20px 0 35px;padding:clamp(28px,5vw,56px);border:1px solid #dce9df;border-radius:26px;background:linear-gradient(135deg,#f4f7f1,#fff 62%,#f7edf0)}
+.garnier-project-hero h1{margin:10px 0 15px;color:#263a32;font:800 clamp(36px,5.5vw,62px)/1.04 Manrope,sans-serif;letter-spacing:-.06em}
+.garnier-project-lede{max-width:670px;color:#52645a;font-size:16px;line-height:1.8}
+.garnier-project-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:23px}
+.garnier-project-actions .button{color:white}
+.garnier-cover-figure{margin:0;padding:10px;border:1px solid #ffffff;border-radius:17px;background:#ffffffc9;box-shadow:0 15px 42px #263a3212}
+.garnier-cover-figure img{display:block;width:100%;height:auto;border-radius:10px}
+.garnier-cover-figure figcaption{padding:9px 3px 0;color:#65736b;font-size:10px;line-height:1.5}
+.garnier-project-overview{display:grid;grid-template-columns:minmax(250px,.85fr) minmax(0,1.15fr);gap:30px;align-items:start;margin:30px 0;padding:clamp(25px,4vw,40px);border:1px solid #e1e9e2;border-radius:21px;background:white}
+.garnier-project-overview h2,.garnier-section-heading h2,.garnier-learning-section>h2{margin:7px 0 0;color:#263a32;font:800 clamp(26px,4vw,38px)/1.12 Manrope,sans-serif;letter-spacing:-.045em}
+.garnier-project-overview>p,.garnier-deck-intro{margin:0;color:#5d6e65;font-size:14px;line-height:1.8}
+.garnier-studio-section,.garnier-presentation-section{margin:32px 0;padding:clamp(22px,4vw,36px);border:1px solid #dfe8e1;border-radius:22px;background:#fff}
+.garnier-studio-section{background:#f7f8f4}
+.garnier-section-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:19px}
+.garnier-section-heading>a{flex:0 0 auto;color:#287c69;font-size:12px;font-weight:800;text-decoration:none}
+.garnier-section-heading>a:hover{text-decoration:underline;text-underline-offset:4px}
+.garnier-embed-frame{height:min(78vh,820px);min-height:520px;overflow:hidden;border:1px solid #e7e7e7;border-radius:15px;background:white;box-shadow:0 12px 32px #2020200a}
+.garnier-embed-frame iframe{display:block;width:100%;height:100%;border:0;background:white}
+.garnier-embed-note{margin:10px 1px 0;color:#68766d;font-size:11px;line-height:1.6}
+.garnier-deck-intro{margin-bottom:15px}
+.garnier-pdf-frame{height:760px;overflow:hidden;border:1px solid #e2e6e2;border-radius:14px;background:#f2f4f0}
+.garnier-pdf-frame object{display:block;width:100%;height:100%;border:0}
+.garnier-pdf-frame object p{padding:24px;color:#53675c;font-size:14px;line-height:1.7}
+.garnier-pdf-frame object a,.garnier-mobile-pdf-link{color:#287c69;font-weight:750}
+.garnier-mobile-pdf-link{display:inline-block;margin-top:12px;font-size:12px}
+.garnier-learning-section{margin:32px 0;padding:clamp(26px,4vw,42px);border-radius:22px;background:#263a32;color:#fff}
+.garnier-learning-section .eyebrow{color:#a4e4cf}
+.garnier-learning-section>h2{max-width:760px;color:#fff}
+.garnier-learning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:21px}
+.garnier-learning-grid article{padding:18px;border:1px solid #ffffff24;border-radius:14px;background:#ffffff0a}
+.garnier-learning-grid h3{margin:0 0 8px;color:#a4e4cf;font:750 16px/1.3 Manrope,sans-serif}
+.garnier-learning-grid p{margin:0;color:#ffffffc7;font-size:12px;line-height:1.75}
+.garnier-vsk-links{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:20px;padding-top:18px;border-top:1px solid #ffffff30}
+.garnier-vsk-links strong{flex-basis:100%;color:#a4e4cf;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.garnier-vsk-links a{padding:7px 11px;border-radius:99px;background:#ffffff18;color:#c6f0df;font-size:11px;font-weight:700;text-decoration:none}
+@media(max-width:760px){.garnier-project-page{padding:24px 18px 54px}.garnier-project-hero,.garnier-project-overview{grid-template-columns:1fr;gap:21px;border-radius:20px}.garnier-cover-figure{max-width:620px;margin:auto}.garnier-section-heading{align-items:start;flex-direction:column}.garnier-embed-frame{height:72vh;min-height:480px}.garnier-pdf-frame{height:68vh;min-height:480px}.garnier-learning-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.garnier-project-page *{scroll-behavior:auto}}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jasmine Nguyen reflects on building and testing a Node.js healthcare application during polytechnic." />
+  <title>Nanyang Healthcare | Jasmine Nguyen</title>
+  <link rel="stylesheet" href="css/general.css" />
+  <link rel="stylesheet" href="css/scroll-interactions.css" />
+  <link rel="stylesheet" href="css/staycationx.css" />
+  <link rel="stylesheet" href="css/project-stack.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+<style>
+.source{margin:22px 0 0;background:#123638;color:#edf9f5;border-radius:16px;overflow:hidden}
+.source figcaption{padding:15px 20px;color:#9de2ca;border-bottom:1px solid #ffffff26;font:600 13px/1.5 monospace;overflow-wrap:anywhere}
+.source pre{margin:0;padding:20px;overflow:auto;font:14px/1.65 Consolas,monospace;color:inherit}
+.source code{font:inherit;color:inherit;background:none}
+.staycationx-hero>img{width:100%;border-radius:18px}
+.staycationx-hero h1{font-size:clamp(28px,4.4vw,56px)}
+@media(max-width:850px){.staycationx-hero{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+  <header class="site-header"><div class="topbar"><p><a href="mailto:nqnhu1@gmail.com">nqnhu1@gmail.com</a></p><p><a href="https://www.linkedin.com/in/hgnu412/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span> · </span><a href="https://github.com/Jasmine-sunday" target="_blank" rel="noopener noreferrer">GitHub</a></p></div>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand-mark" href="index.html" aria-label="Jasmine Nguyen home"><img src="images/logo.png" alt="JN logo" /><span>JASMINE NGUYEN<small>SOFTWARE ENGINEER &amp; AI INTEGRATOR</small></span></a>
+    <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="portfolio.html" class="active" aria-current="page">Portfolio</a></li><li><a href="about.html">About</a></li></ul>
+  </nav></header>
+
+  <main class="staycationx-page">
+    <div class="project-action-row"><a class="project-action return-link" href="portfolio.html#nanyang-healthcare"><span aria-hidden="true">←</span> Back to portfolio</a> <a class="project-action" href="https://github.com/Jasmine-sunday/NodeJS_MongoDB_Project" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a></div>
+
+<header class="staycationx-hero"><div>
+<p class="eyebrow">Polytechnic · Web application development</p>
+<h1>Nanyang Healthcare</h1>
+<p class="staycationx-lede">This polytechnic project taught me how to follow a single piece of information from a form into MongoDB. It also changed how I test my work. I learned to check what actually changed in the database after a request succeeded.</p>
+<div class="staycationx-tags"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Mongoose</span><span>Postman</span></div>
+</div>
+<img src="images/nanyang-healthcare.svg" alt="A healthcare record linked to a database" /></header>
+<section class="staycationx-overview"><p class="eyebrow">01 · Following the data</p>
+<h2>How I learned to trace a missing field</h2>
+<p>I learned to debug by following one value at a time. If a patient’s symptoms were missing from an appointment, I’d check the form field name, then look for the same value in <code>req.body</code> and in the saved document.</p><p>The line that helped me understand this was <code>MedicalConditionSymptoms: data.MedicalConditionSymptoms</code>. The name on the left belongs to the document. The value on the right comes from the request. Seeing them together showed me where a typo could cause data to go missing.</p>
+<figure class="source"><figcaption>controllers/AppointmentController.js · L3–21</figcaption><pre tabindex="0"><code>const addAppointment = (req,res, next ) =&gt; {
+    var data = req.body;
+    var newAppointment = new Appointment({
+      MedicalConditionSymptoms: data.MedicalConditionSymptoms,
+      first_name: data.first_name,
+      last_name: data.last_name,
+      nric: data.nric,
+      dob: data.dob,
+      email: data.email,
+      });
+      newAppointment.save()
+      .then((newAppointment) =&gt; {
+        res.redirect("/appointment");
+      })
+      .catch((error) =&gt; {
+        res.redirect("back?id=1");
+        console.log(error);
+      });
+};</code></pre></figure>
+</section>
+<section class="staycationx-overview"><p class="eyebrow">02 · Database design</p>
+<h2>How relationships work in SQL and MongoDB</h2>
+<p>SQL and NoSQL made more sense to me when I asked how I’d find the patient and nurse connected to one treatment. In SQL, I could store foreign keys in a treatment row and use a join to retrieve their details.</p><p>Our MongoDB treatment document stores two IDs. The <code>ref</code> fields below tell Mongoose which models those IDs refer to. I learned how to link documents without copying a person’s details into every record. I also learned that a Mongoose reference alone doesn’t enforce a foreign key constraint.</p>
+<figure class="source"><figcaption>models/treatmentRecord_Model.js · L32–41</figcaption><pre tabindex="0"><code>  user:{
+    type: Schema.Types.ObjectId,
+    ref: 'User'
+  },
+  nurse:{
+    type: Schema.Types.ObjectId,
+    ref: 'staffRecord'
+  }
+},
+{ timestamps: true });</code></pre></figure>
+</section>
+<section class="staycationx-overview"><p class="eyebrow">03 · My Postman tests</p>
+<h2>Why a valid login can still lead to a 403</h2>
+<p>Postman helped me separate two questions. Can the server identify me? That’s authentication. Am I allowed to change this record? That’s authorisation.</p>
+<p>I tested missing and invalid tokens (401), then tried a regular user’s token on an action reserved for staff and admins (403). Now I know when to check my credentials and when to check account permissions.</p><p>Testing a missing record taught me another lesson. In the delete handler below, both branches return 200. I had to read the response body to tell whether anything was actually deleted.</p>
+<figure class="source"><figcaption>controllers/RecordController.js · L73–85</figcaption><pre tabindex="0"><code>const deleteRecord = (req, res) =&gt; {
+  var recid = req.params.id;
+  Record.findByIdAndDelete(recid).then((record) =&gt; {
+    if (record == null) {
+      res.status(200).send("No record is deleted");
+    } else {
+      res.status(200).send("Record has been deleted successfully");
+    }
+  })
+  .catch((error) =&gt; {
+    console.log(error);
+  });
+};</code></pre></figure>
+</section>
+<section class="staycationx-reflection"><p class="eyebrow">Looking back</p><h2>How this changed the way I test</h2>
+<p>The question I’d ask now is “How do I know it worked?” An appointment page can reload even if a field is missing. A delete request can return 200 even if nothing changed.</p>
+<p>That’s why I’d check the saved values after submitting a form and test the same delete request twice. The second attempt would show me how the app handles a record that’s already gone.</p></section>
+
+</main>
+<footer><p>© 2026 Jasmine Nguyen <span>·</span> Built with purpose.</p></footer>
+  <script src="js/scroll-interactions.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+</body>
+</html>

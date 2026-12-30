@@ -1,4 +1,10 @@
 (() => {
+  const siteHeader = document.querySelector('.site-header');
+  if (siteHeader) {
+    const updateOffset = () => document.documentElement.style.setProperty('--site-offset', (siteHeader.offsetHeight + 12) + 'px');
+    updateOffset();
+    if ('ResizeObserver' in window) new ResizeObserver(updateOffset).observe(siteHeader);
+  }
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const progress = document.createElement('div');
   progress.className = 'scroll-progress-track';
