@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A browser-only, fictional-data preview of the Nanyang Healthcare student project." />
+  <title>Nanyang Healthcare Demo | Jasmine Nguyen</title>
+  <link rel="stylesheet" href="css/general.css" />
+  <link rel="stylesheet" href="css/nanyang-healthcare-demo.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar"><p><a href="mailto:nqnhu1@gmail.com">nqnhu1@gmail.com</a></p><p><a href="https://www.linkedin.com/in/hgnu412/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span> · </span><a href="https://github.com/Jasmine-sunday" target="_blank" rel="noopener noreferrer">GitHub</a></p></div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="brand-mark" href="index.html" aria-label="Jasmine Nguyen home"><img src="images/logo.png" alt="JN logo" /><span>JASMINE NGUYEN<small>SOFTWARE ENGINEER &amp; AI INTEGRATOR</small></span></a>
+      <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="portfolio.html" class="active" aria-current="page">Portfolio</a></li><li><a href="about.html">About</a></li></ul>
+    </nav>
+  </header>
+  <main class="nh-demo-page">
+    <div class="nh-demo-topline"><a href="nanyang-healthcare.html">← Back to project reflection</a><span>Interactive browser demo</span></div>
+    <section class="nh-demo-intro">
+      <p class="nh-demo-kicker">Nanyang Healthcare · student project</p>
+      <h1>A small preview of the patient portal.</h1>
+      <p>Explore the appointment and vaccination views using fictional example records.</p>
+      <aside class="nh-demo-notice" role="note"><strong>Demo only.</strong> This preview runs in your browser, sends nothing, and does not create real appointments. Please don’t enter personal or health information.</aside>
+    </section>
+    <section class="nh-app" aria-label="Nanyang Healthcare patient portal demo">
+      <aside class="nh-sidebar">
+        <a class="nh-app-brand" href="#overview"><span class="nh-brand-dot">N</span><span>Nanyang<small>Healthcare</small></span></a>
+        <p class="nh-nav-label">PATIENT PORTAL</p>
+        <nav class="nh-tabs" aria-label="Demo sections">
+          <button type="button" class="nh-tab is-active" data-view="overview" aria-current="page"><span aria-hidden="true">⌂</span> Overview</button>
+          <button type="button" class="nh-tab" data-view="appointments"><span aria-hidden="true">▤</span> Appointments</button>
+          <button type="button" class="nh-tab" data-view="vaccinations"><span aria-hidden="true">＋</span> Vaccination records</button>
+        </nav>
+        <div class="nh-demo-user"><span class="nh-avatar">DP</span><span>Demo patient<small>Sample account</small></span></div>
+      </aside>
+      <div class="nh-panel">
+        <header class="nh-panel-head"><div><span class="nh-panel-eyebrow">PATIENT PORTAL</span><h2 id="nh-view-title">Overview</h2></div><span class="nh-date" id="nh-today"></span></header>
+        <div id="nh-view" class="nh-view" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <footer><p>© 2026 Jasmine Nguyen <span>·</span> Built with purpose.</p></footer>
+  <script src="js/nanyang-healthcare-demo.js" defer></script>
+</body>
+</html>
+
