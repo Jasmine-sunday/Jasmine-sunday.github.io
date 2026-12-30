@@ -1,76 +1,94 @@
 (() => {
-  const view = document.querySelector('#nh-view');
-  const title = document.querySelector('#nh-view-title');
-  const today = document.querySelector('#nh-today');
-  const tabButtons = [...document.querySelectorAll('.nh-tab')];
+  const auth = document.querySelector('#auth-screen');
+  const portal = document.querySelector('#portal');
+  const content = document.querySelector('#portal-content');
+  const title = document.querySelector('#portal-title');
+  const crumb = document.querySelector('#crumb');
+  const nav = [...document.querySelectorAll('.nav-item')];
   const appointments = [
-    { kind: 'Follow-up visit', date: '18 Nov 2026', status: 'Confirmed' },
-    { kind: 'General consultation', date: '02 Dec 2026', status: 'Requested' }
+    { day: '18', month: 'NOV', kind: 'Follow-up visit', clinic: 'Nanyang Medical Centre', status: 'Confirmed' },
+    { day: '02', month: 'DEC', kind: 'General consultation', clinic: 'Nanyang Medical Centre', status: 'Requested' }
   ];
-  let showForm = false;
-  let message = '';
+  let activeView = 'home';
+  let confirmation = '';
 
-  today.textContent = new Intl.DateTimeFormat('en-SG', { dateStyle: 'medium' }).format(new Date());
+  document.querySelector('#today-label').textContent = new Intl.DateTimeFormat('en-SG', { dateStyle: 'medium' }).format(new Date());
 
-  function appointmentRows() {
-    return appointments.map(item => `<tr><td>${item.kind}</td><td>${item.date}</td><td><span class="nh-status">${item.status}</span></td></tr>`).join('');
+  function enterPortal() {
+    auth.hidden = true;
+    portal.hidden = false;
+    render();
+    document.querySelector('#portal').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function appointmentTable() {
-    return `<div class="nh-table-wrap"><table class="nh-table"><thead><tr><th>Visit type</th><th>Date</th><th>Status</th></tr></thead><tbody>${appointmentRows()}</tbody></table></div>`;
+  function appointmentRow(item) {
+    return `<article class="appointment-row"><span class="date-block"><b>${item.day}</b><small>${item.month}</small></span><span class="visit-info"><b>${item.kind}</b><small>${item.clinic}</small></span><span class="status ${item.status === 'Requested' ? 'requested' : ''}">${item.status}</span></article>`;
   }
 
-  function appointmentForm() {
-    if (!showForm) return '';
-    return `<form class="nh-form" id="nh-request-form"><label for="nh-visit-type">Visit type<select id="nh-visit-type" name="kind"><option>General consultation</option><option>Follow-up visit</option><option>Vaccination enquiry</option></select></label><label for="nh-visit-date">Preferred date<input id="nh-visit-date" name="date" type="date" required /></label><p class="nh-form-note">This preview only adds a fictional request to the current page. It does not contact a clinic or save information.</p><button class="nh-action" type="submit">Add sample request</button></form>`;
+  function appointmentList(limit = Infinity) {
+    const rows = appointments.slice(0, limit).map(appointmentRow).join('');
+    return rows || '<div class="empty-state">No sample appointments yet. Choose “Request appointment” to add one.</div>';
   }
 
-  function renderAppointments() {
-    return `<p class="nh-welcome">Review the sample appointment records or add a request to see the demo interaction.</p>${message ? `<p class="nh-confirm" role="status">${message}</p>` : ''}<div class="nh-section-head"><h3>Appointment requests</h3><button class="nh-action" id="nh-toggle-form" type="button">${showForm ? 'Close form' : 'New request'}</button></div>${appointmentForm()}${appointmentTable()}<p class="nh-demo-footer">Dates and visit types above are fictional examples.</p>`;
+  function homeView() {
+    return `<div class="welcome-line"><div><h3>Your care at a glance</h3><p>Here is the latest activity in your sample portal.</p></div><button class="text-action" data-go="appointments">+ Request appointment</button></div><div class="content-grid"><section class="portal-card"><div class="card-top"><h3>Upcoming appointments</h3><button class="text-action" data-go="appointments">View all →</button></div><div class="appointments-list">${appointmentList(2)}</div></section><section class="portal-card soft stat-card"><span class="stat-icon" aria-hidden="true">▦</span><small>Appointments</small><strong>${appointments.length}</strong></section><section class="portal-card"><div class="card-top"><h3>Vaccination records</h3><button class="text-action" data-go="records">View records →</button></div><div class="records-mini"><div class="record-line"><span class="record-check">✓</span><span><b>Influenza vaccination</b><small>12 Apr 2026 · Example record</small></span></div><div class="record-line"><span class="record-check">✓</span><span><b>COVID-19 vaccination</b><small>03 Oct 2025 · Example record</small></span></div></div></section><section class="portal-card soft"><div class="card-top"><h3>Demo account</h3></div><p class="small-muted">You are exploring the patient view with fictional records. Use the menu to try each screen.</p></section></div>`;
+  }
+
+  function appointmentView() {
+    return `${confirmation ? `<p class="success-box" role="status">${confirmation}</p>` : ''}<div class="welcome-line"><div><h3>Appointment requests</h3><p>Review upcoming visits or make a sample request.</p></div></div><div class="content-grid"><section class="portal-card"><div class="card-top"><h3>Upcoming</h3><span class="small-muted">${appointments.length} sample ${appointments.length === 1 ? 'visit' : 'visits'}</span></div><div class="appointments-list">${appointmentList()}</div></section><form class="form-panel" id="appointment-form"><h3>Request an appointment</h3><p>Choose a visit type and preferred date to try the booking flow.</p><div class="form-grid"><div class="form-field"><label for="visit-kind">Visit type</label><select id="visit-kind" name="kind"><option>General consultation</option><option>Follow-up visit</option><option>Vaccination enquiry</option></select></div><div class="form-field"><label for="visit-date">Preferred date</label><input id="visit-date" type="date" name="date" required /></div><div class="form-field full"><label for="clinic">Clinic</label><select id="clinic" name="clinic"><option>Nanyang Medical Centre</option><option>North Campus Clinic</option></select></div></div><button class="form-submit" type="submit">Add sample request <span aria-hidden="true">→</span></button><p class="form-hint">The request only appears in this browser session. It is not sent to a clinic.</p></form></div>`;
+  }
+
+  function recordsView() {
+    return `<div class="welcome-line"><div><h3>Vaccination records</h3><p>A read-only view of the sample health records.</p></div></div><div class="records-grid"><article class="record-card"><span class="record-check">✓</span><span><b>Influenza vaccination</b><small>12 Apr 2026 · Clinic A · Example</small></span></article><article class="record-card"><span class="record-check">✓</span><span><b>COVID-19 vaccination</b><small>03 Oct 2025 · Clinic B · Example</small></span></article></div><p class="small-muted">These are fictional sample entries and do not represent a real patient or medical advice.</p>`;
   }
 
   function render() {
-    const current = tabButtons.find(button => button.classList.contains('is-active'))?.dataset.view || 'overview';
-    title.textContent = current === 'overview' ? 'Overview' : current === 'appointments' ? 'Appointments' : 'Vaccination records';
-
-    if (current === 'appointments') {
-      view.innerHTML = renderAppointments();
-      document.querySelector('#nh-toggle-form')?.addEventListener('click', () => { showForm = !showForm; message = ''; render(); });
-      document.querySelector('#nh-request-form')?.addEventListener('submit', event => {
-        event.preventDefault();
-        const form = new FormData(event.currentTarget);
-        const dateValue = String(form.get('date'));
-        const date = new Date(`${dateValue}T12:00:00`);
-        appointments.unshift({ kind: String(form.get('kind')), date: new Intl.DateTimeFormat('en-SG', { dateStyle: 'medium' }).format(date), status: 'Sample' });
-        showForm = false;
-        message = 'Sample request added for this preview. Nothing was sent or saved.';
-        render();
-      });
-      return;
-    }
-
-    if (current === 'vaccinations') {
-      view.innerHTML = `<p class="nh-welcome">A read-only view of fictional vaccination records.</p><div class="nh-record-list"><article class="nh-record"><span class="nh-record-mark" aria-hidden="true">✓</span><span><strong>Influenza vaccination</strong><small>Example record · Clinic A</small></span><time datetime="2026-04-12">12 Apr 2026</time></article><article class="nh-record"><span class="nh-record-mark" aria-hidden="true">✓</span><span><strong>COVID-19 vaccination</strong><small>Example record · Clinic B</small></span><time datetime="2025-10-03">03 Oct 2025</time></article></div><p class="nh-demo-footer">These records are fictional and do not represent medical advice or a real patient.</p>`;
-      return;
-    }
-
-    view.innerHTML = `<p class="nh-welcome">Welcome back, Demo Patient. Here’s a snapshot of the sample portal.</p><div class="nh-metrics"><div class="nh-metric"><span>Upcoming appointments</span><strong>${appointments.length}</strong></div><div class="nh-metric"><span>Vaccination records</span><strong>2</strong></div><div class="nh-metric"><span>Account</span><strong>Demo</strong></div></div><div class="nh-section-head"><h3>Recent appointments</h3><button class="nh-action" type="button" id="nh-see-appointments">View all</button></div>${appointmentTable()}<p class="nh-demo-footer">This interface is a static portfolio demo. It has no account login, database, or connection to a healthcare provider.</p>`;
-      document.querySelector('#nh-see-appointments')?.addEventListener('click', () => activate('appointments'));
-    }
+    nav.forEach(button => button.classList.toggle('selected', button.dataset.view === activeView));
+    crumb.textContent = activeView.toUpperCase();
+    title.textContent = activeView === 'home' ? 'Good morning, Demo Patient' : activeView === 'appointments' ? 'Appointments' : 'Vaccination records';
+    content.innerHTML = activeView === 'home' ? homeView() : activeView === 'appointments' ? appointmentView() : recordsView();
+    content.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => activate(button.dataset.go)));
+    content.querySelector('#appointment-form')?.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const date = new Date(`${String(data.get('date'))}T12:00:00`);
+      appointments.unshift({ day: new Intl.DateTimeFormat('en-SG', { day: '2-digit' }).format(date), month: new Intl.DateTimeFormat('en-SG', { month: 'short' }).format(date).toUpperCase(), kind: String(data.get('kind')), clinic: String(data.get('clinic')), status: 'Requested' });
+      confirmation = 'Sample appointment request added. Nothing was sent or saved.';
+      render();
+    });
   }
 
-  function activate(name) {
-    tabButtons.forEach(button => {
-      const selected = button.dataset.view === name;
-      button.classList.toggle('is-active', selected);
-      if (selected) button.setAttribute('aria-current', 'page');
-      else button.removeAttribute('aria-current');
-    });
-    message = '';
+  function activate(view) {
+    activeView = view;
+    confirmation = '';
     render();
   }
 
-  tabButtons.forEach(button => button.addEventListener('click', () => activate(button.dataset.view)));
-  render();
+  document.querySelector('#login-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const email = document.querySelector('#demo-email').value.trim();
+    const password = document.querySelector('#demo-password').value;
+    if (!email || !password) {
+      document.querySelector('#auth-error').textContent = 'Enter the sample email and password to continue.';
+      return;
+    }
+    document.querySelector('#auth-error').textContent = '';
+    enterPortal();
+  });
+  document.querySelector('#enter-demo').addEventListener('click', enterPortal);
+  document.querySelector('#toggle-password').addEventListener('click', event => {
+    const input = document.querySelector('#demo-password');
+    const visible = input.type === 'password';
+    input.type = visible ? 'text' : 'password';
+    event.currentTarget.textContent = visible ? 'Hide' : 'Show';
+    event.currentTarget.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+  });
+  nav.forEach(button => button.addEventListener('click', () => activate(button.dataset.view)));
+  document.querySelector('#sign-out').addEventListener('click', () => {
+    portal.hidden = true;
+    auth.hidden = false;
+    activeView = 'home';
+    confirmation = '';
+  });
 })();
 
