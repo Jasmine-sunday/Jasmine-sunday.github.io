@@ -108,10 +108,27 @@
       </div>
     </section>
 
-    <section class="contact-panel" id="contact"><p class="eyebrow">Let’s connect</p><h2>Have a meaningful project in mind?</h2><p>I’d love to hear what you’re working on.</p><form class="contact-form" action="mailto:nguyenquynhnhu001@suss.edu.sg" method="post" enctype="text/plain"><label for="contact-name">Your name</label><input id="contact-name" name="name" autocomplete="name" required /><label for="contact-email">Your email</label><input id="contact-email" type="email" name="email" autocomplete="email" required /><label for="contact-message">How can we work together?</label><textarea id="contact-message" name="message" rows="4" required></textarea><button class="button button-light" type="submit">Send a message ↗</button></form><div class="social-links"><a href="https://www.linkedin.com/in/hgnu412/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/Jasmine-sunday" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></section>
+    <section class="contact-panel" id="contact" aria-labelledby="contact-title">
+      <div class="contact-intro">
+        <p class="eyebrow">Get in touch</p>
+        <h2 id="contact-title">Let’s talk about what you’re building.</h2>
+        <p>Share a little context and I’ll get back to you by email.</p>
+        <a class="contact-email" href="mailto:nqnhu1@gmail.com">nqnhu1@gmail.com <span aria-hidden="true">↗</span></a>
+        <div class="social-links"><a href="https://www.linkedin.com/in/hgnu412/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/Jasmine-sunday" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </div>
+      <form class="contact-form" id="contact-form" action="mailto:nqnhu1@gmail.com" method="post" enctype="text/plain">
+        <div class="contact-field"><label for="contact-name">Name</label><input id="contact-name" name="name" autocomplete="name" maxlength="100" required /></div>
+        <div class="contact-field"><label for="contact-email">Email</label><input id="contact-email" type="email" name="email" autocomplete="email" maxlength="254" required /></div>
+        <div class="contact-field"><label for="contact-topic">What’s this about? <span>(optional)</span></label><select id="contact-topic" name="topic"><option value="">Choose a topic</option><option>Project collaboration</option><option>Work opportunity</option><option>Question</option><option>Other</option></select></div>
+        <div class="contact-field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" rows="5" maxlength="3000" required></textarea></div>
+        <div class="contact-trap" aria-hidden="true"><label for="contact-company">Leave this field empty</label><input id="contact-company" name="company" tabindex="-1" autocomplete="off" /></div>
+        <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
+        <button class="button button-light" type="submit">Send message <span aria-hidden="true">↗</span></button>
+      </form>
+    </section>
   </main>
   <footer>
     <p>© 2026 Jasmine Nguyen <span>·</span> Built with purpose.</p>
-  </footer>  <script src="js/scroll-interactions.js" defer></script><script src="js/chatbot.js" defer></script>
+  </footer>  <script src="js/scroll-interactions.js" defer></script><script src="js/chatbot.js" defer></script><script src="js/contact-form.js" defer></script>
 </body>
 </html>
