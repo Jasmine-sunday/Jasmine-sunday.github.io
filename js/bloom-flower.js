@@ -29,12 +29,9 @@
 
     const flower = new THREE.Group();
     scene.add(flower);
-    const petalMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0xfffdf5,
-      roughness: 0.34,
-      metalness: 0,
-      clearcoat: 0.2,
-      clearcoatRoughness: 0.45,
+    const petalMaterial = new THREE.MeshStandardMaterial({
+      color: 0xfffcf7,
+      roughness: 0.52,
       side: THREE.DoubleSide,
       vertexColors: true
     });
@@ -45,18 +42,18 @@
       const positions = [];
       const colors = [];
       const indices = [];
-      const base = new THREE.Color(0xffe9c8);
-      const ivory = new THREE.Color(0xfffdf6);
+      const base = new THREE.Color(0xffeddb);
+      const ivory = new THREE.Color(0xfffefa);
       for (let i = 0; i <= lengthSegments; i += 1) {
         const u = i / lengthSegments;
-        const flare = Math.pow(Math.sin(Math.PI * u), 0.72);
-        const halfWidth = 0.075 + 0.46 * flare * (1 - 0.14 * u);
+        const flare = Math.pow(Math.sin(Math.PI * u), 0.58);
+        const halfWidth = 0.045 + 0.37 * flare;
         for (let j = 0; j <= widthSegments; j += 1) {
           const v = (j / widthSegments) * 2 - 1;
           positions.push(
-            0.18 + u * 1.46,
+            0.18 + u * 1.42 - 0.13 * v * v * Math.pow(u, 5),
             v * halfWidth,
-            0.13 + Math.sin(Math.PI * u) * 0.21 + (1 - v * v) * 0.08 - u * u * 0.1
+            0.11 + Math.sin(Math.PI * u) * 0.2 + (1 - v * v) * 0.075 - u * u * 0.08
           );
           const tint = base.clone().lerp(ivory, Math.min(1, 0.12 + u * 0.88));
           colors.push(tint.r, tint.g, tint.b);
@@ -76,53 +73,66 @@
     }
 
     const petalGeometry = makePetal();
-    const petalCount = 8;
+    const petalCount = 5;
     for (let i = 0; i < petalCount; i += 1) {
       const petal = new THREE.Mesh(petalGeometry, petalMaterial);
-      petal.rotation.z = (i / petalCount) * Math.PI * 2;
-      petal.rotation.x = (i % 2 ? 1 : -1) * 0.025;
-      petal.position.z = (i % 2 ? 0.018 : -0.018);
+      petal.rotation.z = Math.PI / 2 + (i / petalCount) * Math.PI * 2;
+      petal.rotation.x = (i % 2 ? 1 : -1) * 0.018;
+      petal.position.z = (i % 2 ? 0.012 : -0.012);
       flower.add(petal);
     }
 
+    const faceRadius = 0.5;
+    const faceCenterZ = 0.27;
+    const faceDepth = 0.68;
     const center = new THREE.Mesh(
-      new THREE.SphereGeometry(0.29, 32, 24),
-      new THREE.MeshPhysicalMaterial({ color: 0xf6d982, roughness: 0.52, clearcoat: 0.1 })
+      new THREE.SphereGeometry(faceRadius, 48, 36),
+      new THREE.MeshStandardMaterial({ color: 0xffd363, roughness: 0.48 })
     );
-    center.position.set(0, 0, 0.3);
-    center.scale.set(1, 0.78, 0.62);
+    center.position.set(0, 0, faceCenterZ);
+    center.scale.set(1, 0.92, faceDepth);
     flower.add(center);
 
-    const stamenMaterial = new THREE.MeshStandardMaterial({ color: 0xeabf62, roughness: 0.58 });
-    const stamenTipMaterial = new THREE.MeshStandardMaterial({ color: 0xffdf8b, roughness: 0.48 });
-    for (let i = 0; i < 19; i += 1) {
-      const angle = i * 2.399;
-      const radius = 0.08 + (i % 4) * 0.045;
-      const x = Math.cos(angle) * radius;
-      const y = Math.sin(angle) * radius * 0.78;
-      const height = 0.12 + (i % 3) * 0.035;
-      const filament = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.018, height, 7), stamenMaterial);
-      filament.position.set(x, y, 0.46 + height * 0.45);
-      flower.add(filament);
-      const tip = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 6), stamenTipMaterial);
-      tip.position.set(x, y, 0.46 + height);
-      flower.add(tip);
+    const faceSurfaceZ = (x, y) => faceCenterZ + faceRadius * faceDepth * Math.sqrt(Math.max(0.08, 1 - (x * x) / (faceRadius * faceRadius) - (y * y) / ((faceRadius * 0.92) ** 2)));
+    const eyeMaterial = new THREE.MeshStandardMaterial({ color: 0x26342c, roughness: 0.62 });
+    for (const x of [-0.17, 0.17]) {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.055, 20, 16), eyeMaterial);
+      eye.position.set(x, 0.1, faceSurfaceZ(x, 0.1) + 0.025);
+      flower.add(eye);
     }
 
-    const stemMaterial = new THREE.MeshStandardMaterial({ color: 0x437b50, roughness: 0.68 });
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 1.75, 12), stemMaterial);
-    stem.position.set(0.08, -1.48, -0.12);
+    const smilePoints = [-0.205, -0.12, 0, 0.12, 0.205].map((x, index) => {
+      const y = [-0.095, -0.165, -0.19, -0.165, -0.095][index];
+      return new THREE.Vector3(x, y, faceSurfaceZ(x, y) + 0.026);
+    });
+    const smile = new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(smilePoints), 32, 0.022, 8, false),
+      new THREE.MeshStandardMaterial({ color: 0xec7184, roughness: 0.58 })
+    );
+    flower.add(smile);
+
+    const cheekMaterial = new THREE.MeshStandardMaterial({ color: 0xf39aa1, transparent: true, opacity: 0.7, roughness: 0.75 });
+    for (const x of [-0.3, 0.3]) {
+      const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), cheekMaterial);
+      cheek.scale.set(1.35, 0.72, 0.22);
+      cheek.position.set(x, -0.105, faceSurfaceZ(x, -0.105) + 0.012);
+      flower.add(cheek);
+    }
+
+    const stemMaterial = new THREE.MeshStandardMaterial({ color: 0x438453, roughness: 0.7 });
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.07, 1.55, 16), stemMaterial);
+    stem.position.set(0.08, -1.42, -0.1);
     stem.rotation.z = -0.06;
     flower.add(stem);
 
     const leafShape = new THREE.Shape();
     leafShape.moveTo(0, 0);
-    leafShape.quadraticCurveTo(0.5, 0.48, 1.04, 0.12);
-    leafShape.quadraticCurveTo(0.5, -0.3, 0, 0);
-    const leafGeometry = new THREE.ShapeGeometry(leafShape, 18);
-    const leaf = new THREE.Mesh(leafGeometry, new THREE.MeshStandardMaterial({ color: 0x4e9560, roughness: 0.7, side: THREE.DoubleSide }));
-    leaf.position.set(0.02, -1.35, 0.02);
-    leaf.rotation.z = 0.38;
+    leafShape.quadraticCurveTo(0.5, 0.46, 0.98, 0.12);
+    leafShape.quadraticCurveTo(0.52, -0.27, 0, 0);
+    const leafGeometry = new THREE.ShapeGeometry(leafShape, 24);
+    const leaf = new THREE.Mesh(leafGeometry, new THREE.MeshStandardMaterial({ color: 0x4e9560, roughness: 0.68, side: THREE.DoubleSide }));
+    leaf.position.set(0.02, -1.34, 0.025);
+    leaf.rotation.z = 0.32;
     flower.add(leaf);
 
     function resize() {
@@ -140,8 +150,9 @@
     const clock = new THREE.Clock();
     function render() {
       const t = clock.getElapsedTime();
-      flower.rotation.y = Math.sin(t * 0.34) * 0.16;
-      flower.rotation.x = Math.sin(t * 0.46) * 0.035;
+      flower.rotation.y = Math.sin(t * 0.34) * 0.045;
+      flower.rotation.x = Math.sin(t * 0.46) * 0.02;
+      flower.rotation.z = Math.sin(t * 0.38) * 0.035;
       flower.position.y = Math.sin(t * 0.62) * 0.035;
       renderer.render(scene, camera);
       requestAnimationFrame(render);
