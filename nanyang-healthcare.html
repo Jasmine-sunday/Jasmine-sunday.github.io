@@ -30,13 +30,20 @@
 #journal .code{background:#123934;color:#e8faf1;padding:24px;border-radius:8px}
 #journal pre{font:14px/1.65 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0}
 #journal .code a{color:#ffdf8c;text-decoration:underline}
-#journal .nh-demo-section{padding:34px clamp(15px,3vw,30px);border:1px solid #e3e9e6;border-radius:14px;background:#f6f8f7}
-#journal .nh-demo-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:16px}
-#journal .nh-demo-head h2{margin:6px 0 0;font-size:clamp(27px,3vw,39px)}
-#journal .nh-demo-head>a{flex:0 0 auto;color:var(--pine);font-size:12px;font-weight:700;text-decoration:none}
-#journal .nh-demo-frame{height:min(82vh,880px);min-height:650px;overflow:hidden;border:1px solid #dfe5e2;border-radius:8px;background:white;box-shadow:0 10px 30px #193c3110}
-#journal .nh-demo-frame iframe{display:block;width:100%;height:100%;border:0}
-#journal .nh-demo-caption{margin:10px 0 0;color:#697a75;font-size:11px}
+#journal .project-stack{margin:32px 0;padding:24px;border:1px solid #e1e5e8;border-radius:14px;background:#f7f8f9;color:#20262b}
+#journal .project-stack .project-stack-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:20px}
+#journal .project-stack .project-stack-head h2{margin:0;color:#20262b;font:600 clamp(22px,3vw,30px)/1.15 Manrope,sans-serif;letter-spacing:-.035em}
+#journal .project-stack .project-stack-head>p{max-width:420px;margin:0;color:#647078;font-size:12px;line-height:1.6}
+#journal .project-stack .project-stack-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#journal .project-stack .project-stack-group{min-width:0;padding:16px;border:1px solid #e3e7e9;border-radius:10px;background:#fff}
+#journal .project-stack .project-stack-group h3{margin:0 0 12px;color:#59666e;font:600 13px/1.3 Manrope,sans-serif}
+#journal .project-stack .project-stack-items{display:flex;flex-wrap:wrap;gap:12px}
+#journal .project-stack .project-stack-item{display:flex;align-items:center;gap:8px;min-width:140px;flex:1 1 140px;padding:8px 0;color:#28333a}
+#journal .project-stack .project-stack-logo{display:grid;flex:0 0 24px;width:24px;height:24px;place-items:center}
+#journal .project-stack .project-stack-logo img{display:block;width:24px;height:24px;object-fit:contain}
+#journal .project-stack .project-stack-label{display:grid;gap:2px;min-width:0}
+#journal .project-stack .project-stack-label strong{color:#28333a;font:600 12px/1.3 Manrope,sans-serif}
+#journal .project-stack .project-stack-label small{color:#78838a;font:400 10px/1.4 Manrope,sans-serif}
 #journal .code figcaption{color:#bbe6d8}
 #journal details{margin:14px 0;border-top:1px solid #ffffff40;padding-top:12px}
 #journal summary{cursor:pointer}
@@ -46,7 +53,7 @@
 #journal .note{background:#fff3c9;padding:30px;transform:rotate(-1deg);box-shadow:0 6px 12px #193c3112}
 #journal .note p{font:italic 25px/1.42 Georgia,serif;margin:0}
 #journal .by{font-size:14px;color:#43645d}
-@media(max-width:800px){#journal .split{grid-template-columns:100%;gap:24px}#journal section{padding:32px 0}#journal .paper{padding:18px 12px}#journal button{padding:9px 10px;font-size:13px}#journal .project-action{padding:8px 12px;font-size:12px}#journal .sketch{flex-direction:column}#journal .sketch b{transform:rotate(90deg)}#journal .nh-demo-section{padding:22px 12px}#journal .nh-demo-head{align-items:start;flex-direction:column}#journal .nh-demo-frame{height:80vh;min-height:620px}}
+@media(max-width:800px){#journal .split{grid-template-columns:100%;gap:24px}#journal section{padding:32px 0}#journal .paper{padding:18px 12px}#journal button{padding:9px 10px;font-size:13px}#journal .project-action{padding:8px 12px;font-size:12px}#journal .sketch{flex-direction:column}#journal .sketch b{transform:rotate(90deg)}#journal .project-stack{padding:20px}#journal .project-stack .project-stack-head{display:block}#journal .project-stack .project-stack-head>p{margin-top:8px}#journal .project-stack .project-stack-groups{grid-template-columns:1fr}}
 @media(max-width:800px){#journal .split>*{min-width:0;overflow-wrap:anywhere}#journal .note{transform:none}#journal{overflow-x:clip}#journal .code{padding:16px}#journal pre{white-space:pre-wrap;word-break:break-word}}</style>
 
 </head>
@@ -58,7 +65,7 @@
   </nav></header>
 
   <main id="journal">
-    <div class="project-action-row"><a class="project-action return-link" href="portfolio.html#nanyang-healthcare"><span aria-hidden="true">←</span> Back to portfolio</a> <div class="project-action-links"><a class="project-action" href="#nanyang-live-demo">Try the interactive demo <span aria-hidden="true">↓</span></a> <a class="project-action" href="https://github.com/Jasmine-sunday/NodeJS_MongoDB_Project" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a></div></div>
+    <div class="project-action-row"><a class="project-action return-link" href="portfolio.html#nanyang-healthcare"><span aria-hidden="true">←</span> Back to portfolio</a> <div class="project-action-links"><a class="project-action" href="https://github.com/Jasmine-sunday/NodeJS_MongoDB_Project" target="_blank" rel="noopener noreferrer">View actual project code <span aria-hidden="true">↗</span></a></div></div>
 
 <section class="split">
 <div><div class="mark">01 / The beginning · NYP · 2022</div>
@@ -80,7 +87,7 @@
       <h3>Web application</h3>
       <div class="project-stack-items">
         <div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/html5" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>HTML</strong><small>Forms and pages</small></span></div>
-        <div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/css3" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>CSS</strong><small>Interface styling</small></span></div>
+        <div class="project-stack-item"><span class="project-stack-logo"><img src="images/css3-logo.webp" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>CSS</strong><small>Interface styling</small></span></div>
         <div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/javascript" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>JavaScript</strong><small>Application logic</small></span></div>
         <div class="project-stack-item"><span class="project-stack-logo"><img src="https://cdn.simpleicons.org/nodedotjs" alt="" loading="lazy" /></span><span class="project-stack-label"><strong>Node.js + Express</strong><small>Server and routes</small></span></div>
       </div>
@@ -94,11 +101,6 @@
       </div>
     </section>
   </div>
-</section>
-<section class="nh-demo-section" id="nanyang-live-demo" aria-labelledby="nh-demo-heading">
-  <div class="nh-demo-head"><div><div class="mark">Try the project</div><h2 id="nh-demo-heading">Nanyang Healthcare interactive demo</h2></div><a href="nanyang-healthcare-demo.html" target="_blank" rel="noopener noreferrer">Open demo in a new tab ↗</a></div>
-  <div class="nh-demo-frame"><iframe src="nanyang-healthcare-demo.html" title="Interactive Nanyang Healthcare sign-in and patient portal demo" loading="lazy" allow="clipboard-write"></iframe></div>
-  <p class="nh-demo-caption">Start with the sample account, then explore the patient portal. The demo runs in your browser and does not connect to a clinic or save information.</p>
 </section>
 <section class="split"><div><div class="mark">02 / My contribution</div><h2>My part of the app</h2></div>
 <div><p>I worked mainly on the backend and designed parts of the interface. One feature I coded was login. I had to check the password against the saved hash and make sure the app could recognise the user after they signed in.</p>
