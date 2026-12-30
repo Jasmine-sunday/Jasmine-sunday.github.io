@@ -1,6 +1,6 @@
 (() => {
   const intro = document.querySelector('.bloom-intro');
-  const stage = document.querySelector('.home-hero');
+  const stage = document.querySelector('.hero-scroll-stage');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!intro || !stage || reducedMotion) return;
   const scrollToTopInstantly = () => {
@@ -24,9 +24,11 @@
     intro.remove();
     return;
   }
-  const flowerFace = intro.querySelector('.pc-flower-face');
-  if (!flowerFace) return;
+  const flower = intro.querySelector('.bloom-flower');
+  if (!flower) return;
   const stageDocumentTop = stage.getBoundingClientRect().top + window.scrollY;
+  const headerHeight = document.querySelector('.site-header')?.offsetHeight || 0;
+  const revealStart = stageDocumentTop - headerHeight;
 
   const getRevealDistance = () => {
     const distance = Number.parseFloat(getComputedStyle(stage).getPropertyValue('--intro-reveal-distance'));
@@ -34,13 +36,13 @@
   };
 
   const updateReveal = () => {
-    // Use homepage scroll progress for the bloom mask and flower scale.
-    const scrolledThroughStage = stageDocumentTop - stage.getBoundingClientRect().top;
+    // The outer stage stays taller than the pinned hero until the bloom finishes.
+    const scrolledThroughStage = window.scrollY - revealStart;
     const progress = Math.min(1, Math.max(0, scrolledThroughStage / getRevealDistance()));
     intro.style.setProperty('--flower-zoom', (1 + progress * 5).toFixed(3));
-    const face = flowerFace.getBoundingClientRect();
-    const centerX = face.left + face.width / 2;
-    const centerY = face.top + face.height / 2;
+    const flowerBounds = flower.getBoundingClientRect();
+    const centerX = flowerBounds.left + flowerBounds.width / 2;
+    const centerY = flowerBounds.top + flowerBounds.height / 2;
     const radius = Math.hypot(Math.max(centerX, window.innerWidth - centerX), Math.max(centerY, window.innerHeight - centerY)) * progress;
     intro.style.setProperty('--center-x', `${centerX}px`);
     intro.style.setProperty('--center-y', `${centerY}px`);
