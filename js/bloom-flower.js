@@ -1,12 +1,15 @@
 (() => {
-  const THREE = window.THREE;
   const host = document.querySelector('.bloom-flower');
-  if (!THREE || !host || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const canvas = document.createElement('canvas');
-  canvas.className = 'bloom-three-canvas';
-  canvas.setAttribute('aria-hidden', 'true');
+  if (!host || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  try {
+  const initialize = () => {
+    const THREE = window.THREE;
+    if (!THREE) return;
+    const canvas = document.createElement('canvas');
+    canvas.className = 'bloom-three-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+
+    try {
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
     renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio || 1, 3), 3.5));
     renderer.setClearColor(0x000000, 0);
@@ -158,8 +161,12 @@
       requestAnimationFrame(render);
     }
     render();
-  } catch (error) {
-    console.warn('The 3D flower could not start; keeping the illustrated flower.', error);
-    canvas.remove();
-  }
+    } catch (error) {
+      console.warn('The 3D flower could not start; keeping the illustrated flower.', error);
+      canvas.remove();
+    }
+  };
+
+  if (window.THREE) initialize();
+  else document.querySelector('#three-library')?.addEventListener('load', initialize, { once: true });
 })();
