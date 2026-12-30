@@ -1,19 +1,8 @@
 (() => {
   const intro = document.querySelector('.bloom-intro');
-  const stage = document.querySelector('.hero-scroll-stage');
+  const stage = document.querySelector('.home-hero');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!intro || !stage || reducedMotion) return;
-  const nav = document.querySelector('.site-header');
-  const syncMobileStickyOffset = () => {
-    if (!nav) return;
-    if (window.matchMedia('(max-width: 850px)').matches) {
-      stage.style.setProperty('--mobile-sticky-offset', `${nav.getBoundingClientRect().height}px`);
-    } else {
-      stage.style.removeProperty('--mobile-sticky-offset');
-    }
-  };
-  syncMobileStickyOffset();
-  window.addEventListener('resize', syncMobileStickyOffset, { passive: true });
   const scrollToTopInstantly = () => {
     const root = document.documentElement;
     const previousBehavior = root.style.scrollBehavior;
@@ -45,8 +34,7 @@
   };
 
   const updateReveal = () => {
-    // Keep the reveal connected to scroll progress so it opens and closes
-    // with the pinned homepage hero.
+    // Use homepage scroll progress for the bloom mask and flower scale.
     const scrolledThroughStage = stageDocumentTop - stage.getBoundingClientRect().top;
     const progress = Math.min(1, Math.max(0, scrolledThroughStage / getRevealDistance()));
     intro.style.setProperty('--flower-zoom', (1 + progress * 5).toFixed(3));
