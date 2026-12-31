@@ -1031,7 +1031,10 @@
       document.getElementById('scroll-hint')?.classList.toggle('is-hidden', !introMode || scrollCurrent > 0.025 || terminalRunStartedAt !== null);
       if (introMode) {
         const showMascot = scrollCurrent < 0.48;
-        bodyGroup.visible = showMascot;
+        bodyGroup.visible = true;
+        bodyGroup.children.forEach(child => {
+          child.visible = showMascot || child === leftArmPivot || child === rightArmPivot;
+        });
         headGroup.visible = showMascot;
       }
 
