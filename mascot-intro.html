@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coder Jasmine — 3D Portfolio Mascot</title>
+  <!-- Tailwind CSS for clean, responsive UI -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <!-- Three.js r128, OrbitControls & GLTFExporter -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FontLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/TextGeometry.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Darker, richer theme backgrounds matching jasmine-sunday.github.io */
+    body.intro-mascot { background:transparent !important; color:transparent; }
+    body.intro-mascot > header, body.intro-mascot > footer, body.intro-mascot > #toast, body.intro-mascot > #info-modal { display:none !important; }
+    body.theme-dark {
+      background: radial-gradient(circle at 50% 35%, #162232 0%, #0b1220 60%, #060911 100%);
+      color: #f1f5f9;
+    }
+    body.theme-mint {
+      background: radial-gradient(circle at 50% 35%, #174b41 0%, #0d2f28 58%, #071d18 100%);
+      color: #ecfdf5;
+    }
+    body.theme-cream {
+      background: radial-gradient(circle at 50% 35%, #3a3128 0%, #241d17 58%, #16110e 100%);
+      color: #fef3c7;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      cursor: grab;
+      touch-action: none;
+    }
+    #canvas-container:active {
+      cursor: grabbing;
+    }
+
+    /* Frosted glass UI panels */
+    .glass-panel {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(15, 23, 36, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ctrl-btn {
+      transition: all 0.18s ease;
+    }
+    .ctrl-btn:active {
+      transform: scale(0.94);
+    }
+    .ctrl-btn.active {
+      background: #15AD90 !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(21, 173, 144, 0.45);
+    }
+
+    .code-font {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="theme-dark">
+
+  <!-- Three.js Canvas Mount -->
+  <div id="canvas-container" aria-label="Interactive 3D Coder Jasmine mascot"></div>
+
+  <!-- Top Minimal Header -->
+  <header class="fixed top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+    <!-- Title Badge -->
+    <div class="glass-panel pointer-events-auto flex items-center gap-3 px-4 py-2 rounded-2xl">
+      <div class="w-8 h-8 rounded-xl bg-[#15AD90]/20 flex items-center justify-center text-lg">
+        🌼
+      </div>
+      <div>
+        <h1 class="text-sm font-bold leading-tight tracking-tight">Coder Jasmine</h1>
+        <p class="text-[11px] opacity-75 leading-tight">Scroll to inspect screen • Drag to orbit • Click to wave</p>
+      </div>
+    </div>
+
+    <!-- Scroll Progress Indicator & Right Actions -->
+    <div class="flex items-center gap-2 pointer-events-auto">
+      <div class="glass-panel flex items-center gap-2.5 px-3 py-2 rounded-2xl text-[11px] font-semibold">
+        <span class="opacity-70 hidden sm:inline">Screen View</span>
+        <div class="w-20 sm:w-28 h-1.5 rounded-full bg-white/15 overflow-hidden">
+          <div id="scroll-progress-bar" class="h-full bg-[#15AD90] rounded-full transition-all duration-100" style="width: 0%;"></div>
+        </div>
+        <span id="scroll-progress-text" class="code-font text-[#4ef0c8] w-8 text-right">0%</span>
+      </div>
+
+      <div class="glass-panel flex items-center gap-1.5 p-1.5 rounded-2xl">
+        <button onclick="setTheme('dark')" id="btn-theme-dark" title="Dark Dev Mode" class="w-7 h-7 rounded-xl bg-[#0b1220] border border-slate-500 hover:scale-105 transition-transform ring-2 ring-[#15AD90]"></button>
+        <button onclick="setTheme('mint')" id="btn-theme-mint" title="Deep Mint" class="w-7 h-7 rounded-xl bg-[#0d7a64] border border-emerald-300/50 hover:scale-105 transition-transform"></button>
+        <button onclick="setTheme('cream')" id="btn-theme-cream" title="Warm Dark Cream" class="w-7 h-7 rounded-xl bg-[#3a3128] border border-amber-300/50 hover:scale-105 transition-transform"></button>
+        <div class="w-px h-5 bg-white/15 mx-1"></div>
+        <button onclick="toggleInfoModal()" class="ctrl-btn px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 hover:bg-[#15AD90]/20">
+          <span class="code-font">&lt;/&gt;</span>
+          <span class="hidden sm:inline">Embed</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subtle Floating Toast for Reactions -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-30 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div class="glass-panel px-4 py-1.5 rounded-full text-xs font-semibold text-[#4ef0c8] flex items-center gap-1.5">
+      <span id="toast-text">Hi, I'm Jasmine! 👋</span>
+    </div>
+  </div>
+
+  <!-- Bottom Control Bar -->
+  <footer class="fixed bottom-4 left-1/2 -translate-x-1/2 z-20 w-[94vw] max-w-3xl pointer-events-none">
+    <div class="glass-panel pointer-events-auto p-2 rounded-2xl flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+      <!-- Pose / Animation Buttons -->
+      <button id="btn-typing" onclick="setMode('typing')" class="ctrl-btn active px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 bg-white/10 hover:bg-white/20">
+        <span>⌨️</span> Typing
+      </button>
+      <button id="btn-wave" onclick="triggerWave()" class="ctrl-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 bg-white/10 hover:bg-white/20">
+        <span>👋</span> Wave
+      </button>
+      <button id="btn-bounce" onclick="triggerBounce()" class="ctrl-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 bg-white/10 hover:bg-white/20">
+        <span>✨</span> Bounce
+      </button>
+      <button id="btn-blink" onclick="triggerBlink()" class="ctrl-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 bg-white/10 hover:bg-white/20">
+        <span>😉</span> Blink
+      </button>
+
+      <div class="hidden sm:block w-px h-6 bg-white/15 mx-0.5"></div>
+
+      <!-- Glasses Style Toggle -->
+      <button id="btn-glasses" onclick="toggleGlassesColor()" class="ctrl-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 bg-white/10 hover:bg-white/20">
+        <span>👓</span> <span id="glasses-label">Dark Specs</span>
+      </button>
+
+      <!-- Auto-Rotate Toggle -->
+      <button id="btn-rotate" onclick="toggleAutoRotate()" class="ctrl-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 bg-white/10 hover:bg-white/20">
+        <span>🔄</span> Auto-Rotate
+      </button>
+
+      <!-- Export GLB Button -->
+      <button id="btn-export" onclick="exportGLB()" class="ctrl-btn px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 bg-[#0d7a64] hover:bg-[#15AD90] text-white shadow-lg shadow-[#0d7a64]/30">
+        <span>📦</span> Export GLB
+      </button>
+    </div>
+  </footer>
+
+  <!-- Collapsible Embed / Portfolio Info Modal -->
+  <div id="info-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="glass-panel w-full max-w-lg rounded-3xl p-6 relative max-h-[85vh] overflow-y-auto no-scrollbar">
+      <button onclick="toggleInfoModal()" aria-label="Close" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold transition-colors">
+        ✕
+      </button>
+      <h2 class="text-lg font-bold flex items-center gap-2 mb-1">
+        <span>🚀</span> Embed in jasmine-sunday.github.io
+      </h2>
+      <p class="text-xs opacity-75 mb-4">
+        100% procedural Three.js mascot (no external models or textures needed). Scroll to smoothly swing over Jasmine's shoulder into the glowing laptop screen.
+      </p>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <p class="font-semibold mb-1.5 text-[#4ef0c8]">Option 1: Quick iframe Embed</p>
+          <div class="relative rounded-xl bg-slate-950 text-emerald-300 p-3 code-font text-[11px] overflow-x-auto border border-white/10">
+            <pre id="embed-snippet">&lt;iframe
+  src="./coder-jasmine.html"
+  width="100%"
+  height="520"
+  style="border:0; border-radius:24px;"
+  title="Coder Jasmine 3D Mascot"&gt;
+&lt;/iframe&gt;</pre>
+          </div>
+          <button onclick="copySnippet()" id="copy-btn" class="mt-2 px-3 py-1.5 rounded-lg bg-[#15AD90] hover:bg-[#0d7a64] text-white font-semibold text-[11px] transition-colors">
+            Copy Embed Snippet
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-white/10">
+          <p class="font-semibold mb-1">Option 2: Use the GLB Model</p>
+          <p class="opacity-75 leading-relaxed">
+            Click <span class="font-semibold text-[#4ef0c8]">Export GLB</span> in the bottom bar to download <span class="code-font">coder-jasmine.glb</span> for Blender, Three.js <span class="code-font">GLTFLoader</span>, or <span class="code-font">&lt;model-viewer&gt;</span>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Three.js Application Logic -->
+  <script>
+    const introMode = new URLSearchParams(window.location.search).get('intro') === '1';
+    let lastIntroMessageProgress = -1;
+    if (introMode) document.body.classList.add('intro-mascot');
+    // =========================================================================
+    // Palette matching jasmine-sunday.github.io (Darker, Rich Matte-Clay)
+    // =========================================================================
+    const PALETTE = {
+      emerald: 0x0d7a64,       // Deep emerald teal body & leaves
+      emeraldDark: 0x095c4b,
+      petalWhite: 0xeef2f1,    // Alabaster white petals
+      yellow: 0xdca12c,        // Warm gold face
+      blush: 0xe06b82,
+      glassesDark: 0x161a1f,
+      glassesTeal: 0x15ad90,
+      charcoal: 0x1a1f24,      // Charcoal laptop chassis
+      charcoalLight: 0x262e36,
+      mintGlow: 0x15ad90,      // Glowing mint-teal code accent
+    };
+
+    // Global Three.js State
+    let scene, camera, renderer, controls, clock;
+    let jasmineGroup, bodyGroup, headGroup, petalsGroup;
+    let leftArmPivot, rightArmPivot;
+    let leftEye, rightEye;
+    let glassesFrameGroup, glassesMaterial;
+    let laptopGroup, screenMesh, lidPivot;
+    let codeCanvas, codeCtx, codeTexture;
+    let lastCodeDraw = -1;
+    let terminalRunStartedAt = null;
+    let terminalRunCompleted = false;
+
+    const floatingParticles = [];
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    const pointerDownPos = { x: 0, y: 0 };
+    const targetPointer = new THREE.Vector2(0, 0);
+    const currentPointer = new THREE.Vector2(0, 0);
+
+    // Animation & UI state
+    let currentMode = 'typing';
+    let waveTimer = 0;
+    let bounceTimer = 0;
+    let isBlinking = false;
+    let blinkTimer = 0;
+    let nextBlinkAt = 2.5;
+    let glassesStyle = 'dark';
+    let autoRotate = false;
+
+    // Scroll-driven camera choreography state (0 = Hero front view, 1 = Clear screen close-up)
+    let scrollTarget = 0;
+    let scrollCurrent = 0;
+    let isScrollAnimating = false;
+    const screenWorldCenter = new THREE.Vector3(0, 0.45, 1.11);
+    const heroCamPos = new THREE.Vector3(0, 1.55, 4.35);
+    const heroTargetPos = new THREE.Vector3(0, 0.88, 0.15);
+    const mascotBaseScale = introMode ? 0.45 : 1;
+
+    // =========================================================================
+    // Initialize Scene, Camera, Renderer & Controls
+    // =========================================================================
+    function init() {
+      const container = document.getElementById('canvas-container');
+      clock = new THREE.Clock();
+
+      scene = new THREE.Scene();
+
+      camera = new THREE.PerspectiveCamera(
+        38,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        100
+      );
+      camera.position.copy(heroCamPos);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+      container.appendChild(renderer.domElement);
+
+      // OrbitControls: drag to orbit freely; wheel is handled by our custom scroll choreography
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.target.copy(heroTargetPos);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.enableZoom = false; // Wheel drives smooth over-the-shoulder screen reveal!
+      controls.enablePan = false;
+      controls.enableRotate = !introMode;
+      controls.minPolarAngle = 0.2;
+      controls.maxPolarAngle = Math.PI * 0.49;
+      controls.update();
+
+      // If user starts dragging, pause automatic scroll tween so they can orbit freely
+      controls.addEventListener('start', () => {
+        isScrollAnimating = false;
+      });
+
+      setupLighting();
+      createGroundShadow();
+      buildCoderJasmine();
+      createFloatingParticles();
+
+      // Events
+      window.addEventListener('resize', onWindowResize);
+      window.addEventListener('wheel', onWheelScroll, { passive: false });
+      if (introMode) { window.addEventListener('touchstart', onIntroTouchStart, { passive: true }); window.addEventListener('touchmove', onIntroTouchMove, { passive: false }); }
+      renderer.domElement.addEventListener('pointermove', onPointerMove);
+      renderer.domElement.addEventListener('pointerdown', onPointerDown);
+      renderer.domElement.addEventListener('pointerup', onPointerUp);
+
+      animate();
+    }
+
+    function setupLighting() {
+      const hemi = new THREE.HemisphereLight(0xdff8f2, 0x1e293b, 0.95);
+      scene.add(hemi);
+
+      const keyLight = new THREE.DirectionalLight(0xfff5e6, 1.35);
+      keyLight.position.set(3.5, 5.5, 4.2);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.width = 1024;
+      keyLight.shadow.mapSize.height = 1024;
+      keyLight.shadow.camera.near = 1;
+      keyLight.shadow.camera.far = 14;
+      const d = 2.6;
+      keyLight.shadow.camera.left = -d;
+      keyLight.shadow.camera.right = d;
+      keyLight.shadow.camera.top = d;
+      keyLight.shadow.camera.bottom = -d;
+      keyLight.shadow.bias = -0.0005;
+      scene.add(keyLight);
+
+      // Mint rim light to separate petals & silhouette against dark themes
+      const rimLight = new THREE.DirectionalLight(0x4ef0c8, 0.75);
+      rimLight.position.set(-3.5, 2.8, -3.5);
+      scene.add(rimLight);
+    }
+
+    function createGroundShadow() {
+      const floorGeo = new THREE.CircleGeometry(2.8, 48);
+      const floorMat = new THREE.ShadowMaterial({ opacity: 0.32 });
+      const floor = new THREE.Mesh(floorGeo, floorMat);
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.y = 0;
+      floor.receiveShadow = true;
+      scene.add(floor);
+    }
+
+    // =========================================================================
+    // Build Coder Jasmine Character (Clean Smooth Matte-Clay, NO Plush Shells)
+    // =========================================================================
+    function buildCoderJasmine() {
+      jasmineGroup = new THREE.Group();
+      jasmineGroup.scale.setScalar(mascotBaseScale);
+      scene.add(jasmineGroup);
+
+      // Smooth matte-clay materials
+      const petalMat = new THREE.MeshStandardMaterial({
+        color: PALETTE.petalWhite,
+        roughness: 0.72,
+        metalness: 0.02,
+      });
+
+      const faceMat = new THREE.MeshStandardMaterial({
+        color: PALETTE.yellow,
+        roughness: 0.68,
+        metalness: 0.02,
+      });
+
+      const bodyMat = new THREE.MeshStandardMaterial({
+        color: PALETTE.emerald,
+        roughness: 0.66,
+        metalness: 0.04,
+      });
+
+      const eyeMat = new THREE.MeshStandardMaterial({
+        color: 0x16181c,
+        roughness: 0.14,
+        metalness: 0.12,
+      });
+
+      const blushMat = new THREE.MeshStandardMaterial({
+        color: PALETTE.blush,
+        roughness: 0.8,
+        transparent: true,
+        opacity: 0.7,
+      });
+
+      glassesMaterial = new THREE.MeshStandardMaterial({
+        color: PALETTE.glassesDark,
+        roughness: 0.25,
+        metalness: 0.45,
+      });
+
+      // --- 1. Sitting Body / Torso ---
+      bodyGroup = new THREE.Group();
+      jasmineGroup.add(bodyGroup);
+
+      const torsoGeo = new THREE.SphereGeometry(0.46, 36, 36);
+      torsoGeo.scale(0.92, 1.05, 0.85);
+      const torso = new THREE.Mesh(torsoGeo, bodyMat);
+      torso.position.set(0, 0.38, -0.04);
+      torso.castShadow = true;
+      torso.receiveShadow = true;
+      bodyGroup.add(torso);
+
+      // Cute tiny sitting legs tucked out in front
+      const createLeg = (xSign) => {
+        const legGroup = new THREE.Group();
+        const leg = new THREE.Mesh(new THREE.SphereGeometry(0.16, 24, 24), bodyMat);
+        leg.scale.set(0.9, 0.85, 1.6);
+        leg.castShadow = true;
+        legGroup.add(leg);
+        legGroup.position.set(xSign * 0.27, 0.13, 0.24);
+        legGroup.rotation.y = xSign * 0.38;
+        return legGroup;
+      };
+      bodyGroup.add(createLeg(-1));
+      bodyGroup.add(createLeg(1));
+
+      // --- 2. Sprouting Side Leaf ---
+      const createLeaf = (scale = 1) => {
+        const shape = new THREE.Shape();
+        shape.moveTo(0, 0);
+        shape.bezierCurveTo(0.24, 0.15, 0.34, 0.55, 0, 0.85);
+        shape.bezierCurveTo(-0.34, 0.55, -0.24, 0.15, 0, 0);
+
+        const leafGeo = new THREE.ExtrudeGeometry(shape, {
+          depth: 0.08,
+          bevelEnabled: true,
+          bevelSegments: 5,
+          steps: 1,
+          bevelSize: 0.05,
+          bevelThickness: 0.05,
+        });
+        leafGeo.center();
+        const leaf = new THREE.Mesh(leafGeo, bodyMat);
+        leaf.scale.setScalar(scale);
+        leaf.castShadow = true;
+        return leaf;
+      };
+
+      const sideLeaf = createLeaf(0.85);
+      sideLeaf.position.set(0.62, 0.56, -0.26);
+      sideLeaf.rotation.set(0.15, -0.35, -0.82);
+      bodyGroup.add(sideLeaf);
+
+      const backLeaf = createLeaf(0.55);
+      backLeaf.position.set(-0.22, 0.65, -0.38);
+      backLeaf.rotation.set(-0.3, 0.2, 0.75);
+      bodyGroup.add(backLeaf);
+
+      // --- 3. Arms Reaching Toward Laptop ---
+      const buildArm = (xSign) => {
+        const pivot = new THREE.Group();
+        pivot.position.set(xSign * 0.38, 0.56, 0.05);
+
+        const arm = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 20), bodyMat);
+        arm.scale.set(0.82, 0.82, 1.95);
+        arm.position.set(0, -0.02, 0.24);
+        arm.rotation.x = 0.25;
+        arm.castShadow = true;
+        pivot.add(arm);
+
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 16), bodyMat);
+        hand.position.set(0, -0.07, 0.44);
+        hand.castShadow = true;
+        pivot.add(hand);
+
+        pivot.rotation.y = -xSign * 0.22;
+        return pivot;
+      };
+
+      leftArmPivot = buildArm(-1);
+      rightArmPivot = buildArm(1);
+      bodyGroup.add(leftArmPivot);
+      bodyGroup.add(rightArmPivot);
+
+      // --- 4. Head & 5 Plump Jasmine Petals ---
+      headGroup = new THREE.Group();
+      headGroup.position.set(0, 1.25, 0.02);
+      jasmineGroup.add(headGroup);
+
+      const headGeo = new THREE.SphereGeometry(0.56, 40, 40);
+      headGeo.scale(1.04, 0.98, 0.88);
+      const headMesh = new THREE.Mesh(headGeo, faceMat);
+      headMesh.castShadow = true;
+      headMesh.receiveShadow = true;
+      headGroup.add(headMesh);
+
+      petalsGroup = new THREE.Group();
+      petalsGroup.position.set(0, 0, -0.14);
+      headGroup.add(petalsGroup);
+
+      const buildPetalMesh = () => {
+        const s = new THREE.Shape();
+        s.moveTo(0, 0);
+        s.bezierCurveTo(0.42, 0.14, 0.56, 0.58, 0.0, 1.02);
+        s.bezierCurveTo(-0.56, 0.58, -0.42, 0.14, 0, 0);
+
+        const geo = new THREE.ExtrudeGeometry(s, {
+          depth: 0.16,
+          bevelEnabled: true,
+          bevelSegments: 8,
+          steps: 1,
+          bevelSize: 0.13,
+          bevelThickness: 0.13,
+        });
+        geo.translate(0, -0.12, -0.08);
+        geo.computeVertexNormals();
+
+        const mesh = new THREE.Mesh(geo, petalMat);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        return mesh;
+      };
+
+      for (let i = 0; i < 5; i++) {
+        const angle = (i / 5) * Math.PI * 2;
+        const pHolder = new THREE.Group();
+        pHolder.rotation.z = angle;
+
+        const petal = buildPetalMesh();
+        petal.position.y = 0.25;
+        petal.rotation.x = -0.1;
+        pHolder.add(petal);
+        petalsGroup.add(pHolder);
+      }
+
+      // --- 5. Cute Face: Eyes, Highlights, Blush, Smile ---
+      const createEye = (xPos) => {
+        const eyeGroup = new THREE.Group();
+        eyeGroup.position.set(xPos, 0.02, 0.45);
+
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.082, 24, 24), eyeMat);
+        eye.scale.set(0.86, 1.15, 0.5);
+        eyeGroup.add(eye);
+
+        const highlight = new THREE.Mesh(
+          new THREE.SphereGeometry(0.026, 12, 12),
+          new THREE.MeshBasicMaterial({ color: 0xffffff })
+        );
+        highlight.position.set(0.024, 0.035, 0.036);
+        eyeGroup.add(highlight);
+
+        const miniDot = new THREE.Mesh(
+          new THREE.SphereGeometry(0.012, 10, 10),
+          new THREE.MeshBasicMaterial({ color: 0xffffff })
+        );
+        miniDot.position.set(-0.018, -0.028, 0.038);
+        eyeGroup.add(miniDot);
+
+        return eyeGroup;
+      };
+
+      leftEye = createEye(-0.21);
+      rightEye = createEye(0.21);
+      headGroup.add(leftEye);
+      headGroup.add(rightEye);
+
+      const blushGeo = new THREE.SphereGeometry(0.095, 18, 18);
+      blushGeo.scale(1.2, 0.65, 0.3);
+
+      const leftBlush = new THREE.Mesh(blushGeo, blushMat);
+      leftBlush.position.set(-0.34, -0.1, 0.39);
+      leftBlush.rotation.y = -0.35;
+      headGroup.add(leftBlush);
+
+      const rightBlush = new THREE.Mesh(blushGeo, blushMat);
+      rightBlush.position.set(0.34, -0.1, 0.39);
+      rightBlush.rotation.y = 0.35;
+      headGroup.add(rightBlush);
+
+      const smileCurve = new THREE.QuadraticBezierCurve3(
+        new THREE.Vector3(-0.09, -0.12, 0.46),
+        new THREE.Vector3(0, -0.19, 0.48),
+        new THREE.Vector3(0.09, -0.12, 0.46)
+      );
+      const smile = new THREE.Mesh(
+        new THREE.TubeGeometry(smileCurve, 16, 0.018, 8, false),
+        new THREE.MeshStandardMaterial({ color: 0xc94262, roughness: 0.4 })
+      );
+      headGroup.add(smile);
+
+      // --- 6. Cute Round Glasses (Specs) ---
+      glassesFrameGroup = new THREE.Group();
+      glassesFrameGroup.position.set(0, 0.025, 0.515);
+      headGroup.add(glassesFrameGroup);
+
+      const rimRadius = 0.17;
+      const rimGeo = new THREE.TorusGeometry(rimRadius, 0.022, 16, 40);
+
+      const leftRim = new THREE.Mesh(rimGeo, glassesMaterial);
+      leftRim.position.set(-0.21, 0, 0);
+      leftRim.castShadow = true;
+      glassesFrameGroup.add(leftRim);
+
+      const rightRim = new THREE.Mesh(rimGeo, glassesMaterial);
+      rightRim.position.set(0.21, 0, 0);
+      rightRim.castShadow = true;
+      glassesFrameGroup.add(rightRim);
+
+      const lensMat = new THREE.MeshPhysicalMaterial({
+        color: 0xe6fff9,
+        transparent: true,
+        opacity: 0.2,
+        roughness: 0.05,
+        metalness: 0.1,
+        reflectivity: 0.9,
+      });
+      const lensGeo = new THREE.CircleGeometry(rimRadius - 0.01, 32);
+      const leftLens = new THREE.Mesh(lensGeo, lensMat);
+      leftLens.position.set(-0.21, 0, 0.005);
+      glassesFrameGroup.add(leftLens);
+
+      const rightLens = new THREE.Mesh(lensGeo, lensMat);
+      rightLens.position.set(0.21, 0, 0.005);
+      glassesFrameGroup.add(rightLens);
+
+      const bridgeCurve = new THREE.QuadraticBezierCurve3(
+        new THREE.Vector3(-0.048, 0.01, 0),
+        new THREE.Vector3(0, 0.042, 0.015),
+        new THREE.Vector3(0.048, 0.01, 0)
+      );
+      glassesFrameGroup.add(
+        new THREE.Mesh(new THREE.TubeGeometry(bridgeCurve, 12, 0.016, 8, false), glassesMaterial)
+      );
+
+      const buildTemple = (xSign) => {
+        const tCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(xSign * 0.375, 0.02, -0.005),
+          new THREE.Vector3(xSign * 0.51, 0.025, -0.14),
+          new THREE.Vector3(xSign * 0.53, 0.02, -0.34),
+        ]);
+        return new THREE.Mesh(
+          new THREE.TubeGeometry(tCurve, 12, 0.014, 8, false),
+          glassesMaterial
+        );
+      };
+      glassesFrameGroup.add(buildTemple(-1));
+      glassesFrameGroup.add(buildTemple(1));
+
+      // --- 7. Sleek Charcoal Mini Laptop ---
+      buildLaptop();
+    }
+
+    // =========================================================================
+    // Sleek Mini Laptop with Animated Glowing Mint Code Screen
+    // =========================================================================
+    function buildLaptop() {
+      laptopGroup = new THREE.Group();
+      laptopGroup.position.set(0, 0.16, 0.86);
+      jasmineGroup.add(laptopGroup);
+
+      const laptopMat = new THREE.MeshStandardMaterial({
+        color: PALETTE.charcoal,
+        roughness: 0.36,
+        metalness: 0.48,
+      });
+
+      const keyMat = new THREE.MeshStandardMaterial({
+        color: PALETTE.charcoalLight,
+        roughness: 0.6,
+        metalness: 0.2,
+      });
+
+      // Laptop Base
+      const base = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.055, 0.62), laptopMat);
+      base.castShadow = true;
+      base.receiveShadow = true;
+      laptopGroup.add(base);
+
+      // Keyboard recess pad
+      const kbPad = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.012, 0.36), keyMat);
+      kbPad.position.set(0, 0.032, -0.04);
+      laptopGroup.add(kbPad);
+
+      // Tiny trackpad
+      const trackpad = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.008, 0.13), keyMat);
+      trackpad.position.set(0, 0.031, 0.21);
+      laptopGroup.add(trackpad);
+
+      // Laptop Lid Pivot (screen faces inward toward -Z / Jasmine)
+      lidPivot = new THREE.Group();
+      lidPivot.position.set(0, 0.025, 0.31);
+      lidPivot.rotation.x = -0.28; // Comfortable viewing angle for both Jasmine & scroll reveal
+      laptopGroup.add(lidPivot);
+
+      const lid = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.62, 0.045), laptopMat);
+      lid.position.set(0, 0.31, 0);
+      lid.castShadow = true;
+      lid.receiveShadow = true;
+      lidPivot.add(lid);
+
+      // Glowing miniature Jasmine emblem on the back of the laptop lid
+      const logoDot = new THREE.Mesh(
+        new THREE.CircleGeometry(0.065, 16),
+        new THREE.MeshBasicMaterial({ color: PALETTE.mintGlow })
+      );
+      logoDot.position.set(0, 0.32, 0.025);
+      lidPivot.add(logoDot);
+
+      // Animated Code Canvas Texture for the Screen
+      codeCanvas = document.createElement('canvas');
+      codeCanvas.width = 512;
+      codeCanvas.height = 340;
+      codeCtx = codeCanvas.getContext('2d');
+      codeTexture = new THREE.CanvasTexture(codeCanvas);
+      drawCodeScreen(0);
+
+      const screenGeo = new THREE.PlaneGeometry(0.84, 0.54);
+      const screenMat = new THREE.MeshBasicMaterial({ map: codeTexture });
+      screenMesh = new THREE.Mesh(screenGeo, screenMat);
+      screenMesh.position.set(0, 0.31, -0.025);
+      screenMesh.rotation.y = Math.PI; // Facing inward (-Z)
+      lidPivot.add(screenMesh);
+
+      // Soft mint screen light casting onto Jasmine's hands & face
+      const screenGlow = new THREE.PointLight(PALETTE.mintGlow, 0.55, 2.4);
+      screenGlow.position.set(0, 0.38, -0.22);
+      lidPivot.add(screenGlow);
+    }
+
+    // Crisp, readable animated code display on the laptop screen
+    function drawCodeScreen(time) {
+      const ctx = codeCtx;
+      ctx.fillStyle = '#0c1522';
+      ctx.fillRect(0, 0, 512, 340);
+
+      // Window header bar
+      ctx.fillStyle = '#132033';
+      ctx.fillRect(0, 0, 512, 38);
+      const dots = ['#ff5f56', '#ffbd2e', '#27c93f'];
+      dots.forEach((c, i) => {
+        ctx.fillStyle = c;
+        ctx.beginPath();
+        ctx.arc(24 + i * 22, 19, 6, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.font = '600 14px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#7dd3c8';
+      ctx.fillText('coder-jasmine.js', 98, 24);
+
+      const codeLines = [
+        { text: 'const jasmine = {', color: '#4ef0c8' },
+        { text: '  role: "ICT & 3D Developer",', color: '#ffd966' },
+        { text: '  passion: "Tech for Good",', color: '#ff8fb1' },
+        { text: '  stack: ["Three.js", "AI", "Web"],', color: '#94a3b8' },
+        { text: '};', color: '#4ef0c8' },
+      ];
+
+      ctx.font = '500 14px "JetBrains Mono", monospace';
+      codeLines.forEach((line, idx) => {
+        const y = 62 + idx * 25;
+        ctx.fillStyle = '#475569';
+        ctx.fillText(String(idx + 1), 22, y);
+        ctx.globalAlpha = 0.88 + 0.12 * Math.sin(time * 1.8 + idx * 0.55);
+        ctx.fillStyle = line.color;
+        ctx.fillText(line.text, 52, y);
+      });
+      ctx.globalAlpha = 1;
+
+      // VS Code-style integrated terminal under the editor.
+      ctx.fillStyle = '#0a111b';
+      ctx.fillRect(0, 188, 512, 152);
+      ctx.fillStyle = '#233243';
+      ctx.fillRect(0, 188, 512, 1);
+      ctx.fillStyle = '#8fa7b8';
+      ctx.font = '600 11px "JetBrains Mono", monospace';
+      ctx.fillText('TERMINAL', 20, 211);
+      ctx.fillStyle = '#4b6070';
+      ctx.fillRect(20, 220, 472, 1);
+
+      ctx.font = '500 14px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#4ef0c8';
+      ctx.fillText('>', 22, 250);
+      ctx.fillStyle = '#e3edf2';
+      ctx.fillText('npm run dev', 42, 250);
+      if (!terminalRunStartedAt && Math.floor(time * 2.4) % 2 === 0) {
+        ctx.fillStyle = '#d8e7e0';
+        ctx.fillRect(144, 237, 2, 17);
+      }
+
+      // Enter key hint, shown as a keycap instead of implying the command ran.
+      ctx.fillStyle = '#172532';
+      ctx.strokeStyle = '#466276';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(420, 230, 70, 27, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#a9c1d0';
+      ctx.font = '600 10px "JetBrains Mono", monospace';
+      ctx.fillText(terminalRunStartedAt ? 'RUNNING' : '↵ ENTER', 425, 248);
+      ctx.fillStyle = '#718694';
+      ctx.font = '11px "JetBrains Mono", monospace';
+      if (terminalRunStartedAt) {
+        const progress = Math.min(1, (performance.now() - terminalRunStartedAt) / 2200);
+        ctx.fillText(progress < 1 ? 'Starting local preview...' : 'Preview ready', 22, 282);
+        ctx.fillStyle = '#203342';
+        ctx.fillRect(22, 293, 468, 5);
+        ctx.fillStyle = progress < 1 ? '#4ef0c8' : '#7dd3c8';
+        ctx.fillRect(22, 293, 468 * progress, 5);
+        if (progress >= 1 && !terminalRunCompleted) {
+          terminalRunCompleted = true;
+          window.parent.postMessage({ type: 'coder-jasmine-run-complete' }, '*');
+        }
+      } else {
+        ctx.fillText('Press Enter to run', 22, 282);
+      }
+      ctx.fillStyle = '#15ad90';
+      ctx.globalAlpha = 0.8 + 0.2 * Math.sin(time * 2);
+      ctx.beginPath();
+      ctx.arc(24, 314, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#8ea1ad';
+      ctx.fillText(terminalRunCompleted ? 'Portfolio preview opened' : terminalRunStartedAt ? 'Loading portfolio...' : 'Terminal ready', 36, 318);
+
+      if (codeTexture) codeTexture.needsUpdate = true;
+    }
+
+    // =========================================================================
+    // Floating Pastel Sparkles & Code Particles
+    // =========================================================================
+    function createFloatingParticles() {
+      const symbolTexts = ['</>', '{ }', 'AI', 'ML', 'LLM', 'RAG', 'API', 'JS', 'HTML', 'CSS', 'npm', '0101'];
+      const colors = [0x71f0bb, 0x9dbaff, 0xe4a6ff, 0xffd16f, 0x78dfed, 0xf69ac1];
+      const loader = new THREE.FontLoader();
+      loader.load('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/fonts/helvetiker_regular.typeface.json', (font) => {
+        symbolTexts.forEach((label, index) => {
+          const geometry = new THREE.TextGeometry(label, {
+            font,
+            size: 0.19,
+            height: 0.055,
+            curveSegments: 4,
+            bevelEnabled: true,
+            bevelThickness: 0.012,
+            bevelSize: 0.008,
+            bevelSegments: 2,
+          });
+          geometry.computeBoundingBox();
+          const bounds = geometry.boundingBox;
+          geometry.translate(-(bounds.max.x - bounds.min.x) / 2, -(bounds.max.y - bounds.min.y) / 2, 0);
+          const color = colors[index % colors.length];
+          const material = new THREE.MeshStandardMaterial({
+            color,
+            emissive: color,
+            emissiveIntensity: 0.14,
+            roughness: 0.32,
+            metalness: 0.32,
+            transparent: true,
+            opacity: 0.9,
+          });
+          const obj = new THREE.Mesh(geometry, material);
+          const angle = (index / symbolTexts.length) * Math.PI * 2;
+          const radius = 1.55 + Math.random() * 0.65;
+          const baseY = 0.65 + Math.random() * 1.45;
+          obj.position.set(Math.cos(angle) * radius, baseY, Math.sin(angle) * radius);
+          obj.userData = { angle, radius, baseY, speed: 0.2 + Math.random() * 0.16, phase: Math.random() * Math.PI * 2, codeText: true };
+          floatingParticles.push(obj);
+          scene.add(obj);
+        });
+      }, undefined, (error) => console.error('Could not load the 3D code symbols font.', error));
+    }
+
+    // =========================================================================
+    // Scroll-Driven Camera Choreography (Clear, Unobstructed Screen Reveal)
+    // =========================================================================
+    function onWheelScroll(e) {
+      e.preventDefault?.();
+      if (introMode && scrollTarget >= 0.999 && e.deltaY > 0) {
+        return;
+      }
+      scrollTarget = Math.max(0, Math.min(1, scrollTarget + e.deltaY * 0.0008));
+      isScrollAnimating = true;
+      autoRotate = false;
+      document.getElementById('btn-rotate').classList.remove('active');
+    }
+
+    let lastTouchY = null;
+    function onIntroTouchStart(e) { if (e.touches.length) lastTouchY=e.touches[0].clientY; }
+    function onIntroTouchMove(e) { if (!introMode || lastTouchY===null || !e.touches.length) return; e.preventDefault(); const nextY=e.touches[0].clientY; onWheelScroll({deltaY:(lastTouchY-nextY)*1.1,preventDefault(){}}); lastTouchY=nextY; }
+
+    function updateScrollCamera() {
+      // Smooth progress interpolation
+      scrollCurrent += (scrollTarget - scrollCurrent) * 0.08;
+      if (Math.abs(scrollTarget-scrollCurrent)<0.0008) scrollCurrent=scrollTarget;
+      if (introMode && (Math.abs(scrollCurrent-lastIntroMessageProgress)>0.002 || scrollCurrent===0 || scrollCurrent===1)) { window.parent.postMessage({type:'coder-jasmine-progress',progress:scrollCurrent},'*'); lastIntroMessageProgress=scrollCurrent; }
+
+      const pct = Math.round(scrollCurrent * 100);
+      document.getElementById('scroll-progress-bar').style.width = `${pct}%`;
+      document.getElementById('scroll-progress-text').textContent = `${pct}%`;
+
+      if (!isScrollAnimating) return;
+
+      // Get live world center of the laptop screen
+      if (screenMesh) {
+        screenMesh.getWorldPosition(screenWorldCenter);
+      }
+
+      // Smooth eased progress
+      const t = scrollCurrent;
+      const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+      // Waypoint arc: swing wide around her right side (over-the-shoulder) so Jasmine
+      // NEVER blocks the laptop screen, ending straight in front of the glowing display!
+      const p0 = heroCamPos;
+      const pMid = new THREE.Vector3(2.35, 1.45, 0.55);   // Wide clear side arc
+      const screenNormal = screenMesh ? screenMesh.getWorldDirection(new THREE.Vector3()) : new THREE.Vector3(0,0,-1);
+      const pEnd = screenWorldCenter.clone().addScaledVector(screenNormal, 0.52); // Leave enough distance to keep all laptop code in frame
+
+      // Quadratic Bezier interpolation for a silky cinematic swing
+      const inv = 1 - ease;
+      const camX = inv * inv * p0.x + 2 * inv * ease * pMid.x + ease * ease * pEnd.x;
+      const camY = inv * inv * p0.y + 2 * inv * ease * pMid.y + ease * ease * pEnd.y;
+      const camZ = inv * inv * p0.z + 2 * inv * ease * pMid.z + ease * ease * pEnd.z;
+
+      // Gently nudge camera slightly back along the screen normal so the full display fits cleanly
+      camera.position.set(camX, camY, camZ);
+
+      // Smoothly shift OrbitControls target directly onto the laptop screen center
+      controls.target.lerpVectors(heroTargetPos, screenWorldCenter, ease);
+    }
+
+    // =========================================================================
+    // Main Animation Loop
+    // =========================================================================
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const delta = Math.min(clock.getDelta(), 0.05);
+      const t = clock.getElapsedTime();
+
+      if (t - lastCodeDraw > 0.12) {
+        drawCodeScreen(t);
+        lastCodeDraw = t;
+      }
+
+      // Idle breathing & bounce
+      const breath = Math.sin(t * 2.2) * 0.028;
+      let bounceY = 0;
+
+      if (bounceTimer > 0) {
+        bounceTimer = Math.max(0, bounceTimer - delta * 2.2);
+        bounceY = Math.sin(bounceTimer * Math.PI * 2) * 0.25 * bounceTimer;
+        jasmineGroup.scale.set(
+          mascotBaseScale * (1 + Math.sin(bounceTimer * Math.PI * 2) * 0.05),
+          mascotBaseScale * (1 - Math.sin(bounceTimer * Math.PI * 2) * 0.05),
+          mascotBaseScale * (1 + Math.sin(bounceTimer * Math.PI * 2) * 0.05)
+        );
+      } else {
+        jasmineGroup.scale.setScalar(mascotBaseScale);
+      }
+
+      jasmineGroup.position.y = breath + Math.max(0, bounceY) + (introMode ? 0.22 : 0);
+
+      // Subtle pointer-tracking eyes & head
+      currentPointer.lerp(targetPointer, 0.08);
+      headGroup.rotation.z = Math.sin(t * 1.4) * 0.035 - currentPointer.x * 0.05;
+      headGroup.rotation.y = currentPointer.x * 0.18;
+      headGroup.rotation.x = 0.06 + Math.sin(t * 2.2) * 0.02 - currentPointer.y * 0.12;
+      petalsGroup.rotation.z = Math.sin(t * 0.9) * 0.035;
+
+      // Gently tilt Jasmine back slightly when zoomed into her screen so her head never obscures it
+      if (isScrollAnimating) {
+        headGroup.rotation.x -= scrollCurrent * 0.14;
+      }
+
+      if (leftEye && rightEye) {
+        leftEye.position.x = -0.21 + currentPointer.x * 0.02;
+        leftEye.position.y = 0.02 + currentPointer.y * 0.016;
+        rightEye.position.x = 0.21 + currentPointer.x * 0.02;
+        rightEye.position.y = 0.02 + currentPointer.y * 0.016;
+      }
+
+      // Arms: Wave vs Typing
+      if (waveTimer > 0) {
+        waveTimer = Math.max(0, waveTimer - delta);
+        rightArmPivot.position.set(0.38, 0.56, 0.12);
+        rightArmPivot.rotation.x = -Math.PI / 4; // Raise the arm diagonally by 45 degrees while waving.
+        rightArmPivot.rotation.y = -0.22 + Math.sin(t * 8) * 0.65; // Sweep left and right from the shoulder.
+        rightArmPivot.rotation.z = 0.08;
+        leftArmPivot.rotation.x = Math.sin(t * 6) * 0.04;
+      } else {
+        rightArmPivot.position.set(0.38, 0.56, 0.05);
+        if (currentMode === 'typing') {
+          leftArmPivot.rotation.x = Math.sin(t * 12) * 0.1;
+          rightArmPivot.rotation.x = Math.sin(t * 12 + Math.PI) * 0.1;
+          rightArmPivot.rotation.y = -0.22;
+          rightArmPivot.rotation.z = 0;
+        }
+      }
+
+      // Periodic Blinking
+      if (!isBlinking && t > nextBlinkAt) {
+        isBlinking = true;
+        blinkTimer = 0.18;
+        nextBlinkAt = t + 2.5 + Math.random() * 3.0;
+      }
+      if (isBlinking) {
+        blinkTimer -= delta;
+        const scaleY = blinkTimer > 0.09 ? (blinkTimer - 0.09) / 0.09 : (0.09 - blinkTimer) / 0.09;
+        const clamped = Math.max(0.08, Math.min(1, scaleY));
+        leftEye.scale.y = clamped;
+        rightEye.scale.y = clamped;
+        if (blinkTimer <= 0) {
+          isBlinking = false;
+          leftEye.scale.y = 1;
+          rightEye.scale.y = 1;
+        }
+      }
+
+      // Floating particles orbit
+      floatingParticles.forEach((p) => {
+        const d = p.userData;
+        p.position.y = d.baseY + Math.sin(t * d.speed * 2.2 + d.phase) * 0.16;
+        const a = d.angle + t * 0.12 * d.speed;
+        p.position.x = Math.cos(a) * d.radius;
+        p.position.z = Math.sin(a) * d.radius;
+        if (d.codeText) {
+          // Keep the extruded labels facing the camera so they stay readable.
+          p.lookAt(camera.position);
+          p.rotateZ(Math.sin(t * 0.48 + d.phase) * 0.045);
+        }
+      });
+
+      // Scroll-driven over-the-shoulder camera update
+      updateScrollCamera();
+
+      controls.autoRotate = autoRotate;
+      controls.autoRotateSpeed = 1.6;
+      controls.update();
+
+      renderer.render(scene, camera);
+    }
+
+    // =========================================================================
+    // Interactive Handlers & UI Controls
+    // =========================================================================
+    function onPointerMove(e) {
+      targetPointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      targetPointer.y = -((e.clientY / window.innerHeight) * 2 - 1);
+    }
+
+    function onPointerDown(e) {
+      pointerDownPos.x = e.clientX;
+      pointerDownPos.y = e.clientY;
+    }
+
+    function onPointerUp(e) {
+      const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (dist > 6) return;
+
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+      const intersects = raycaster.intersectObjects(jasmineGroup.children, true);
+      if (intersects.length > 0) {
+        triggerBounce();
+        triggerWave();
+        showToast("Hi, I'm Jasmine! Scroll to peek at my code 💻");
+      }
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById('btn-typing').classList.toggle('active', mode === 'typing');
+      if (mode === 'typing') {
+        waveTimer = 0;
+        showToast('Back to coding... ⌨️');
+      }
+    }
+
+    function triggerWave() {
+      waveTimer = 2.0;
+      showToast('Hello there! 👋');
+    }
+
+    function triggerBounce() {
+      bounceTimer = 1.0;
+    }
+
+    function triggerBlink() {
+      isBlinking = true;
+      blinkTimer = 0.22;
+      showToast('Wink! 😉');
+    }
+
+    function toggleGlassesColor() {
+      if (glassesStyle === 'dark') {
+        glassesStyle = 'teal';
+        glassesMaterial.color.setHex(PALETTE.glassesTeal);
+        document.getElementById('glasses-label').textContent = 'Teal Specs';
+        showToast('Switched to emerald teal specs! 👓');
+      } else {
+        glassesStyle = 'dark';
+        glassesMaterial.color.setHex(PALETTE.glassesDark);
+        document.getElementById('glasses-label').textContent = 'Dark Specs';
+        showToast('Switched to dark specs! 👓');
+      }
+    }
+
+    function setTheme(theme) {
+      document.body.className = `theme-${theme}`;
+      ['dark', 'mint', 'cream'].forEach((t) => {
+        const el = document.getElementById(`btn-theme-${t}`);
+        if (el) {
+          el.classList.toggle('ring-2', t === theme);
+          el.classList.toggle('ring-[#15AD90]', t === theme);
+        }
+      });
+    }
+
+    function toggleAutoRotate() {
+      autoRotate = !autoRotate;
+      isScrollAnimating = false;
+      document.getElementById('btn-rotate').classList.toggle('active', autoRotate);
+      showToast(autoRotate ? 'Auto-rotate on 🔄' : 'Auto-rotate off');
+    }
+
+    function exportGLB() {
+      if (typeof THREE.GLTFExporter === 'undefined') {
+        showToast('GLTFExporter still loading, please retry');
+        return;
+      }
+      const exporter = new THREE.GLTFExporter();
+      exporter.parse(
+        jasmineGroup,
+        (result) => {
+          const blob = new Blob([result], { type: 'model/gltf-binary' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'coder-jasmine.glb';
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Exported coder-jasmine.glb! 📦');
+        },
+        { binary: true }
+      );
+    }
+
+    function toggleInfoModal() {
+      const modal = document.getElementById('info-modal');
+      modal.classList.toggle('hidden');
+      modal.classList.toggle('flex');
+    }
+
+    function copySnippet() {
+      const text = document.getElementById('embed-snippet').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = 'Copied! ✓';
+      setTimeout(() => {
+        btn.textContent = 'Copy Embed Snippet';
+      }, 1800);
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    function onWindowResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    window.addEventListener('message', event => {
+      if (!introMode || event.source !== window.parent) return;
+      if (event.data?.type === 'coder-jasmine-wheel') onWheelScroll({ deltaY: event.data.deltaY, preventDefault() {} });
+      if (event.data?.type === 'coder-jasmine-run' && !terminalRunStartedAt) terminalRunStartedAt = performance.now();
+    });
+    window.addEventListener('keydown', event => {
+      if (!introMode || event.key !== 'Enter' || scrollCurrent < 0.999 || terminalRunStartedAt) return;
+      event.preventDefault();
+      terminalRunStartedAt = performance.now();
+    });
+
+    window.onload = init;
+  </script>
+</body>
+</html>

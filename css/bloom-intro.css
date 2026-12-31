@@ -1,5 +1,6 @@
 .bloom-intro{position:fixed;inset:0;z-index:500;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#dff5e8 0%,#b8e4c9 58%,#85c9a3 100%);pointer-events:none;will-change:mask-image,-webkit-mask-image;--center-open:0px;--center-x:50%;--center-y:50%;-webkit-mask-image:radial-gradient(circle at var(--center-x) var(--center-y),transparent 0 var(--center-open),#000 calc(var(--center-open) + 2px));mask-image:radial-gradient(circle at var(--center-x) var(--center-y),transparent 0 var(--center-open),#000 calc(var(--center-open) + 2px))}
 .bloom-intro.is-closed{-webkit-mask-image:none;mask-image:none}
+.bloom-intro.is-revealed{visibility:hidden}
 .bloom-lockup{display:grid;justify-items:center;text-align:center;padding:28px}
 .bloom-flower{position:relative;display:grid;place-items:center;width:250px;height:250px;filter:drop-shadow(0 12px 20px #15ad9020);transform:scale(var(--flower-zoom,1));transform-origin:center;will-change:transform}
 .bloom-three-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;pointer-events:none}
@@ -15,3 +16,9 @@
 .bloom-tagline{margin-top:9px;color:var(--teal);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 @media(max-width:520px){.bloom-flower,.bloom-flower .pc-jasmine{width:230px;height:230px}.bloom-flower .pc-petal{left:80px;top:10px;width:70px;height:120px;transform-origin:50% 105px}.bloom-flower .pc-flower-face{top:80px;left:80px;width:70px;height:70px}.bloom-flower .pc-flower-face::before{top:25px;left:16px;width:8px;height:13px;box-shadow:30px 0 var(--pc-ink)}.bloom-flower .pc-flower-face::after{top:40px;left:26px;width:19px;height:14px}.bloom-flower .pc-leaf{width:75px;height:40px}}
 @media(prefers-reduced-motion:reduce){.bloom-intro{display:none}}
+
+.bloom-lockup{position:absolute;inset:0;display:grid;place-items:center;padding:0}
+.bloom-flower{position:absolute;inset:0;width:100%;height:100%;filter:none;transform:none}
+.bloom-mascot-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;pointer-events:auto}
+.bloom-name,.bloom-tagline{position:absolute;z-index:2;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none}
+.bloom-name,.bloom-tagline{opacity:1;transition:opacity .35s ease,transform .35s ease}.bloom-lockup.is-zooming .bloom-name,.bloom-lockup.is-zooming .bloom-tagline{opacity:0;transform:translate(-50%,8px)}.bloom-name{bottom:clamp(145px,18vh,205px)}.bloom-tagline{bottom:clamp(112px,14vh,160px)}
