@@ -60,6 +60,39 @@
     #canvas-container:active {
       cursor: grabbing;
     }
+    #mascot-speech {
+      position: fixed;
+      z-index: 15;
+      top: clamp(18px, 8vh, 72px);
+      left: 50%;
+      width: min(360px, calc(100vw - 32px));
+      padding: 13px 17px;
+      border: 1px solid rgba(125, 211, 200, 0.42);
+      border-radius: 16px;
+      background: rgba(12, 25, 33, 0.94);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+      color: #e8f4f2;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, -8px) scale(0.96);
+      transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+      pointer-events: none;
+    }
+    #mascot-speech::after {
+      position: absolute;
+      bottom: -7px;
+      left: calc(50% - 7px);
+      width: 13px;
+      height: 13px;
+      border-right: 1px solid rgba(125, 211, 200, 0.42);
+      border-bottom: 1px solid rgba(125, 211, 200, 0.42);
+      background: #0c1921;
+      content: '';
+      transform: rotate(45deg);
+    }
+    #mascot-speech.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); }
+    #mascot-speech strong { display: block; margin-bottom: 3px; color: #7dd3c8; font: 600 12px 'JetBrains Mono', monospace; }
+    #mascot-speech span { display: block; font-size: 13px; line-height: 1.45; }
 
     /* Frosted glass UI panels */
     .glass-panel {
@@ -100,6 +133,7 @@
 
   <!-- Three.js Canvas Mount -->
   <div id="canvas-container" aria-label="Interactive 3D Coder Jasmine mascot"></div>
+  <div id="mascot-speech" role="status" aria-live="polite"><strong id="mascot-speech-label"></strong><span id="mascot-speech-copy"></span></div>
 
   <!-- Top Minimal Header -->
   <header class="fixed top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
@@ -257,6 +291,9 @@
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     const pointerDownPos = { x: 0, y: 0 };
+    const dragPlane = new THREE.Plane();
+    const dragPoint = new THREE.Vector3();
+    let draggedCodeText = null;
     const targetPointer = new THREE.Vector2(0, 0);
     const currentPointer = new THREE.Vector2(0, 0);
 
@@ -333,6 +370,10 @@
       window.addEventListener('wheel', onWheelScroll, { passive: false });
       if (introMode) { window.addEventListener('touchstart', onIntroTouchStart, { passive: true }); window.addEventListener('touchmove', onIntroTouchMove, { passive: false }); }
       renderer.domElement.addEventListener('pointermove', onPointerMove);
+      renderer.domElement.addEventListener('pointerleave', () => {
+        floatingParticles.forEach(p => { p.userData.hovered = false; });
+        renderer.domElement.style.cursor = 'grab';
+      });
       renderer.domElement.addEventListener('pointerdown', onPointerDown);
       renderer.domElement.addEventListener('pointerup', onPointerUp);
 
@@ -730,10 +771,17 @@
 
       // Animated Code Canvas Texture for the Screen
       codeCanvas = document.createElement('canvas');
-      codeCanvas.width = 512;
-      codeCanvas.height = 340;
+      codeCanvas.width = 1024;
+      codeCanvas.height = 680;
       codeCtx = codeCanvas.getContext('2d');
+      // Draw in the existing 512x340 layout at 2x resolution for sharper text.
+      codeCtx.scale(2, 2);
       codeTexture = new THREE.CanvasTexture(codeCanvas);
+      codeTexture.minFilter = THREE.LinearMipmapLinearFilter;
+      codeTexture.magFilter = THREE.LinearFilter;
+      codeTexture.generateMipmaps = true;
+      codeTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      codeTexture.encoding = THREE.sRGBEncoding;
       drawCodeScreen(0);
 
       const screenGeo = new THREE.PlaneGeometry(0.84, 0.54);
@@ -882,13 +930,21 @@
             opacity: 0.9,
           });
           const obj = new THREE.Mesh(geometry, material);
+          // Invisible, wider hit area makes short labels much easier to grab.
+          const hitTarget = new THREE.Mesh(
+            new THREE.SphereGeometry(0.3, 10, 8),
+            new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, colorWrite: false, depthWrite: false })
+          );
+          hitTarget.userData.codeLabel = obj;
           const angle = (index / symbolTexts.length) * Math.PI * 2;
           const radius = 1.55 + Math.random() * 0.65;
           const baseY = 0.65 + Math.random() * 1.45;
           obj.position.set(Math.cos(angle) * radius, baseY, Math.sin(angle) * radius);
-          obj.userData = { angle, radius, baseY, speed: 0.2 + Math.random() * 0.16, phase: Math.random() * Math.PI * 2, codeText: true };
+          obj.userData = { symbol: label, angle, radius, baseY, speed: 0.2 + Math.random() * 0.16, phase: Math.random() * Math.PI * 2, codeText: true, hovered: false, nearMascot: false, hoverScale: 1, clickedAt: -1, absorbing: false, relaunchAt: -1 };
+          obj.userData.hitTarget = hitTarget;
           floatingParticles.push(obj);
           scene.add(obj);
+          scene.add(hitTarget);
         });
       }, undefined, (error) => console.error('Could not load the 3D code symbols font.', error));
     }
@@ -1043,14 +1099,40 @@
       // Floating particles orbit
       floatingParticles.forEach((p) => {
         const d = p.userData;
-        p.position.y = d.baseY + Math.sin(t * d.speed * 2.2 + d.phase) * 0.16;
-        const a = d.angle + t * 0.12 * d.speed;
-        p.position.x = Math.cos(a) * d.radius;
-        p.position.z = Math.sin(a) * d.radius;
+        if (d.absorbing) {
+          const elapsed = t - d.absorbStartedAt;
+          const suckProgress = Math.min(1, elapsed / 0.42);
+          const suckEase = 1 - Math.pow(1 - suckProgress, 3);
+          p.position.lerpVectors(d.absorbStart, d.absorbTarget, suckEase);
+          if (elapsed >= 0.42 && elapsed < 2.25) p.position.copy(d.absorbTarget);
+          if (elapsed >= 2.25) {
+            d.absorbing = false;
+            d.relaunchAt = t;
+          }
+          p.scale.setScalar(Math.max(0.025, 1 - suckEase));
+          p.material.opacity = 0.9 * (1 - suckEase);
+        } else if (!d.isDragged) {
+          p.position.y = d.baseY + Math.sin(t * d.speed * 2.2 + d.phase) * 0.16;
+          const a = d.angle + t * 0.12 * d.speed;
+          p.position.x = Math.cos(a) * d.radius;
+          p.position.z = Math.sin(a) * d.radius;
+        }
         if (d.codeText) {
           // Keep the extruded labels facing the camera so they stay readable.
           p.lookAt(camera.position);
           p.rotateZ(Math.sin(t * 0.48 + d.phase) * 0.045);
+          const hoverTarget = d.hovered ? 1.24 : d.nearMascot ? 1.36 : 1;
+          d.hoverScale += (hoverTarget - d.hoverScale) * 0.16;
+          const clickPulse = d.clickedAt >= 0 ? Math.max(0, 1 - (t - d.clickedAt) / 0.55) : 0;
+          const pop = 1 + Math.sin(clickPulse * Math.PI) * 0.3;
+          const relaunchProgress = d.relaunchAt >= 0 ? Math.min(1, (t - d.relaunchAt) / 0.48) : 1;
+          const relaunchEase = 1 - Math.pow(1 - relaunchProgress, 3);
+          if (!d.absorbing) p.scale.setScalar(d.hoverScale * pop * Math.max(0.02, relaunchEase));
+          p.material.emissiveIntensity = d.hovered ? 0.65 : d.nearMascot ? 0.48 : 0.14;
+          if (!d.absorbing) p.material.opacity = (d.hovered ? 1 : 0.9) * relaunchEase;
+          d.hitTarget.position.copy(p.position);
+          d.hitTarget.quaternion.copy(p.quaternion);
+          d.hitTarget.scale.setScalar(d.hovered ? 1.18 : 1);
         }
       });
 
@@ -1070,27 +1152,118 @@
     function onPointerMove(e) {
       targetPointer.x = (e.clientX / window.innerWidth) * 2 - 1;
       targetPointer.y = -((e.clientY / window.innerHeight) * 2 - 1);
+      pointer.set(targetPointer.x, targetPointer.y);
+      raycaster.setFromCamera(pointer, camera);
+      if (draggedCodeText) {
+        if (raycaster.ray.intersectPlane(dragPlane, dragPoint)) {
+          const d = draggedCodeText.userData;
+          const mascotCenter = getMascotDropTarget();
+          const distance = dragPoint.distanceTo(mascotCenter);
+          const pull = Math.max(0, Math.min(1, (1.28 - distance) / 1.28));
+          d.nearMascot = pull > 0.05;
+          draggedCodeText.position.copy(dragPoint).lerp(mascotCenter, pull * 0.38);
+        }
+        renderer.domElement.style.cursor = 'grabbing';
+        return;
+      }
+      const hit = raycaster.intersectObjects(floatingParticles.map(p => p.userData.hitTarget), false)[0]?.object?.userData.codeLabel || null;
+      floatingParticles.forEach(p => { p.userData.hovered = p === hit; });
+      renderer.domElement.style.cursor = hit ? 'pointer' : 'grab';
     }
 
     function onPointerDown(e) {
       pointerDownPos.x = e.clientX;
       pointerDownPos.y = e.clientY;
+      pointer.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+      raycaster.setFromCamera(pointer, camera);
+      draggedCodeText = raycaster.intersectObjects(floatingParticles.map(p => p.userData.hitTarget), false)[0]?.object?.userData.codeLabel || null;
+      if (draggedCodeText) {
+        draggedCodeText.userData.isDragged = true;
+        draggedCodeText.userData.nearMascot = false;
+        draggedCodeText.userData.relaunchAt = -1;
+        dragPlane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(new THREE.Vector3()), draggedCodeText.position);
+        renderer.domElement.setPointerCapture(e.pointerId);
+        renderer.domElement.style.cursor = 'grabbing';
+      }
     }
 
     function onPointerUp(e) {
       const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (draggedCodeText) {
+        const d = draggedCodeText.userData;
+        const releaseTime = clock.getElapsedTime();
+        d.isDragged = false;
+        const mascotCenter = getMascotDropTarget();
+        if (draggedCodeText.position.distanceTo(mascotCenter) < 0.62) {
+          d.absorbing = true;
+          d.absorbStartedAt = releaseTime;
+          d.absorbStart = draggedCodeText.position.clone();
+          d.absorbTarget = mascotCenter.clone();
+          d.nearMascot = false;
+          d.hovered = false;
+          showMascotSpeech(draggedCodeText, releaseTime);
+          triggerBounce();
+          draggedCodeText = null;
+          renderer.domElement.style.cursor = 'grab';
+          if (renderer.domElement.hasPointerCapture(e.pointerId)) renderer.domElement.releasePointerCapture(e.pointerId);
+          return;
+        }
+        // Rebase the orbit at the exact drop point so the first free frame has no jump.
+        d.angle = Math.atan2(draggedCodeText.position.z, draggedCodeText.position.x) - releaseTime * 0.12 * d.speed;
+        d.radius = Math.max(0.9, Math.hypot(draggedCodeText.position.x, draggedCodeText.position.z));
+        d.baseY = draggedCodeText.position.y - Math.sin(releaseTime * d.speed * 2.2 + d.phase) * 0.16;
+        draggedCodeText = null;
+        renderer.domElement.style.cursor = 'grab';
+        if (renderer.domElement.hasPointerCapture(e.pointerId)) renderer.domElement.releasePointerCapture(e.pointerId);
+      }
       if (dist > 6) return;
 
       pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
 
       raycaster.setFromCamera(pointer, camera);
+      const codeHit = raycaster.intersectObjects(floatingParticles.map(p => p.userData.hitTarget), false)[0]?.object?.userData.codeLabel;
+      if (codeHit) {
+        codeHit.userData.clickedAt = clock.getElapsedTime();
+        bounceTimer = 0.45;
+        return;
+      }
       const intersects = raycaster.intersectObjects(jasmineGroup.children, true);
       if (intersects.length > 0) {
         triggerBounce();
         triggerWave();
         showToast("Hi, I'm Jasmine! Scroll to peek at my code 💻");
       }
+    }
+
+    function getMascotDropTarget() {
+      jasmineGroup.updateMatrixWorld(true);
+      return jasmineGroup.localToWorld(new THREE.Vector3(0, 0.82, 0.02));
+    }
+
+    const codeMeanings = {
+      '</>': 'HTML tags form the structure of a web page.',
+      '{ }': 'Braces group a block of code or an object’s properties.',
+      AI: 'Artificial intelligence helps software recognise patterns and assist with tasks.',
+      ML: 'Machine learning lets a computer learn patterns from examples.',
+      LLM: 'A large language model understands and generates text.',
+      RAG: 'RAG gives an AI relevant information to use when answering.',
+      API: 'An API lets different pieces of software communicate.',
+      JS: 'JavaScript adds behaviour and interaction to websites.',
+      HTML: 'HTML gives a web page its structure and content.',
+      CSS: 'CSS controls how a web page looks and is laid out.',
+      npm: 'npm installs and manages packages used in JavaScript projects.',
+      '0101': 'Binary uses zeroes and ones to represent information.'
+    };
+    let speechHideTimer = 0;
+    function showMascotSpeech(labelMesh) {
+      const displayedLabel = labelMesh.userData.symbol || 'Code';
+      const speech = document.getElementById('mascot-speech');
+      document.getElementById('mascot-speech-label').textContent = displayedLabel;
+      document.getElementById('mascot-speech-copy').textContent = codeMeanings[displayedLabel] || 'A small piece of code, working together with the rest of the project.';
+      speech.classList.add('is-visible');
+      window.clearTimeout(speechHideTimer);
+      speechHideTimer = window.setTimeout(() => speech.classList.remove('is-visible'), 3200);
     }
 
     function setMode(mode) {
