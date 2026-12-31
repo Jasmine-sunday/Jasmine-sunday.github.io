@@ -919,7 +919,8 @@
       ctx.stroke();
       ctx.fillStyle = '#a9c1d0';
       ctx.font = '600 10px "JetBrains Mono", monospace';
-      ctx.fillText(terminalRunStartedAt ? 'RUNNING' : '↵ ENTER', 425, 248);
+      const touchInput = window.matchMedia('(pointer: coarse)').matches;
+      ctx.fillText(terminalRunStartedAt ? 'RUNNING' : touchInput ? 'TAP' : '↵ ENTER', 430, 248);
       ctx.fillStyle = '#718694';
       ctx.font = '11px "JetBrains Mono", monospace';
       if (terminalRunStartedAt) {
@@ -934,7 +935,7 @@
           window.parent.postMessage({ type: 'coder-jasmine-run-complete' }, '*');
         }
       } else {
-        ctx.fillText('Press Enter to run', 22, 282);
+        ctx.fillText(touchInput ? 'Tap laptop screen to run' : 'Press Enter to run', 22, 282);
       }
       ctx.fillStyle = '#15ad90';
       ctx.globalAlpha = 0.8 + 0.2 * Math.sin(time * 2);
@@ -1262,6 +1263,10 @@ const pEnd = screenWorldCenter.clone().addScaledVector(screenNormal, Math.max(0.
 
     function onPointerUp(e) {
       const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (introMode && scrollCurrent >= 0.999 && !terminalRunStartedAt && !draggedCodeText && dist <= 6) {
+        terminalRunStartedAt = performance.now();
+        return;
+      }
       if (draggedCodeText) {
         const d = draggedCodeText.userData;
         const releaseTime = clock.getElapsedTime();
