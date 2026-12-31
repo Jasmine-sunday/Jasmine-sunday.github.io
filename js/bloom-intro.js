@@ -53,7 +53,7 @@
     const centerX = flowerBounds.left + flowerBounds.width / 2;
     const centerY = flowerBounds.top + flowerBounds.height / 2;
     const maxRadius = Math.hypot(Math.max(centerX, window.innerWidth - centerX), Math.max(centerY, window.innerHeight - centerY));
-    const revealProgress = revealStartedAt === null ? 0 : Math.min(1, (performance.now() - revealStartedAt) / 1600);
+    const revealProgress = revealStartedAt === null ? 0 : Math.min(1, (performance.now() - revealStartedAt) / 360);
     const easedReveal = 1 - Math.pow(1 - revealProgress, 3);
     const radius = maxRadius * easedReveal;
     intro.style.setProperty('--center-x', `${centerX}px`);
@@ -61,6 +61,7 @@
     intro.style.setProperty('--center-open', `${radius}px`);
     intro.classList.toggle('is-closed', revealProgress <= 0);
     intro.classList.toggle('is-revealed', revealProgress >= 1);
+    stage.classList.toggle('is-intro-revealed', revealProgress >= 1);
     if (revealProgress > 0 && revealProgress < 1) scheduleReveal();
   };
 

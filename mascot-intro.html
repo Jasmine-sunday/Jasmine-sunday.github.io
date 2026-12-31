@@ -4,16 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Coder Jasmine — 3D Portfolio Mascot</title>
-  <!-- Tailwind CSS for clean, responsive UI -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <!-- Three.js r128, OrbitControls & GLTFExporter -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Keep the intro iframe off UI-only requests until its 3D scene is running. -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <script>
+    if (new URLSearchParams(window.location.search).get('intro') !== '1') {
+      const tailwind = document.createElement('script');
+      tailwind.src = 'https://cdn.tailwindcss.com';
+      document.head.appendChild(tailwind);
+      const fonts = document.createElement('link');
+      fonts.rel = 'stylesheet';
+      fonts.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap';
+      document.head.appendChild(fonts);
+    }
+  </script>
+  <!-- Three.js core and controls are the only startup-blocking dependencies. -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FontLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/TextGeometry.js"></script>
 
@@ -93,6 +100,47 @@
     #mascot-speech.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); }
     #mascot-speech strong { display: block; margin-bottom: 3px; color: #7dd3c8; font: 600 12px 'JetBrains Mono', monospace; }
     #mascot-speech span { display: block; font-size: 13px; line-height: 1.45; }
+    #drop-hint {
+      position: fixed;
+      z-index: 14;
+      top: calc(50% + 132px);
+      left: 50%;
+      padding: 8px 13px;
+      border: 1px solid rgba(125, 211, 200, 0.7);
+      border-radius: 999px;
+      background: rgba(12, 25, 33, 0.94);
+      box-shadow: 0 0 24px rgba(78, 240, 200, 0.24);
+      color: #b8ffeb;
+      font: 600 11px 'JetBrains Mono', monospace;
+      letter-spacing: 0.025em;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 7px) scale(0.96);
+      transition: opacity 150ms ease, transform 150ms ease, visibility 150ms;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    #drop-hint.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); }
+    #scroll-hint {
+      position: fixed;
+      z-index: 13;
+      bottom: clamp(22px, 5vh, 48px);
+      left: 50%;
+      display: grid;
+      justify-items: center;
+      gap: 3px;
+      color: rgba(232, 244, 242, 0.9);
+      font: 600 10px 'JetBrains Mono', monospace;
+      letter-spacing: 0.14em;
+      opacity: 1;
+      transform: translate(-50%, 0);
+      transition: opacity 220ms ease, transform 220ms ease;
+      pointer-events: none;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.42);
+    }
+    #scroll-hint .scroll-hint-mark { width: 11px; height: 11px; margin: 1px 0 3px; border-right: 2px solid #F7195E; border-bottom: 2px solid #F7195E; filter: drop-shadow(0 0 5px rgba(247, 25, 94, 0.48)); transform: rotate(45deg); animation: scroll-cue 1.15s ease-in-out infinite; }
+    #scroll-hint.is-hidden { opacity: 0; transform: translate(-50%, 8px); }
+    @keyframes scroll-cue { 0%, 100% { transform: rotate(45deg) translateY(0); } 50% { transform: rotate(45deg) translateY(4px); } }
 
     /* Frosted glass UI panels */
     .glass-panel {
@@ -134,6 +182,8 @@
   <!-- Three.js Canvas Mount -->
   <div id="canvas-container" aria-label="Interactive 3D Coder Jasmine mascot"></div>
   <div id="mascot-speech" role="status" aria-live="polite"><strong id="mascot-speech-label"></strong><span id="mascot-speech-copy"></span></div>
+  <div id="drop-hint" aria-hidden="true">↓ DROP ON MASCOT TO EXPLAIN</div>
+  <div id="scroll-hint" aria-hidden="true"><span class="scroll-hint-mark"></span>SCROLL TO EXPLORE</div>
 
   <!-- Top Minimal Header -->
   <header class="fixed top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
@@ -372,6 +422,7 @@
       renderer.domElement.addEventListener('pointermove', onPointerMove);
       renderer.domElement.addEventListener('pointerleave', () => {
         floatingParticles.forEach(p => { p.userData.hovered = false; });
+        if (!draggedCodeText) document.getElementById('drop-hint').classList.remove('is-visible');
         renderer.domElement.style.cursor = 'grab';
       });
       renderer.domElement.addEventListener('pointerdown', onPointerDown);
@@ -976,6 +1027,7 @@
       const pct = Math.round(scrollCurrent * 100);
       document.getElementById('scroll-progress-bar').style.width = `${pct}%`;
       document.getElementById('scroll-progress-text').textContent = `${pct}%`;
+      document.getElementById('scroll-hint')?.classList.toggle('is-hidden', !introMode || scrollCurrent > 0.025 || terminalRunStartedAt !== null);
 
       if (!isScrollAnimating) return;
 
@@ -1132,7 +1184,7 @@
           if (!d.absorbing) p.material.opacity = (d.hovered ? 1 : 0.9) * relaunchEase;
           d.hitTarget.position.copy(p.position);
           d.hitTarget.quaternion.copy(p.quaternion);
-          d.hitTarget.scale.setScalar(d.hovered ? 1.18 : 1);
+          d.hitTarget.scale.setScalar(d.absorbing ? 0.02 : d.hovered ? 1.18 : 1);
         }
       });
 
@@ -1152,16 +1204,25 @@
     function onPointerMove(e) {
       targetPointer.x = (e.clientX / window.innerWidth) * 2 - 1;
       targetPointer.y = -((e.clientY / window.innerHeight) * 2 - 1);
-      pointer.set(targetPointer.x, targetPointer.y);
+      if (draggedCodeText) {
+        const marginX = Math.min(58, window.innerWidth * 0.08);
+        const marginY = Math.min(58, window.innerHeight * 0.08);
+        const safeX = Math.max(marginX, Math.min(window.innerWidth - marginX, e.clientX));
+        const safeY = Math.max(marginY, Math.min(window.innerHeight - marginY, e.clientY));
+        pointer.set((safeX / window.innerWidth) * 2 - 1, -((safeY / window.innerHeight) * 2 - 1));
+      } else {
+        pointer.set(targetPointer.x, targetPointer.y);
+      }
       raycaster.setFromCamera(pointer, camera);
       if (draggedCodeText) {
         if (raycaster.ray.intersectPlane(dragPlane, dragPoint)) {
           const d = draggedCodeText.userData;
           const mascotCenter = getMascotDropTarget();
-          const distance = dragPoint.distanceTo(mascotCenter);
-          const pull = Math.max(0, Math.min(1, (1.28 - distance) / 1.28));
+          const distance = getMascotScreenDistance(e.clientX, e.clientY, mascotCenter);
+          const pull = Math.max(0, Math.min(1, (220 - distance) / 220));
           d.nearMascot = pull > 0.05;
-          draggedCodeText.position.copy(dragPoint).lerp(mascotCenter, pull * 0.38);
+          document.getElementById('drop-hint').classList.toggle('is-visible', d.nearMascot);
+          draggedCodeText.position.copy(dragPoint).lerp(mascotCenter, pull * 0.58);
         }
         renderer.domElement.style.cursor = 'grabbing';
         return;
@@ -1181,7 +1242,11 @@
         draggedCodeText.userData.isDragged = true;
         draggedCodeText.userData.nearMascot = false;
         draggedCodeText.userData.relaunchAt = -1;
-        dragPlane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(new THREE.Vector3()), draggedCodeText.position);
+        document.getElementById('drop-hint').classList.remove('is-visible');
+        const cameraForward = camera.getWorldDirection(new THREE.Vector3());
+        const mascotFrontPoint = getMascotDropTarget().addScaledVector(cameraForward, -0.72);
+        dragPlane.setFromNormalAndCoplanarPoint(cameraForward, mascotFrontPoint);
+        if (raycaster.ray.intersectPlane(dragPlane, dragPoint)) draggedCodeText.position.copy(dragPoint);
         renderer.domElement.setPointerCapture(e.pointerId);
         renderer.domElement.style.cursor = 'grabbing';
       }
@@ -1194,13 +1259,14 @@
         const releaseTime = clock.getElapsedTime();
         d.isDragged = false;
         const mascotCenter = getMascotDropTarget();
-        if (draggedCodeText.position.distanceTo(mascotCenter) < 0.62) {
+        if (getMascotScreenDistance(e.clientX, e.clientY, mascotCenter) < 96) {
           d.absorbing = true;
           d.absorbStartedAt = releaseTime;
           d.absorbStart = draggedCodeText.position.clone();
           d.absorbTarget = mascotCenter.clone();
           d.nearMascot = false;
           d.hovered = false;
+          document.getElementById('drop-hint').classList.remove('is-visible');
           showMascotSpeech(draggedCodeText, releaseTime);
           triggerBounce();
           draggedCodeText = null;
@@ -1212,6 +1278,8 @@
         d.angle = Math.atan2(draggedCodeText.position.z, draggedCodeText.position.x) - releaseTime * 0.12 * d.speed;
         d.radius = Math.max(0.9, Math.hypot(draggedCodeText.position.x, draggedCodeText.position.z));
         d.baseY = draggedCodeText.position.y - Math.sin(releaseTime * d.speed * 2.2 + d.phase) * 0.16;
+        d.nearMascot = false;
+        document.getElementById('drop-hint').classList.remove('is-visible');
         draggedCodeText = null;
         renderer.domElement.style.cursor = 'grab';
         if (renderer.domElement.hasPointerCapture(e.pointerId)) renderer.domElement.releasePointerCapture(e.pointerId);
@@ -1239,6 +1307,13 @@
     function getMascotDropTarget() {
       jasmineGroup.updateMatrixWorld(true);
       return jasmineGroup.localToWorld(new THREE.Vector3(0, 0.82, 0.02));
+    }
+
+    function getMascotScreenDistance(clientX, clientY, worldTarget = getMascotDropTarget()) {
+      const projected = worldTarget.clone().project(camera);
+      const targetX = (projected.x + 1) * window.innerWidth / 2;
+      const targetY = (1 - projected.y) * window.innerHeight / 2;
+      return Math.hypot(clientX - targetX, clientY - targetY);
     }
 
     const codeMeanings = {
@@ -1324,7 +1399,15 @@
 
     function exportGLB() {
       if (typeof THREE.GLTFExporter === 'undefined') {
-        showToast('GLTFExporter still loading, please retry');
+        if (!window.coderExporterLoading) {
+          window.coderExporterLoading = true;
+          const exporterScript = document.createElement('script');
+          exporterScript.src = 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js';
+          exporterScript.onload = () => { window.coderExporterLoading = false; exportGLB(); };
+          exporterScript.onerror = () => { window.coderExporterLoading = false; showToast('Could not load the GLB exporter'); };
+          document.head.appendChild(exporterScript);
+        }
+        showToast(window.coderExporterLoading ? 'Preparing the GLB exporter…' : 'Loading the GLB exporter…');
         return;
       }
       const exporter = new THREE.GLTFExporter();

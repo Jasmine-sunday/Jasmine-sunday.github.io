@@ -2,6 +2,8 @@
 .hero-scroll-stage{--intro-reveal-distance:1500px;--intro-reveal-hold:180px;height:calc(100svh - var(--site-offset,144px) + var(--intro-reveal-distance) + var(--intro-reveal-hold))}
 .home-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.9fr);align-items:center;gap:clamp(32px,6vw,80px);padding:12px 0 54px}
 .hero-scroll-stage>.home-hero{position:sticky;top:var(--site-offset,144px);height:calc(100svh - var(--site-offset,144px));min-height:0;align-content:center;overflow:hidden;padding:12px 0}
+.hero-scroll-stage.is-intro-revealed{height:auto}
+.hero-scroll-stage.is-intro-revealed>.home-hero{position:relative;top:auto;height:auto;min-height:calc(100svh - var(--site-offset,144px));align-content:center;overflow:visible;padding:12px 0 54px}
 .hero-copy{max-width:620px}
 .hero-copy .eyebrow{margin-bottom:18px}
 .hero h1{margin:0;color:var(--ink);font:700 clamp(48px,7vw,82px)/.98 Manrope,sans-serif;letter-spacing:-.075em}
