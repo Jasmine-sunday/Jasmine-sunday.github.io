@@ -1028,6 +1028,11 @@
       document.getElementById('scroll-progress-bar').style.width = `${pct}%`;
       document.getElementById('scroll-progress-text').textContent = `${pct}%`;
       document.getElementById('scroll-hint')?.classList.toggle('is-hidden', !introMode || scrollCurrent > 0.025 || terminalRunStartedAt !== null);
+      if (introMode) {
+        const showMascot = scrollCurrent < 0.48;
+        bodyGroup.visible = showMascot;
+        headGroup.visible = showMascot;
+      }
 
       if (!isScrollAnimating) return;
 
@@ -1045,7 +1050,10 @@
       const p0 = heroCamPos;
       const pMid = new THREE.Vector3(2.35, 1.45, 0.55);   // Wide clear side arc
       const screenNormal = screenMesh ? screenMesh.getWorldDirection(new THREE.Vector3()) : new THREE.Vector3(0,0,-1);
-      const pEnd = screenWorldCenter.clone().addScaledVector(screenNormal, 0.52); // Leave enough distance to keep all laptop code in frame
+      const laptopWidth = 1.06 * mascotBaseScale;
+const halfViewWidthAtUnitDistance = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
+const fitDistance = (laptopWidth / 2) / Math.max(halfViewWidthAtUnitDistance, 0.01) * 1.32;
+const pEnd = screenWorldCenter.clone().addScaledVector(screenNormal, Math.max(0.52, fitDistance)); // Preserve the close screen zoom while fitting mobile widths
 
       // Quadratic Bezier interpolation for a silky cinematic swing
       const inv = 1 - ease;
